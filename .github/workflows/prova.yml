@@ -18,6 +18,6 @@ jobs:
           w=wave.open('in.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(44100)
           for i in range(44100*12):
               t=i/44100;b=t%.43;v=int(20000*math.sin(300*b)*math.exp(-8*b)+4000*math.sin(690*t));w.writeframesraw(struct.pack('<hh',v,v))"
-          prova/MorsoTest_artefacts/Release/MorsoTest.app/Contents/MacOS/MorsoTest "$PWD/in.wav" "$PWD/out.mov" 6 2 0.3 > t.log 2>&1 & P=$!
-          for i in 1 2 3 4 5 6 7 8; do sleep 40; echo "== ${i}"; cat t.log | tail -25; kill -0 $P 2>/dev/null || break; if [ $i = 1 ] || [ $i = 4 ]; then sample $P 2 -f s.txt >/dev/null 2>&1; grep -E "Thread_|morso|Morso|Stage|Renderer|gl[A-Z]|CGL|GLD|wait" s.txt | head -60 | cut -c1-200; fi; if [ $i = 2 ]; then screencapture -x s.png && ls -la s.png; fi; done
-          ls -la; kill $P 2>/dev/null || true
+          prova/MorsoTest_artefacts/Release/MorsoTest.app/Contents/MacOS/MorsoTest "$PWD/in.wav" "$PWD/out.mov" 4 3 long > t.log 2>&1 & P=$!
+          for i in 1 2; do sleep 100; screencapture -x s$i.png; sips -Z 1000 s$i.png -s format jpeg -s formatOptions 55 --out s$i.jpg >/dev/null; echo "FOTO$i"; base64 -b 180 -i s$i.jpg; echo "FINE$i"; done
+          cat t.log | tail -3; kill $P || true
