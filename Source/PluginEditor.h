@@ -2,13 +2,14 @@
 #include "PluginProcessor.h"
 #include "Imprint.h"
 #include "MovWriter.h"
+#include "Screen.h"
 
 #ifndef MORSO_VERSION
  #define MORSO_VERSION "sviluppo"
 #endif
 
 // Il palco: video, scia che esce dal taglio, striscia del brano. Tutto con OpenGL, in unita' di una tavola larga 1280.
-class Stage : public juce::Component, private juce::OpenGLRenderer, private juce::Timer, public juce::SettableTooltipClient
+class Stage : public juce::Component, public Screen::Client, private juce::Timer, public juce::SettableTooltipClient
 {
 public:
     explicit Stage (MorsoProcessor&);
@@ -52,11 +53,13 @@ private:
         double monoRate = 48000; std::vector<MorsoProcessor::Snap> snaps; size_t si = 0;
         std::unique_ptr<MovWriter> mov; std::unique_ptr<Analyzer> an; std::array<PanelDyn, 4> dyn; juce::Image img; std::vector<juce::uint32> sum;
     };
-    struct Look { Scene s; float cut = 0; bool free = false; bool valid = false; };
+    struct Look { Scene s; bool valid = false; };
     struct Label { unsigned int tex = 0; int w = 0, h = 0; juce::String text; };
-    void newOpenGLContextCreated() override;
-    void renderOpenGL() override;
-    void openGLContextClosing() override;
+    void screenOpened() override;
+    void screenDraw (unsigned int target, int w, int h) override;
+    void screenClosing() override;
+    bool screenMustRun() const override { return busy; }
+    double screenInterval() const override { return interval; }
     void timerCallback() override;
     void stepExport();
     void compose (const Scene&, double ms, bool silent, unsigned int videoTex);
@@ -66,22 +69,23 @@ private:
     void finishExport (bool ok, const juce::String& why);
     void recall (float x);
     bool whole() const;
-    float autoCut (const Scene&) const;
-    juce::Rectangle<float> video() const;                 // in unita' della tavola
+    float autoCut (const Scene&) const;                   // colonna da leggere quando il taglio e' chiuso
+    juce::Rectangle<float> video (float opened) const;    // in unita' della tavola: al centro, o a destra quando la scia e' aperta
     float units() const { return (float) getWidth() / (float) W; }
 
     MorsoProcessor& proc;
-    juce::OpenGLContext gl;
+    unsigned int target = 0; int tw = 16, th = 16; double cost = 0, lowSince = 0; std::atomic<double> interval { 16.6 };
     Renderer ren; bool ready = false;
     Quads quads; Trail trail; Canvas vid, cropC; Mosaic strip { 32, 1, 1600, 120, .7 }, art { 8, 8, 1600, 1600, .85 }; Label label;
     std::unique_ptr<Analyzer> an; double anRate = 0; std::array<PanelDyn, 4> dyn; std::vector<float> win;
-    double last = 0, avg = 16, own = 0, mute = 0, cropAt = 0, intro = -1; float quality = .8f, ceiling = 1.4f, smoothDt = 1.f / 60, shownCut = 0; int frameNo = 0, lastStep = 0, cropKey = -1;
+    double last = 0, avg = 16, own = 0, mute = 0, cropAt = 0, intro = -1; float quality = .7f, smoothDt = 1.f / 60, shownCut = 0; std::atomic<float> side { 0 }; int frameNo = 0, lastStep = 0, cropKey = -1;
     double takeA = -1, takeB = -1;
     juce::String gpu; std::atomic<float> liveFps { 0 }, liveQ { 0 };
     juce::CriticalSection jobLock, shareLock; std::unique_ptr<Job> job; juce::String err; juce::Image crop; std::array<Look, 32> looks;
-    std::atomic<bool> busy { false }, cancel { false }, wantStill { false }, wantCover { false }, wantWipe { false }, held { false }, over { false }, drag { false }, freeCut { false }; std::atomic<int> wantMark { 0 }, stillW { 0 }, stillH { 0 };
+    std::atomic<bool> busy { false }, cancel { false }, wantStill { false }, wantCover { false }, wantWipe { false }, held { false }, over { false }, drag { false }; std::atomic<int> wantMark { 0 }, stillW { 0 }, stillH { 0 };
     std::atomic<float> prog { 0 }, cut { 0 }; std::atomic<double> span { 16 };
     bool pressing = false; juce::uint32 pressAt = 0; float dragFrom = 0;
+    std::unique_ptr<Screen> screen;      // ultimo: si chiude prima di tutto il resto
 };
 
 // Campioni a fette: un'immagine vera tagliata in tante parti quante sono le scelte
