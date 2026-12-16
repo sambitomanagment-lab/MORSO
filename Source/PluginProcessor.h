@@ -57,7 +57,7 @@ private:
     static juce::AudioProcessorValueTreeState::ParameterLayout layout();
     void timerCallback() override;
     struct Raw { std::atomic<float>* v[8]; } raw[4];
-    std::atomic<float>*rawLayout, *rawBg, *rawMir, *rawG[5];
+    std::atomic<float>*rawLayout, *rawBg, *rawMir, *rawDrift, *rawG[5];
 
     static constexpr int ringSize = 16384;
     std::array<std::atomic<float>, ringSize> ring;
