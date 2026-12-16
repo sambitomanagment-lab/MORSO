@@ -26,7 +26,7 @@ Stage::Stage (MorsoProcessor& p) : proc (p), win (Analyzer::N)
     cut = jlimit (0.f, .97f, (float) proc.apvts.state.getProperty ("scia", 0.f)); side = cut > 0 ? 1.f : 0.f;
     screen = std::make_unique<Screen> (*this, *this); startTimerHz (30);
 }
-Stage::~Stage() { stopTimer(); screen.reset(); }
+Stage::~Stage() { stopTimer(); ren.abort = true; screen.reset(); }
 
 bool Stage::whole() const { using R = MorsoProcessor::Rec; return held || proc.rec == R::armed || proc.rec == R::running || proc.reviewing || busy; }
 
