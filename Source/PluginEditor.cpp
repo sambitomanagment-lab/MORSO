@@ -269,7 +269,7 @@ void Controls::sync()
     if (tabs.sel != panel || tabs.getProperties()["n"] != var (n)) { tabs.getProperties().set ("n", n); tabs.setItems (t, n); tabs.select (panel); }
     layouts.select (n - 1); fmts.select (proc.choice ("fmt")); bgs.select (proc.choice ("bg")); mirs.select (proc.choice ("mir")); res.select (proc.choice ("res")); fps.select (proc.choice ("fps")); rq.select (proc.choice ("rq")); mats.select (proc.choice (id ("mat")));
     mods.select (proc.choice (id ("mod"))); srcs.select (proc.choice (id ("src"))); pals.select (proc.choice (id ("pal")));
-    const int pl = proc.choice (id ("pal")); const auto a = pl == 0 || pl >= 7 ? Colours::white : Core::colour (pl, 2);
+    const int pl = proc.choice (id ("pal")); const auto cl = Core::colour (pl, 2); const auto a = cl.getSaturation() < .3f ? Colours::white : cl;   // palette neutre: accento bianco
     if (a != accent) { accent = a; getTopLevelComponent()->repaint(); }
 }
 

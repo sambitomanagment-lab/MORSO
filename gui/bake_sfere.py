@@ -13,12 +13,12 @@ def jobs(g):
     s=st(p=[[10,0,pal,mat,.3,.35,.5,.5]],g=(.5,0,0,L,0));save(g.evaluate('a=>shot(a[0],480,480,.6,1,12)',[s]),'/tmp/m.png')
     im=Image.open('/tmp/m.png').convert('RGB');a=__import__('numpy').asarray(im.convert('L'));R=int(480*.5*(1/5.4*3.1/.62)*1.0);R=min(R,238)
     m=Image.new('L',(960,960),0);ImageDraw.Draw(m).ellipse((480-2*R+3,480-2*R+3,480+2*R-3,480+2*R-3),fill=255);im.putalpha(m.resize((480,480),1));im.crop((240-R,240-R,240+R,240+R)).resize((sz,sz),1).save(G+n+'.png')
-  for i in range(6): one(f'm{i}',0 if i!=4 else 0,i,.5,132)
-  for i in range(9): one(f'c{i}',i,4,.5,84)
+  for i in range(6): one(f'm{i}',1,i,.5,132)
+  for i in range(len(core['palettes'])): one(f'c{i}',i,4,.5,84)
 run(jobs)
 s=Image.new('RGBA',(1500,620),(38,41,47,255))
 for i in range(6): s.alpha_composite(Image.open(G+f'm{i}.png'),(10+i*140,10))
-for i in range(9): s.alpha_composite(Image.open(G+f'c{i}.png'),(10+i*92,150))
+for i in range(18): s.alpha_composite(Image.open(G+f'c{i}.png'),(10+i*50,150))
 for n,X,Y in [('knob',880,0),('ring',860,0),('cap4',10,260),('cap2',10,420),('sock',330,250),('halo',500,250)]:
   if n=='ring':
     r=Image.open(G+n+'.png');s.alpha_composite(r.resize((560,560),1),(920,60))
