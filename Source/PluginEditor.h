@@ -114,7 +114,7 @@ public:
     void paint (juce::Graphics&) override;
     void mouseDown (const juce::MouseEvent& e) override { for (int i = 0; i < items.size(); ++i) if (word (i).contains (e.position)) { if (onChange) onChange (i); return; } }
     void select (int i) { if (i != sel) { sel = i; repaint(); } }
-    float width() const { return word (items.size() - 1).getRight(); }
+    float width() const;
     std::function<void (int)> onChange;
 private:
     juce::Rectangle<float> word (int) const;
@@ -155,7 +155,7 @@ private:
     using Att = juce::AudioProcessorValueTreeState::SliderAttachment;
     juce::String id (const char* k) const { return "p" + juce::String (panel + 1) + "_" + k; }
     MorsoProcessor& proc; Stage& stage; int panel = 0, tab = 0;
-    Slices forms, mats, lights, scenes; Words srcs, layouts, mirs, bgs, fmts, res, fps, rq;
+    Slices forms, mats, lights, scenes; Words srcs, layouts, drifts, mirs, bgs, fmts, res, fps, rq;
     juce::OwnedArray<CutValue> pv, gv; std::vector<std::unique_ptr<Att>> pa, ga;
     std::vector<std::vector<juce::Component*>> tabs; int preset = -1; Scene presetScene;
     juce::Rectangle<float> tabArea (int) const; void mouseDown (const juce::MouseEvent&) override;

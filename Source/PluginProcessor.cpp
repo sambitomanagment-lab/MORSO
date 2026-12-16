@@ -28,6 +28,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout MorsoProcessor::layout()
         for (int k = 0; k < 4; ++k) floatP (pid (p, 4 + k), n + c["panel"][k][1].toString(), (float) c["panel"][k][2]);
     }
     for (int k = 0; k < 5; ++k) floatP (c["global"][k][0].toString(), c["global"][k][1].toString(), (float) c["global"][k][2]);
+    choiceP ("drift", "Riquadri mossi", { "No", String::fromUTF8 ("S\xc3\xac") }, 0);   // in fondo: gli altri parametri restano dov'erano
     return L;
 }
 
@@ -37,7 +38,7 @@ MorsoProcessor::MorsoProcessor()
 {
     for (auto& r : ring) r.store (0);
     for (int p = 0; p < 4; ++p) for (int k = 0; k < 8; ++k) raw[p].v[k] = apvts.getRawParameterValue (pid (p, k));
-    rawLayout = apvts.getRawParameterValue ("layout"); rawBg = apvts.getRawParameterValue ("bg"); rawMir = apvts.getRawParameterValue ("mir");
+    rawLayout = apvts.getRawParameterValue ("layout"); rawBg = apvts.getRawParameterValue ("bg"); rawMir = apvts.getRawParameterValue ("mir"); rawDrift = apvts.getRawParameterValue ("drift");
     for (int k = 0; k < 5; ++k) rawG[k] = apvts.getRawParameterValue (Core::json()["global"][k][0].toString());
     ioThread.startThread();
     startTimerHz (10);
@@ -57,7 +58,7 @@ Scene MorsoProcessor::scene() const
 {
     auto i = [] (std::atomic<float>* a) { return (int) (a->load (std::memory_order_relaxed) + .5f); };
     auto f = [] (std::atomic<float>* a) { return a->load (std::memory_order_relaxed); };
-    Scene s; s.layout = i (rawLayout); s.bg = i (rawBg); s.mir = i (rawMir);
+    Scene s; s.layout = i (rawLayout); s.bg = i (rawBg); s.mir = i (rawMir); s.drift = i (rawDrift);
     for (size_t p = 0; p < 4; ++p) { auto& v = raw[p].v; s.p[p] = { i (v[0]), i (v[1]), i (v[2]), i (v[3]), f (v[4]), f (v[5]), f (v[6]), f (v[7]) }; }
     s.gain = f (rawG[0]); s.move = f (rawG[1]); s.glow = f (rawG[2]); s.light = f (rawG[3]); s.lens = f (rawG[4]);
     return s;
@@ -154,7 +155,7 @@ Scene MorsoProcessor::shown() const
 void MorsoProcessor::applyScene (const Scene& s)
 {
     const auto c = scene(); auto put = [this] (const juce::String& id, float a, float b) { if (! juce::approximatelyEqual (a, b)) set (id, a); };
-    put ("layout", (float) s.layout, (float) c.layout); put ("bg", (float) s.bg, (float) c.bg); put ("mir", (float) s.mir, (float) c.mir);
+    put ("layout", (float) s.layout, (float) c.layout); put ("bg", (float) s.bg, (float) c.bg); put ("mir", (float) s.mir, (float) c.mir); put ("drift", (float) s.drift, (float) c.drift);
     for (int p = 0; p < 4; ++p)
     {
         auto v = [] (const PanelParams& q, int k) { const float a[] { (float) q.mod, (float) q.src, (float) q.pal, (float) q.mat, q.intensity, q.flu, q.vel, q.zoom }; return a[k]; };

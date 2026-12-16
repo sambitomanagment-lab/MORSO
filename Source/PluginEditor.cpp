@@ -361,6 +361,7 @@ void Slices::paint (Graphics& g)
 }
 
 Rectangle<float> Words::word (int i) const { float x = 3; const auto f = bold (h); for (int k = 0; k < i; ++k) x += wide (f, items[k]) + h * .78f; return { x, 22, wide (f, items[i]) + h * .5f, 44 }; }
+float Words::width() const { return jmax (word (items.size() - 1).getRight(), wide (plain (16), name) + 8); }
 void Words::paint (Graphics& g)
 {
     g.setFont (plain (16)); g.setColour (col::soft); g.drawText (name, 3, 0, getWidth(), 20, Justification::centredLeft); g.setFont (bold (h));
@@ -393,18 +394,18 @@ static bool same (const Scene& a, const Scene& b) { return std::memcmp (&a, &b, 
 
 Controls::Controls (MorsoProcessor& p, Stage& s) : proc (p), stage (s),
     forms ("Forma", Core::names ("modules", 1), "forma.jpg", false), mats ("Materiale", Core::names ("materials"), "mat.jpg", false), lights ("Luce", Core::names ("palettes"), "luce.jpg", true), scenes ("Scena pronta", presetNames(), "scene.jpg", false),
-    srcs ("Ascolta", Core::names ("sources")), layouts ("Riquadri", Core::names ("layouts"), 17), mirs ("Specchio", { "No", "Asse", "Croce" }, 17), bgs ("Dietro ai riquadri", Core::names ("backgrounds"), 17),
+    srcs ("Ascolta", Core::names ("sources")), layouts ("Riquadri", Core::names ("layouts"), 17), drifts ("Si muovono", { "No", String::fromUTF8 ("S\xc3\xac") }, 17), mirs ("Specchio", { "No", "Asse", "Croce" }, 17), bgs ("Dietro ai riquadri", Core::names ("backgrounds"), 17),
     fmts ("Formato", Core::names ("formats")), res ("Risoluzione", { "HD", "4K" }), fps ("Fotogrammi al secondo", { "30", "60", "120" }), rq (String::fromUTF8 ("Qualit\xc3\xa0"), { "Veloce", "Cinema" })
 {
     auto add = [this] (int t, Component& c) { if ((int) tabs.size() <= t) tabs.resize ((size_t) t + 1); tabs[(size_t) t].push_back (&c); addChildComponent (c); };
     for (auto* c : std::initializer_list<Component*> { &forms, &mats, &lights, &srcs }) add (0, *c);
-    for (auto* c : std::initializer_list<Component*> { &scenes, &layouts, &mirs, &bgs }) add (1, *c);
+    for (auto* c : std::initializer_list<Component*> { &scenes, &layouts, &drifts, &mirs, &bgs }) add (1, *c);
     for (auto* c : std::initializer_list<Component*> { &fmts, &res, &fps, &rq, &still, &cover, &report }) add (2, *c);
     for (auto* c : { &rec, &again, &size, &only }) addAndMakeVisible (c); for (auto* c : { &review, &redo, &save, &close }) addChildComponent (c);
     int n = 0; for (auto& e : *Core::json()["panel"].getArray()) add (0, *pv.add (new CutValue (e[1].toString(), n++, (double) e[2])));
     for (auto& e : *Core::json()["global"].getArray()) { auto* v = gv.add (new CutValue (e[1].toString(), n++, (double) e[2])); add (1, *v); ga.push_back (std::make_unique<Att> (proc.apvts, e[0].toString(), *v)); }
     auto bindP = [this] (auto& c, const char* q) { c.onChange = [this, q] (int i) { proc.set (id (q), (float) i); sync(); }; }; bindP (forms, "mod"); bindP (mats, "mat"); bindP (lights, "pal"); bindP (srcs, "src");
-    auto bind = [this] (Words& c, const char* q) { c.onChange = [this, q] (int i) { proc.set (q, (float) i); sync(); }; }; bind (layouts, "layout"); bind (mirs, "mir"); bind (bgs, "bg"); bind (fmts, "fmt"); bind (res, "res"); bind (fps, "fps"); bind (rq, "rq");
+    auto bind = [this] (Words& c, const char* q) { c.onChange = [this, q] (int i) { proc.set (q, (float) i); sync(); }; }; bind (layouts, "layout"); bind (drifts, "drift"); bind (mirs, "mir"); bind (bgs, "bg"); bind (fmts, "fmt"); bind (res, "res"); bind (fps, "fps"); bind (rq, "rq");
     scenes.onChange = [this] (int i) { proc.applyPreset (i); preset = i; presetScene = proc.scene(); setPanel (0); };
     rec.bg = review.bg = col::white; rec.fg = review.fg = col::bg; again.link = size.link = only.link = true; only.setTooltip ("Chiude i comandi e lascia solo il video. Per riaprirli: doppio clic, o passa il mouse in basso");
     again.setTooltip ("Cancella la striscia e la scrive di nuovo"); size.setTooltip ("Grandezza della finestra"); report.setTooltip ("Copia i dati tecnici da incollare nel messaggio"); cover.setTooltip ("Il brano ascoltato finora, impaginato in un quadrato"); still.setTooltip ("Salva l'immagine di adesso, in HD o 4K");
@@ -425,7 +426,7 @@ void Controls::sync()
     const int n = proc.choice ("layout"); if (panel > n) { setPanel (n); return; }
     if (preset >= 0 && ! same (proc.scene(), presetScene)) preset = -1;
     forms.select (proc.choice (id ("mod")), n > 0 ? "Riquadro " + String (panel + 1) + ": forma" : String()); mats.select (proc.choice (id ("mat"))); lights.select (proc.choice (id ("pal"))); srcs.select (proc.choice (id ("src")));
-    scenes.select (preset); layouts.select (n); mirs.select (proc.choice ("mir")); bgs.select (proc.choice ("bg")); fmts.select (proc.choice ("fmt")); res.select (proc.choice ("res")); fps.select (proc.choice ("fps")); rq.select (proc.choice ("rq"));
+    scenes.select (preset); layouts.select (n); drifts.select (proc.choice ("drift")); drifts.setAlpha (n > 0 ? 1.f : .4f); mirs.select (proc.choice ("mir")); bgs.select (proc.choice ("bg")); fmts.select (proc.choice ("fmt")); res.select (proc.choice ("res")); fps.select (proc.choice ("fps")); rq.select (proc.choice ("rq"));
     Image t; if (stage.takeTexture (t)) { CutValue::texture = t; for (auto* v : pv) v->repaint(); for (auto* v : gv) v->repaint(); }
 }
 
@@ -448,7 +449,7 @@ void Controls::resized()
     const int a = 14, b = 121;
     row (a, 100, { { &forms, 370 }, { &mats, 210 }, { &lights, 388 } }, 24);
     srcs.setBounds (21, b, 256, 68); for (int i = 0; i < pv.size(); ++i) pv[i]->setBounds (24 + 268 + i * 191, b, 173, 64);
-    { int x = 24 + 360 + 24; scenes.setBounds (21, a, 366, 100); for (auto* w : { &layouts, &mirs, &bgs }) { const int n = roundToInt (w->width()) + 10; w->setBounds (x, a, n, 68); x += n + 14; } }
+    { int x = 24 + 280 + 20; scenes.setBounds (21, a, 286, 100); for (auto* w : { &layouts, &drifts, &mirs, &bgs }) { const int n = roundToInt (w->width()) + 10; w->setBounds (x, a, n, 68); x += n + 8; } }
     for (int i = 0; i < gv.size(); ++i) gv[i]->setBounds (24 + i * 207, b, 188, 64);
     row (a, 68, { { &fmts, 250 }, { &res, 150 }, { &fps, 240 }, { &rq, 200 } }, 30);
     { int x = 24; for (auto* c : { &still, &cover, &report }) { const int w = roundToInt (wide (bold (16), c->getButtonText())) + 34; c->setBounds (x, b + 4, w, 44); x += w + 12; } }

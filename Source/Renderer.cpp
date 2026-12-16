@@ -255,7 +255,7 @@ void Renderer::render (const Scene& S, Dyns& dyn, int simSlot, int W, int H, flo
         resize ((int) i, w, h);
         module (S.p[i], d, simSlot + (int) i, (int) i, w, h, 1 + mv * .14f * d.spr, (S.light - .5f) * 4 + d.t * .1f * S.light + .35f * mv * d.spr);
         res[i] = &resolve (simSlot + (int) i, (int) i, std::max (16, juce::roundToInt (r[2] * ms)), std::max (16, juce::roundToInt (r[3] * ms)));
-        if (! one)
+        if (! one && S.drift != 0)   // fermi di base: oscillano solo se richiesto
         {
             const float s = i % 2 ? -1.f : 1.f;
             Q[i * 4] = mv * (.16f * std::sin (t * .5f + f * 2.1f) + .12f * d.spr * std::sin (f * 3.7f));
