@@ -3,14 +3,14 @@
 #include <array>
 #include "BinaryData.h"
 
-#define MORSO_VERSION "0.9.0 beta 4"
+#define MORSO_VERSION "0.9.0 beta 5"
 
 // Tutto cio' che il plugin e l'anteprima web hanno in comune arriva da core.json e shaders/.
 struct PanelParams { int mod = 0, src = 0, pal = 0, mat = 0; float intensity = .8f, flu = .35f, vel = .5f, zoom = .5f; };
 
 struct Scene
 {
-    int layout = 0, bg = 0, mir = 0;
+    int layout = 0, bg = 0, mir = 0, drift = 0;   // drift: i riquadri oscillano, altrimenti restano fermi
     std::array<PanelParams, 4> p;
     float gain = .5f, move = .5f, glow = .4f, light = .5f, lens = .2f;
 };
