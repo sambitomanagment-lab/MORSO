@@ -2,6 +2,7 @@
 // colori in OKLCH: la lastra prende la tinta della palette ma resta scura e leggibile
 const ok=c=>{const [r,g,b]=lin(hex(c)),l=Math.cbrt(.4122*r+.5363*g+.0515*b),m=Math.cbrt(.2119*r+.6807*g+.1074*b),s=Math.cbrt(.0883*r+.2817*g+.6300*b),A=1.978*l-2.4286*m+.4506*s,B=.0259*l+.7828*m-.8087*s;return[.2105*l+.7936*m-.0041*s,Math.hypot(A,B),Math.atan2(B,A)]};
 const unok=(L,C,h)=>{const A=C*Math.cos(h),B=C*Math.sin(h),l=(L+.3963*A+.2158*B)**3,m=(L-.1056*A-.0639*B)**3,s=(L-.0895*A-1.2915*B)**3;return[4.0767*l-3.3077*m+.231*s,-1.2685*l+2.6098*m-.3413*s,-.0042*l-.7034*m+1.7076*s].map(v=>255*clamp(v)**(1/2.2))};
+const NEU=p=>ok(p[3])[1]<.045,CH=p=>ok(p[1])[0]>.45;
 const I=n=>'url('+P3[n]+')',rgb=(c,a)=>`rgba(${c.map(v=>v|0)},${a})`;
 const UI={
  build(P){this.P=P;this.g=$('glow').getContext('2d');this.e=[0,0,0,0];
@@ -38,14 +39,14 @@ const UI={
   if(face===2){this.lab(88,'Formato');this.row('fmt',112,4,'cap4');this.lab(180,'Risoluzione');this.row('res',204,2,'cap2');this.lab(272,'Fotogrammi al secondo');this.row('fps',296,3,'cap3');this.lab(364,'Render');this.row('rq',388,2,'cap2');this.hr(464);
    const b=this.put(el('button','rec'),104,560,192,192);this.rb=el('i','bg');b.append(this.rb);this.img(b,'rec');this.lit(b,'rec_l',.6);const s=el('span');b.append(s);b.onclick=()=>{rec=!rec;this.sync()};this.s.push(()=>s.textContent=rec?'Stop':'Rec')}
   this.L=S.layout;this.sync()},
- sync(){if(this.L!==S.layout)return this.draw();const p=core.palettes[get('pal')],o=ok(p[3]);this.P.style.setProperty('--c',rgb(unok(.56,['Studio','Bianco','Puro'].includes(p[0])?Math.min(o[1],.02):Math.max(o[1],.14),o[2]),1));this.s.forEach(f=>f())},
+ sync(){if(this.L!==S.layout)return this.draw();const p=core.palettes[get('pal')],o=ok(p[3]);this.P.style.setProperty('--c',rgb(unok(.56,NEU(p)?Math.min(o[1],.02):Math.max(o[1],.14),o[2]),1));this.s.forEach(f=>f())},
  size(){const c=$('glow'),r=view==='W';c.width=r?160:50;c.height=r?108:136},
  tick(dt,t){const ez=k=>1-Math.exp(-dt*k),b=D[sel].b,E=this.e;for(let i=0;i<4;i++)E[i]+=(clamp(b[i])-E[i])*ez(b[i]>E[i]?16:3.2);
   if(this.pv&&R){const r=rects[sel]||[0,0,1,1],ms=Math.min(cv.width,cv.height),s=Math.min(r[2],r[3])*ms*.96,w=this.pv.width;this.pv.getContext('2d').drawImage(cv,cv.width/2+r[0]*ms/2-s/2,cv.height/2-r[1]*ms/2-s/2,s,s,0,0,w,w)}
   if(this.pv){let d=(get('mod')*36-this.ba)%360;if(d>180)d-=360;if(d<-180)d+=360;if(Math.abs(d)>.05){this.ba+=d*ez(11);this.bp(this.ba)}}
   // lastra e luci: tinta scelta dalla palette, passaggio graduale quando cambia
-  const p=core.palettes[get('pal')],neu=['Studio','Bianco','Puro'].includes(p[0]),a=ok(p[2]),c=ok(p[3]),pur=p[0]==='Puro',w=p[0]==='Bianco';
-  const tg=[unok(w?.36:.235,pur?0:Math.min(a[1],neu?.022:.062),a[2]),unok(neu?.7:.6,Math.min(c[1],.19),c[2]),unok(neu?.6:.52,Math.min(a[1],.2),a[2])];this.c??=tg.map(v=>[...v]);this.c.forEach((v,i)=>v.forEach((_,j)=>v[j]+=(tg[i][j]-v[j])*ez(5)));
+  const p=core.palettes[get('pal')],neu=NEU(p),a=ok(p[2]),c=ok(p[3]),w=CH(p),bg=ok(p[1]);
+  const tg=[w?unok(.37,Math.min(Math.max(bg[1],.014),.13),bg[2]):unok(.235,Math.min(a[1],neu?.022:.062),a[2]),unok(neu?.7:.6,Math.min(c[1],.19),c[2]),unok(neu?.6:.52,Math.min(a[1],.2),a[2])];this.c??=tg.map(v=>[...v]);this.c.forEach((v,i)=>v.forEach((_,j)=>v[j]+=(tg[i][j]-v[j])*ez(5)));
   const g=this.g,W=g.canvas.width,H=g.canvas.height,col=view!=='W',u=col?50/400:160/1280,ox=col?0:880,oy=col?225:0,[B,C1,C2]=this.c;g.globalCompositeOperation='source-over';g.fillStyle=rgb(B,1);g.fillRect(0,0,W,H);g.globalCompositeOperation='screen';
   const gl=(x,y,r,c,al)=>{const X=(ox+x)*u,Y=(oy+y)*u,q=g.createRadialGradient(X,Y,0,X,Y,r*u);for(let i=0;i<=6;i++){const z=i/6;q.addColorStop(z,rgb(c,al*(1-z*z)**2))}g.fillStyle=q;g.fillRect(0,0,W,H)},s=Math.sin,m=still?0:1,L=rec&&face===2?.5:1;
   gl(200+90*m*s(t*.13),770+20*m*s(t*.21),250+40*E[0],C1,(.10+.42*E[0])*L);gl(60+60*m*s(t*.17+1),500+50*m*s(t*.11),210,C2,(.12+.34*E[1])*L);gl(350+40*m*s(t*.15+2),430+60*m*s(t*.12+3),190,C1,(.05+.34*E[2])*L);gl(200+120*m*s(t*.1+4),190+30*m*s(t*.14),230,C2,(.10+.3*E[3])*L);

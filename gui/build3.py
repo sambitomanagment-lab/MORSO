@@ -10,6 +10,7 @@ a=t.index('function sdf(');b=t.index('// =================== telaio comune');t=t
 t=t.replace('<canvas id="liq"></canvas>','<canvas id="glow"></canvas><div id="grain"></div>').replace('T=/*THUMBS*/0','P3='+json.dumps(use))
 a=t.index('content="Prototipo')+9;b=t.index('"',a);t=t[:a]+'Prototipo funzionante del pannello del plugin visualizer MORSO: lastra opaca nel colore della palette, luci morbide che seguono la musica, manopole, ghiera e tasti resi in 3D. La forma si vede nell’oblò. Si prova il pannello o la finestra intera ridimensionabile.'+t[b:]
 t=t.replace("UI.q=1;","UI.q=.7;")
+t=t.replace("['Studio','Bianco','Puro'].includes(p[0])?'#ffffff':p[3]","NEU(p)?'#ffffff':p[3]")
 sh={p.stem:p.read_text() for p in (R/'shaders').glob('*.glsl')}
 t=t.replace('/*ENGINE*/',(R/'web/engine.js').read_text()).replace('/*SHADERS*/0',json.dumps(sh)).replace('/*CORE*/0',json.dumps(json.loads((R/'core.json').read_text()),ensure_ascii=False))
 (G/'strumento.html').write_text(t);print(len(t),sum(map(len,use.values())))
