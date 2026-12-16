@@ -1,31 +1,40 @@
 // Prova end-to-end: suona un WAV nel plugin, registra, esporta un video e verifica che l'audio non cambi.
 #include "../Source/PluginEditor.h"
+// trasporto finto, come quello di una DAW
+struct Head : juce::AudioPlayHead { double t = 0; bool run = true; juce::Optional<PositionInfo> getPosition() const override { PositionInfo i; i.setTimeInSeconds (t); i.setIsPlaying (run); return i; } };
 struct App : juce::JUCEApplication, juce::Timer
 {
     const juce::String getApplicationName() override { return "MorsoTest"; }
     const juce::String getApplicationVersion() override { return "1"; }
-    std::unique_ptr<MorsoProcessor> p; std::unique_ptr<MorsoEditor> e; juce::AudioBuffer<float> a; int pos = 0, phase = 0, tick = 0; double sr = 44100; juce::File out; float maxDiff = 0; bool args2 = false; double secs = 5;
+    Head head; std::unique_ptr<MorsoProcessor> p; std::unique_ptr<MorsoEditor> e; juce::AudioBuffer<float> a; int pos = 0, phase = 0, tick = 0; double sr = 44100; juce::File out; float maxDiff = 0; bool args2 = false, asked = false; double secs = 5;
     void initialise (const juce::String&) override
     {
         auto args = getCommandLineParameterArray(); juce::AudioFormatManager fm; fm.registerBasicFormats();
         std::unique_ptr<juce::AudioFormatReader> r (fm.createReaderFor (juce::File (args[0]))); out = juce::File (args[1]); sr = r->sampleRate;
         a.setSize (2, (int) r->lengthInSamples); r->read (&a, 0, a.getNumSamples(), 0, true, true);
-        p = std::make_unique<MorsoProcessor>(); p->setPlayConfigDetails (2, 2, sr, 512); p->prepareToPlay (sr, 512);
+        p = std::make_unique<MorsoProcessor>(); p->setPlayConfigDetails (2, 2, sr, 512); p->prepareToPlay (sr, 512); if (! juce::SystemStats::getEnvironmentVariable ("NOHEAD", {}).isNotEmpty()) p->setPlayHead (&head);
         p->applyPreset (args[2].getIntValue()); auto ev = [] (const char* n) { return (float) juce::SystemStats::getEnvironmentVariable (n, "0").getIntValue(); }; p->set ("fps", ev ("FPS")); p->set ("res", ev ("RES")); p->set ("rq", args.size() > 5 ? 1.f : 0.f); if (args.size() > 3) p->set ("fmt", (float) args[3].getIntValue());
         juce::MemoryBlock st; p->getStateInformation (st); p->set ("layout", 0); p->setStateInformation (st.getData(), (int) st.getSize());
         e.reset (static_cast<MorsoEditor*> (p->createEditor())); e->addToDesktop (0); e->setTopLeftPosition (0, 0); e->setVisible (true); if (auto z = juce::SystemStats::getEnvironmentVariable ("ZOOM", {}).getIntValue()) e->setSize (1280 * z / 100, 860 * z / 100);
-        args2 = args.size() > 4 && args[4] == "long"; if (args.size() > 4 && ! args2) secs = args[4].getDoubleValue(); p->startRec(); startTimer (20);
+        args2 = args.size() > 4 && args[4] == "long"; if (args.size() > 4 && ! args2) secs = args[4].getDoubleValue(); if (! args2) p->startRec(); startTimer (20);
     }
     void timerCallback() override
     {
         if (phase == 0)
         {
-            for (int b = 0; b < 2; ++b) { juce::AudioBuffer<float> x (2, 512); juce::MidiBuffer m; for (int c = 0; c < 2; ++c) x.copyFrom (c, 0, a, c, pos, 512); p->processBlock (x, m); for (int c = 0; c < 2; ++c) for (int i = 0; i < 512; ++i) maxDiff = std::max (maxDiff, std::abs (x.getSample (c, i) - a.getSample (c, pos + i))); pos += 512; }
+            for (int b = 0; b < 2; ++b) { juce::AudioBuffer<float> x (2, 512); juce::MidiBuffer m; for (int c = 0; c < 2; ++c) x.copyFrom (c, 0, a, c, pos, 512); head.t = pos / sr; p->processBlock (x, m); for (int c = 0; c < 2; ++c) for (int i = 0; i < 512; ++i) maxDiff = std::max (maxDiff, std::abs (x.getSample (c, i) - a.getSample (c, pos + i))); pos += 512; }
             if (pos > 132300) p->set ("p1_pal", 2);                       // automazione a 3 secondi
-            if (args2 && pos > sr * 10) pos = 0;   // "tieni": solo finestra, per le schermate
+            if (args2 && pos > a.getNumSamples() - 2048) pos = 0;   // "tieni": solo finestra, per le schermate
             if (! args2 && pos > sr * secs) { p->stopRec(); phase = 1; std::cout << e->stage.diagnostics() << "\naudio diff " << maxDiff << " rec " << p->recSamples << " snaps " << p->snaps.size() << " err[" << e->stage.error() << "]\n"; }
         }
-        else if (phase == 1 && ++tick > 30) { auto prev = e->stage.onExportDone; e->stage.onExportDone = [this] (bool ok, juce::File f, juce::String w) { std::cout << "export " << ok << " " << f.getSize() << " " << w << "\n"; phase = 3; tick = 0; }; e->exportTo (out); phase = 2; }
+        else if (phase == 1 && ! asked)
+        {
+            asked = true;   // STILL: salva fotogramma e copertina; poi un progetto della beta 2 deve ritrovare la palette giusta
+            auto keep = [this] (const char* n) { return [this, n] (juce::Image im) { std::cout << n << " " << im.getWidth() << "x" << im.getHeight() << "\n"; auto f = out.getSiblingFile (n); f.deleteFile(); if (im.isValid()) { juce::FileOutputStream o (f); juce::PNGImageFormat().writeImageToStream (im, o); } }; };
+            e->stage.onStill = [this, keep] (juce::Image im) { keep ("fotogramma.png") (im); e->stage.onStill = keep ("copertina.png"); e->stage.askCover(); }; e->stage.askStill (1920, 1080);
+            MorsoProcessor q; juce::XmlElement x ("Morso"); auto* c = x.createNewChildElement ("PARAM"); c->setAttribute ("id", "p1_pal"); c->setAttribute ("value", 7); juce::MemoryBlock m; juce::AudioProcessor::copyXmlToBinary (x, m); q.setStateInformation (m.getData(), (int) m.getSize()); std::cout << "beta 2 Bianco -> " << Core::names ("palettes")[q.choice ("p1_pal")] << "\n";
+        }
+        else if (phase == 1 && ++tick > 260) { auto prev = e->stage.onExportDone; e->stage.onExportDone = [this] (bool ok, juce::File f, juce::String w) { std::cout << "export " << ok << " " << f.getSize() << " " << w << "\n"; phase = 3; tick = 0; }; e->exportTo (out); phase = 2; }
         else if (phase == 3 && ++tick > 100) quit();
     }
     void shutdown() override { stopTimer(); e.reset(); p.reset(); }

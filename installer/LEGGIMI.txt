@@ -1,4 +1,4 @@
-MORSO 0.9.0 beta 2
+MORSO 0.9.0 beta 3
 
 Trasforma l'audio in liquidi 3D. Si mette come effetto su un canale o sul master: il suono non cambia.
 
@@ -15,29 +15,37 @@ Windows (10 o 11, 64 bit)
 
 Se non compare, fai cercare di nuovo i plugin alla DAW.
 
-NOVITA DELLA BETA 2
+NOVITA DELLA BETA 3
 
-La finestra ora scala tutta insieme: trascina l'angolo oppure scegli 75, 100, 125 o 150% dal pulsante in alto.
+- Interfaccia nuova: il video lascia una scia, e la scia diventa la striscia del brano.
+- 18 palette nuove. I progetti della beta 2 passano da soli alla più vicina.
+- Linee molto più nitide, anche nel vetro, e luci senza alone.
+- Rivedi la ripresa prima di esportarla. Salva un fotogramma in HD o 4K, o la copertina del brano.
 
 USARE
 
 1. Metti MORSO su un canale o sul master e premi Play.
-2. Scegli una scena. Clicca un pannello per cambiarne forma, materiale, colore e cosa ascolta.
-3. Per il video: Rec, poi Play. Ferma la DAW, premi "Crea video" e tieni aperta la finestra finché finisce.
-   Esce un .mov con l'audio. Per le prove usa Veloce, 30 fps, HD.
+2. Scegli forma, materiale e luce. In "Scena" trovi dieci scene pronte.
+3. Trascina la freccetta bianca sotto il video: decide da dove esce la scia. Doppio clic e torna automatica.
+4. Tieni premuto sul video per vederlo intero. Con più riquadri, clicca quello da regolare.
+5. La striscia si scrive mentre il brano suona. Clicca un punto: torna il look che avevi lì. "Riscrivi" la ricomincia.
+6. Per il video: Registra, poi Play. Quando hai finito, Ferma. Poi Rivedi, Rifai, Esporta o Chiudi.
+   Esce un .mov con l'audio: tieni aperta la finestra finché finisce. Per le prove usa Veloce, 30, HD.
+
+MORSO non cambia il suono. Solo mentre premi "Rivedi" senti la ripresa al posto della traccia.
 
 COSA PROVARE (15 minuti)
 
 1. Si apre senza problemi? Quanto ci mette la prima volta?
 2. Su un pezzo tuo, i movimenti seguono la musica?
-3. Va fluido o a scatti? Con un pannello e con quattro?
-4. Registra 15 secondi e crea il video: funziona? Audio e immagine sono a tempo?
+3. Va fluido o a scatti? Con un riquadro e con quattro?
+4. Registra 15 secondi, rivedi ed esporta: funziona? Audio e immagine sono a tempo?
 5. Salva il progetto, chiudi, riapri: ritrovi la stessa scena?
 6. Metti due MORSO su due canali diversi.
 
 COSA SCRIVERCI
 
-Premi "Segnala" in MORSO: copia i dati tecnici. Incollali e aggiungi:
+In "Video" premi "Segnala": copia i dati tecnici. Incollali e aggiungi:
 - Cosa stavi facendo e cosa è successo
 - Le tre forme migliori e quelle da togliere
 - La cosa che ti manca di più
@@ -48,4 +56,4 @@ DISINSTALLARE
 Mac: elimina MORSO.vst3 da /Library/Audio/Plug-Ins/VST3, MORSO.component da /Library/Audio/Plug-Ins/Components e MORSO da Applicazioni.
 Windows: Impostazioni > App > MORSO > Disinstalla.
 
-Font Anybody, licenza SIL OFL 1.1. Realizzato con JUCE.
+Font Anybody e Hanken Grotesk, licenza SIL OFL 1.1. Realizzato con JUCE.

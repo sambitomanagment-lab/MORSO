@@ -21,6 +21,7 @@ public:
     void blitLast (int w, int h, unsigned int target);   // ricopia l'ultimo renderToPixels
     float jitter[2] { 0, 0 };       // usato solo se temporal e' falso
     bool temporal = true;           // ricostruzione temporale: dal vivo e nell'export veloce
+    unsigned int lastTexture() const { return out.id; }   // l'ultimo renderToPixels, per mostrarlo
     int numModules() const { return ids.size(); }
 
 private:
