@@ -1,0 +1,15 @@
+{
+"modules":[["mercurio", "Mercurio"], ["ferro", "Ferro"], ["nastro", "Nastro"], ["colata", "Colata"], ["stagno", "Stagno"], ["lattice", "Lattice"], ["membrana", "Membrana"], ["gorgo", "Gorgo"], ["colonna", "Colonna"], ["labirinto", "Labirinto"]],
+"sim":["colata", "stagno"],
+"materials":["Cromo", "Ossidiana", "Vetro", "Olio", "Gel", "Perla"],
+"palettes":[["Studio", "#040506", "#4b6a94", "#b9c8dc", "#ffffff"], ["Sangue", "#050102", "#4a12a0", "#ff1c33", "#fff0ea"], ["Acido", "#020402", "#00806c", "#a8f51e", "#fbffe8"], ["Abisso", "#010308", "#2430ff", "#16bfff", "#eef8ff"], ["Eclissi", "#050207", "#ff4a22", "#7a35ff", "#fff0f6"], ["Magma", "#060201", "#c0002a", "#ff7d1c", "#fff1d6"], ["Aurora", "#010504", "#ff3fae", "#14e6a8", "#f2fffa"], ["Bianco", "#dedfe1", "#7f8ba0", "#c9ced6", "#ffffff"], ["Puro", "#030303", "#8c8c8c", "#dcdcdc", "#ffffff"]],
+"sources":["Tutto", "Bassi", "Medi", "Alti"],
+"layouts":["Intero", "Duo", "Trio", "Griglia"],
+"formats":[["9:16", 1080, 1920], ["4:5", 1080, 1350], ["1:1", 1080, 1080], ["16:9", 1920, 1080]],
+"backgrounds":["Nero", "Tinta", "Bianco", "Verde"],
+"mirrors":["No", "Asse", "Croce"],
+"panel":[["int", "Intensità", 0.8], ["flu", "Densità", 0.35], ["vel", "Velocità", 0.5], ["zoom", "Zoom", 0.5]],
+"global":[["gain", "Sensibilità", 0.5], ["move", "Movimento", 0.5], ["glow", "Bagliore", 0.4], ["light", "Luci", 0.5], ["lens", "Obiettivo", 0.2]],
+"defaults":[[0, 0, 0, 0], [3, 1, 0, 3], [2, 0, 0, 0], [7, 1, 0, 0]],
+"presets":[{"name": "Mercurio", "layout": 0, "mir": 0, "p": [[0, 0, 8, 0, 0.8, 0.35, 0.5, 0.5]], "g": [0.5, 0.5, 0.4, 0.5, 0.2]}, {"name": "Ferro vivo", "layout": 0, "mir": 0, "p": [[1, 0, 1, 1, 0.85, 0.3, 0.45, 0.5]], "g": [0.5, 0.5, 0.5, 0.5, 0.2]}, {"name": "Vetro soffiato", "layout": 0, "mir": 0, "p": [[6, 0, 4, 2, 0.8, 0.4, 0.45, 0.5]], "g": [0.5, 0.5, 0.45, 0.5, 0.2]}, {"name": "Petrolio", "layout": 0, "mir": 0, "p": [[3, 0, 6, 3, 0.85, 0.35, 0.5, 0.5]], "g": [0.5, 0.5, 0.35, 0.5, 0.25]}, {"name": "Gorgo", "layout": 0, "mir": 0, "p": [[7, 0, 8, 0, 0.85, 0.35, 0.5, 0.5]], "g": [0.5, 0.5, 0.5, 0.5, 0.2]}, {"name": "Quattro stati", "layout": 3, "mir": 0, "p": [[0, 0, 4, 0, 0.8, 0.35, 0.5, 0.5], [3, 0, 5, 4, 0.85, 0.35, 0.5, 0.5], [1, 0, 3, 1, 0.85, 0.35, 0.5, 0.5], [2, 1, 6, 3, 0.8, 0.35, 0.5, 0.5]], "g": [0.5, 0.5, 0.4, 0.5, 0.15]}, {"name": "Set bianco", "layout": 0, "mir": 0, "p": [[1, 0, 7, 1, 0.8, 0.35, 0.45, 0.45]], "g": [0.5, 0.5, 0.1, 0.5, 0.15]}, {"name": "Doppio", "layout": 1, "mir": 0, "p": [[5, 0, 0, 0, 0.85, 0.4, 0.5, 0.5], [8, 0, 0, 0, 0.85, 0.35, 0.5, 0.5]], "g": [0.5, 0.5, 0.4, 0.5, 0.2]}, {"name": "Trittico", "layout": 2, "mir": 0, "p": [[2, 0, 1, 0, 0.8, 0.35, 0.5, 0.5], [6, 1, 1, 4, 0.8, 0.35, 0.5, 0.5], [7, 1, 1, 0, 0.85, 0.35, 0.5, 0.5]], "g": [0.5, 0.5, 0.4, 0.5, 0.15]}, {"name": "Labirinto", "layout": 0, "mir": 0, "p": [[9, 0, 8, 0, 0.85, 0.35, 0.5, 0.5]], "g": [0.5, 0.5, 0.35, 0.5, 0.2]}]
+}

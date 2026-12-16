@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="1">
+  <title>MORSO 0.9.0 beta 1</title>
+  <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+  <volume-check><allowed-os-versions><os-version min="11.0"/></allowed-os-versions></volume-check>
+  <choices-outline><line choice="vst3"/><line choice="au"/><line choice="app"/></choices-outline>
+  <choice id="vst3" title="Plugin VST3" description="Ableton Live, FL Studio, Cubase, Studio One, Reaper, Bitwig"><pkg-ref id="com.morso.visualizer.vst3"/></choice>
+  <choice id="au" title="Plugin Audio Unit" description="Logic Pro, GarageBand, Ableton Live"><pkg-ref id="com.morso.visualizer.au"/></choice>
+  <choice id="app" title="App autonoma" description="MORSO senza DAW"><pkg-ref id="com.morso.visualizer.app"/></choice>
+  <pkg-ref id="com.morso.visualizer.vst3">vst3.pkg</pkg-ref>
+  <pkg-ref id="com.morso.visualizer.au">au.pkg</pkg-ref>
+  <pkg-ref id="com.morso.visualizer.app">app.pkg</pkg-ref>
+</installer-gui-script>
