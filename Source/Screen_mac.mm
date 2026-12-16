@@ -33,7 +33,7 @@ struct Screen::Impl : juce::Thread, juce::Timer
     }
     ~Impl() override
     {
-        stopTimer(); signalThreadShouldExit(); beat.signal(); stopThread (10000);
+        stopTimer(); signalThreadShouldExit(); beat.signal(); stopThread (-1);
         if (link != nullptr) { CVDisplayLinkStop (link); CVDisplayLinkRelease (link); }
         attachment = nullptr; layer.contents = nil; [layer release]; [view release];
     }
