@@ -39,7 +39,7 @@ def testa(r,title,desc,url,img,ld,tipo='',meta='',extra='',cls='',q=None):
 <a class="marchio" href="{r or './'}">MORSO</a>
 <nav class="voci" aria-label="Morso">
 <a href="{r}prova/"{' aria-current="page"' if cur=='prova' else ''} data-t="nav.try">{I['nav.try']}</a>
-<a href="{r}guide/"{' aria-current="page"' if cur=='guide' else ''} data-t="nav.guides">{I['nav.guides']}</a>
+
 <a href="{r}#domande" data-t="nav.faq">{I['nav.faq']}</a>
 <a href="{r}#dettagli" data-t="nav.specs">{I['nav.specs']}</a>
 </nav>
@@ -50,7 +50,7 @@ def testa(r,title,desc,url,img,ld,tipo='',meta='',extra='',cls='',q=None):
 def compra(cl='b'):return f'<a class="{cl}" href="#prezzo" data-compra data-t="cta.buy">{I["cta.buy"]}</a>'
 def piede(r,js=(),foot=True):
     f=f'''<footer class="piede buio"><div class="dentro">{t('foot.note','p')}
-<a href="{r}prova/" data-t="nav.try">{I['nav.try']}</a><a href="{r}guide/" data-t="nav.guides">{I['nav.guides']}</a><a href="{r}#domande" data-t="nav.faq">{I['nav.faq']}</a><a data-contatto hidden data-t="foot.contact">{I['foot.contact']}</a><a data-ig hidden>Instagram</a></div></footer>
+<a href="{r}prova/" data-t="nav.try">{I['nav.try']}</a><a href="{r}#domande" data-t="nav.faq">{I['nav.faq']}</a><a data-contatto hidden data-t="foot.contact">{I['foot.contact']}</a><a data-ig hidden>Instagram</a></div></footer>
 ''' if foot else ''
     return f+f'''<dialog id="acquisto" aria-labelledby="acqt">{t('buy.title','h2','','id="acqt"')}{t('buy.sub','p')}
 <form hidden><label for="acqm" data-t="buy.mail">{I['buy.mail']}</label><input id="acqm" type="email" required autocomplete="email" data-ph="buy.label" placeholder="{I['buy.label']}"><button class="b" data-t="buy.send">{I['buy.send']}</button>{t('buy.privacy','small')}</form>
@@ -109,7 +109,7 @@ prova=testa('../',I['m.ptitle'],I['m.pdesc'],'/prova/','og.jpg',[{"@context":"ht
 (O/'link').mkdir(exist_ok=True)
 lk=testa('../',I['m.ltitle'],I['m.ldesc'],'/link/','og.jpg',[],meta='m.l',extra='\n<meta name="robots" content="noindex">')
 lk=re.sub(r'<header class="testa">.*?</header>\n','<header class="testa" hidden><button class="apri"></button></header>\n',lk,flags=re.S)+f'''<main id="contenuto" class="bio"><picture><source media="(min-aspect-ratio:11/10)" srcset="../{IMG}hero_d2.webp 2400w, ../{IMG}hero_d4.webp 4000w" sizes="max(100vw, 137vh)"><img src="../{IMG}hero_m3.webp" width="1290" height="2550" alt=""></picture><div>{t('h.title','h1')}
-<a class="b" href="../prova/#guida" data-t="cta.try">{I['cta.try']}</a>{compra()}<a class="b piano" href="../guide/" data-t="l.guides">{I['l.guides']}</a>
+<a class="b" href="../prova/#guida" data-t="cta.try">{I['cta.try']}</a>{compra()}
 <div class="lingua" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true" aria-label="Italiano">IT</button><button type="button" data-l="en" aria-pressed="false" aria-label="English">EN</button></div></div></main>
 '''+piede('../',foot=False)
 (O/'link/index.html').write_text(lk)

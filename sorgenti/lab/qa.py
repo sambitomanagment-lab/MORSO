@@ -25,7 +25,7 @@ with sync_playwright() as p:
         n='m' if m else 'd';g=page(b,m);g.goto('http://localhost:8123/guide/spotify-canvas-dimensioni/');g.wait_for_timeout(400);g.screenshot(path=f'/tmp/a_{n}.png',full_page=True);g.goto('http://localhost:8123/guide/');g.wait_for_timeout(300)
         for y in range(0,9000,700):g.evaluate(f'scrollTo(0,{y})');g.wait_for_timeout(60)
         g.evaluate('scrollTo(0,0)');g.screenshot(path=f'/tmp/i_{n}.png',full_page=True);g.fill('#cerca','canvas');print('ricerca canvas:',g.evaluate("[...document.querySelectorAll('.cat:not([hidden]) li:not([hidden])')].length"))
-    g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('file:///home/claude/sito/out/index.html');g.click('a[data-t="nav.guides"]');g.wait_for_timeout(300);g.click('.lista a');g.wait_for_timeout(300);print('da file:',g.url,g.evaluate("getComputedStyle(document.body).backgroundColor"));b.close()
+    g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('file:///home/claude/sito/out/index.html');g.goto('http://localhost:8123/guide/');g.wait_for_timeout(300);g.click('.lista a');g.wait_for_timeout(300);print('da file:',g.url,g.evaluate("getComputedStyle(document.body).backgroundColor"));b.close()
 from PIL import Image
 o=Image.new('RGB',(2060,2300),'red');a=Image.open('/tmp/a_m.png');o.paste(a.crop((0,0,390,2300)),(0,0));o.paste(a.crop((0,a.height-2300,390,a.height)),(400,0))
 d=Image.open('/tmp/a_d.png').resize((720,int(Image.open('/tmp/a_d.png').height/2)));o.paste(d.crop((0,0,720,2300)),(800,0));i=Image.open('/tmp/i_d.png');i=i.resize((500,int(i.height*500/1440)));o.paste(i.crop((0,0,500,2300)),(1540,0));o.save('/tmp/z.png')
