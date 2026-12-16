@@ -20,6 +20,7 @@ struct App : juce::JUCEApplication, juce::Timer
     }
     void timerCallback() override
     {
+        static int beat = 0; if (++beat % 250 == 0) std::cout << "fase " << phase << " fps" << e->stage.diagnostics().fromFirstOccurrenceOf ("Fluidita:", false, false).upToFirstOccurrenceOf ("\n", false, false) << std::endl;
         if (phase == 0)
         {
             for (int b = 0; b < 2; ++b) { juce::AudioBuffer<float> x (2, 512); juce::MidiBuffer m; for (int c = 0; c < 2; ++c) x.copyFrom (c, 0, a, c, pos, 512); head.t = pos / sr; p->processBlock (x, m); for (int c = 0; c < 2; ++c) for (int i = 0; i < 512; ++i) maxDiff = std::max (maxDiff, std::abs (x.getSample (c, i) - a.getSample (c, pos + i))); pos += 512; }

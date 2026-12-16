@@ -1,0 +1,23 @@
+name: Prova Mac
+on:
+  push:
+    branches: [prova]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B prova -G Ninja -DCMAKE_BUILD_TYPE=Release -DMORSO_TESTS=ON && cmake --build prova --target MorsoTest > b.log 2>&1 || { tail -30 b.log; exit 1; }
+      - name: Esegui
+        run: |
+          python3 -c "
+          import wave,math,struct
+          w=wave.open('in.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(44100)
+          for i in range(44100*12):
+              t=i/44100;b=t%.43;v=int(20000*math.sin(300*b)*math.exp(-8*b)+4000*math.sin(690*t));w.writeframesraw(struct.pack('<hh',v,v))"
+          prova/MorsoTest_artefacts/Release/MorsoTest.app/Contents/MacOS/MorsoTest "$PWD/in.wav" "$PWD/out.mov" 6 2 0.3 > t.log 2>&1 & P=$!
+          for i in 1 2 3 4 5 6 7 8; do sleep 40; echo "== ${i}"; cat t.log | tail -25; kill -0 $P 2>/dev/null || break; if [ $i = 1 ] || [ $i = 4 ]; then sample $P 2 -f s.txt >/dev/null 2>&1; grep -E "Thread_|morso|Morso|Stage|Renderer|gl[A-Z]|CGL|GLD|wait" s.txt | head -60 | cut -c1-200; fi; if [ $i = 2 ]; then screencapture -x s.png && ls -la s.png; fi; done
+          ls -la; kill $P 2>/dev/null || true
