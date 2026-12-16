@@ -1,0 +1,207 @@
+=== formato-video-tiktok | Formato video TikTok: le misure giuste | Formato video TikTok: dimensioni e misure giuste | Dimensioni, proporzioni, file e area sicura per i video TikTok. Con le impostazioni di esportazione per chi pubblica musica.
+Il formato giusto per TikTok è verticale, **1080 × 1920 pixel, in 9:16**, in MP4 o MOV. Tutto il resto serve a non farsi coprire dalle scritte dell'app e a non perdere qualità.
+## Le misure in breve
+| Voce | Valore |
+| Proporzioni | 9:16 |
+| Risoluzione | 1080 × 1920 |
+| File | MP4 o MOV |
+| Fotogrammi | 30 o 60 al secondo |
+| Codec | H.264 |
+TikTok accetta anche video quadrati e orizzontali, ma li mostra con due fasce vuote. Su un telefono vuol dire regalare metà dello schermo.
+## L'area sicura
+Sopra il tuo video ci sono pulsanti, nome, didascalia e barra del suono. Tieni le cose importanti lontane da:
+- la parte alta, circa 130 pixel
+- la fascia destra, circa 140 pixel
+- la parte bassa, circa 400 pixel
+Sono misure prudenti, perché la didascalia può essere corta o lunga e l'app cambia spesso. In pratica: soggetto al centro, titolo nel terzo superiore.
+## Quanto deve durare
+TikTok accetta anche video di molti minuti. Per far scoprire un brano però parti da **15-30 secondi** e comincia dal punto più forte.
+> Esempio per un beat: apri due battute prima del drop. Chi guarda ha un paio di secondi per capire il genere, poi arriva il colpo. Non iniziare dall'intro del brano.
+## Come esportare senza perdere qualità
+1. Esporta a 1080 × 1920. Il 4K pesa di più e l'app di solito lo riduce.
+2. Usa un bitrate tra 10 e 16 Mbps.
+3. Tieni gli stessi fotogrammi al secondo del progetto.
+4. Nell'app attiva il caricamento in alta qualità, se c'è l'opzione.
+5. Carica con una buona connessione e non passare il file da chat che lo comprimono.
+Le immagini scure con sfumature sono le più fragili. Un po' di grana e un contrasto più deciso aiutano.
+## Verticale vero, non ritagliato
+Un video 16:9 tagliato in verticale perde circa due terzi dell'immagine. Se il soggetto è una forma al centro può andare. Se no, conviene ricomporre. Con un visualizer basta cambiare formato prima di registrare: puoi farti un'idea nella [prova di Morso](prova), passando da 16:9 a 4:5. Il 9:16 è nel plugin.
+Pubblichi anche altrove? Il confronto completo è in [9:16, 1:1 o 16:9](formato-verticale-quadrato-orizzontale).
+?? Che dimensione ha la copertina di TikTok?
+Stesso formato del video, 1080 × 1920. Nel profilo però si vede una porzione più piccola, quindi metti il titolo al centro.
+?? Posso caricare un video orizzontale?
+Sì, ma occuperà solo una fascia dello schermo. Ha senso per riprese larghe o filmati lunghi.
+?? MP4 o MOV?
+Vanno bene entrambi. Se il MOV è molto pesante, convertilo in MP4 H.264: si carica prima.
+@@ formato-reels-musica promuovere-musica-tiktok formato-verticale-quadrato-orizzontale
+
+=== formato-reels-musica | Formato Reels per chi fa musica | Formato Reels per chi fa musica: misure e durata | Misure, durata, copertina e area sicura dei Reels di Instagram, spiegate per producer e artisti che pubblicano brani e beat.
+Un Reel è verticale, **1080 × 1920 pixel in 9:16**. Fin qui è uguale a TikTok. Cambiano la copertina, che nel profilo viene tagliata, e la durata oltre la quale perdi visibilità.
+## Le misure
+| Voce | Valore |
+| Video | 1080 × 1920, 9:16 |
+| File | MP4 o MOV, H.264 |
+| Fotogrammi | 30 o 60 al secondo |
+| Copertina | 1080 × 1920 |
+| Anteprima nel profilo | 3:4, la parte centrale |
+## La copertina viene tagliata
+Nella griglia del profilo le anteprime sono in 3:4. Della tua copertina si vedono i 1080 × 1440 pixel centrali: spariscono circa 240 pixel sopra e 240 sotto. Titolo e soggetto vanno dentro quella zona.
+> Esempio: copertina con la forma del visualizer al centro e il nome del beat subito sotto. Se il nome sta in fondo, nel profilo non si vedrà mai.
+## Quanto deve durare
+Instagram accetta Reel anche lunghi, ma quelli oltre i **3 minuti** di norma non vengono consigliati a chi non ti segue. Per un brano nuovo resta tra 15 e 45 secondi. Un beat intero sta meglio su YouTube.
+## L'area sicura
+In basso ci sono nome, didascalia e audio. A destra i pulsanti. Lascia libero circa un terzo in basso e una fascia a destra. Non scrivere mai il titolo in fondo.
+## L'audio: il dettaglio che conta
+Se il tuo brano è già distribuito, cerca il suono ufficiale nella libreria di Instagram e usa quello. Così chi apprezza il Reel può toccare il titolo, arrivare al brano e usarlo per i suoi video. Se carichi il video con l'audio già dentro, viene chiamato "audio originale" e non porta al brano.
+Un modo pratico: carica il video con il suo audio, aggiungi il suono ufficiale, allinealo e poi abbassa a zero l'audio originale.
+## Cosa pubblicare, oltre al brano finito
+- Il momento in cui il beat prende forma, con lo schermo e le mani.
+- Il drop con un visualizer a tutto schermo.
+- Prima e dopo: il campione di partenza e il beat finito.
+Per il secondo tipo ti basta registrare il visualizer in 9:16. Intanto puoi scegliere forma e luce per il tuo brano nella [prova di Morso](prova). Per la strategia c'è [come promuovere la musica su Instagram](promuovere-musica-instagram).
+?? I Reels e TikTok usano lo stesso file?
+Sì, il video è identico. Esporta la versione pulita dal tuo programma: non scaricare da TikTok il video con il loro marchio.
+?? Perché il Reel perde qualità dopo il caricamento?
+Instagram ricomprime ogni video. Parti da 1080 × 1920 con bitrate alto e attiva il caricamento in alta qualità nelle impostazioni dell'app.
+?? Posso cambiare la copertina dopo?
+Di solito sì, dalla modifica del Reel. Controlla sempre come appare nella griglia del profilo.
+@@ promuovere-musica-instagram formato-video-tiktok creare-copertina-spotify
+
+=== formato-verticale-quadrato-orizzontale | 9:16, 1:1 o 16:9: quale formato scegliere | 9:16, 4:5, 1:1 o 16:9? Quale formato scegliere | Quale formato video usare per YouTube, TikTok, Reels, Canvas e feed. Con una tabella e un metodo per fare tutto da un solo progetto.
+Scegli il formato in base a dove pubblichi: 16:9 per YouTube, 9:16 per TikTok, Reels, Shorts e Canvas, 4:5 o 1:1 per il feed. Se puoi farne solo due, fai 16:9 e 9:16.
+## Tabella rapida
+| Formato | Pixel | Dove |
+| 16:9 | 1920 × 1080 | YouTube, schermi, proiezioni |
+| 9:16 | 1080 × 1920 | TikTok, Reels, Shorts, Storie, Canvas |
+| 4:5 | 1080 × 1350 | Feed di Instagram e Facebook |
+| 1:1 | 1080 × 1080 | Feed, copertine, anteprime di beat |
+## Come leggere i numeri
+Il primo numero è la larghezza, il secondo l'altezza. 9:16 vuol dire 9 parti di larghezza e 16 di altezza, quindi è alto. 16:9 è il contrario.
+## Perché non basta ritagliare
+Da un 16:9 puoi ricavare un 9:16, ma tieni circa un terzo dell'immagine. Quello che stava ai lati sparisce. Al contrario, un verticale dentro un orizzontale lascia due fasce vuote.
+Il ritaglio funziona solo se il soggetto è al centro, occupa meno di un terzo della larghezza e non ci sono scritte.
+## Un progetto, quattro video
+1. **Componi al centro.** Forma in mezzo, spazio libero intorno.
+2. **Tieni fuori il testo** dalla registrazione. Lo aggiungi dopo, in ogni formato.
+3. **Registra ogni formato**, non ritagliarlo.
+4. **Adatta la durata.** Brano intero in 16:9, quindici o trenta secondi in verticale.
+5. **Dai nomi chiari** ai file: "Notte 16x9 intero", "Notte 9x16 drop".
+> Esempio con quattro riquadri: in 16:9 una griglia due per due funziona bene. In 9:16 gli stessi quattro riquadri diventano stretti e alti. Meglio passare a due, uno sopra l'altro.
+Con uno strumento che ricompone la scena il lavoro è breve. In [Morso](prova) cambi formato e la forma si riadatta da sola: nella prova puoi vederlo tra 16:9 e 4:5, nel plugin ci sono tutti e quattro.
+## Quale scegliere se hai poco tempo
+- Vendi beat: 16:9 per YouTube, poi un 9:16 del drop.
+- Esce un singolo: 9:16 per i social e il Canvas, poi 16:9.
+- Solo profilo Instagram: 9:16 per i Reels, 4:5 per i post.
+Le specifiche piattaforma per piattaforma sono in [formato video TikTok](formato-video-tiktok), [formato Reels](formato-reels-musica) e [Canvas di Spotify](spotify-canvas-dimensioni).
+?? Il 4:5 è meglio dell'1:1?
+Nel feed occupa più altezza, quindi si nota di più. L'1:1 resta comodo quando vuoi usare la stessa immagine anche come copertina.
+?? Posso caricare un video verticale su YouTube?
+Sì. I video verticali brevi vengono trattati come Shorts. Per un brano intero da ascoltare su computer o TV resta meglio il 16:9.
+?? Serve il 4K?
+Per i social no. Per YouTube può aiutare la qualità dopo la compressione, soprattutto con immagini scure.
+@@ formato-video-tiktok visualizer-per-youtube spotify-canvas-dimensioni
+
+=== promuovere-musica-tiktok | Come promuovere la propria musica su TikTok | Come promuovere la propria musica su TikTok | Un metodo concreto per far ascoltare la tua musica su TikTok: scegliere il pezzo giusto, idee di video, ritmo di pubblicazione, errori.
+Su TikTok non promuovi una canzone, promuovi **quindici secondi** di una canzone. Se scegli bene quel pezzo e lo mostri in modi diversi, il resto è costanza. Ecco un metodo che non richiede budget.
+## Scegli il pezzo
+Ascolta il brano e segna i punti in cui ti viene voglia di alzare il volume. Di solito sono due o tre. Taglia clip da 15 secondi che inizino poco prima di ciascuno. Non decidere tu qual è la migliore: pubblicale e guarda i dati.
+## Cinque idee di video che non chiedono un balletto
+1. **Come è nato.** Il campione originale, poi la trasformazione, poi il beat finito.
+2. **Il suono strano.** Registri un rumore in cucina e lo fai diventare una percussione.
+3. **Solo immagine e suono.** Il drop con un visualizer a tutto schermo e il titolo.
+4. **La domanda.** "Chi ci mettereste sopra?" Funziona bene con i type beat.
+5. **Due versioni.** La prima bozza e quella definitiva, una dopo l'altra.
+La terza è la più veloce da produrre in serie: con un plugin la registri in 9:16 in pochi minuti. Per scegliere lo stile puoi partire dalla [prova di Morso nel browser](prova).
+## Un ritmo sostenibile
+> Esempio di due settimane per un brano: otto video. Tre con lo stesso pezzo e immagini diverse, tre sul dietro le quinte, uno in cui rispondi a un commento, uno con un pezzo diverso. Alla fine ripeti il formato che ha trattenuto di più le persone.
+Meglio quattro video a settimana per due mesi che venti in tre giorni.
+## Cosa guardare nei dati
+- **Tempo medio di visione.** Se è sotto i 3 secondi il problema è l'inizio.
+- **Salvataggi e condivisioni.** Valgono più dei mi piace.
+- **Visite al profilo.** Se sono alte ma nessuno ascolta, il link nel profilo non è chiaro.
+## Usa il suono ufficiale
+Se il brano è distribuito, controlla con il tuo distributore che sia disponibile anche su TikTok e usa quel suono nei tuoi video. Ogni video fatto da altri con il tuo suono porta ascoltatori alla stessa pagina.
+## Gli errori più comuni
+- Aprire con un logo o con cinque secondi di silenzio.
+- Scrivere "ascoltate il mio nuovo singolo" senza far sentire niente.
+- Cambiare brano ogni giorno.
+- Comprare visualizzazioni: porta numeri, non ascoltatori, e va contro le regole.
+Le misure e l'area sicura sono in [formato video TikTok](formato-video-tiktok).
+?? Quante volte al giorno devo pubblicare?
+Non c'è un numero magico. Scegli un ritmo che riesci a tenere per due mesi, per esempio tre o quattro video a settimana.
+?? Gli hashtag servono?
+Poco. Due o tre che descrivono il genere bastano. Contano molto di più i primi due secondi e una didascalia chiara.
+?? Devo mostrare la faccia?
+No. Aiuta a farsi riconoscere, ma mani, schermo, strumenti e visualizer funzionano se hanno uno stile costante.
+@@ formato-video-tiktok promuovere-musica-instagram promuovere-la-propria-musica
+
+=== promuovere-musica-instagram | Come promuovere la propria musica su Instagram | Come promuovere la propria musica su Instagram | Come usare profilo, Reels, storie e messaggi per promuovere la tua musica su Instagram senza budget e senza sembrare una pubblicità.
+Instagram ha due lavori: i **Reels** ti fanno scoprire, il **profilo** e le **storie** trasformano chi ti scopre in qualcuno che ascolta. Chi usa solo i primi ottiene visualizzazioni e basta.
+## Sistema il profilo in dieci minuti
+1. Nome: nome d'arte e cosa fai. "Nome, producer trap" si trova anche con la ricerca.
+2. Biografia: una riga su cosa si ascolta, una su cosa fare.
+3. Link: uno, verso l'ultima uscita o il negozio di beat.
+4. Tre post fissati: il brano migliore, chi sei, come lavorare con te.
+## Reels: farsi trovare
+Parti dal pezzo più forte del brano, in verticale, con il suono ufficiale se è già uscito. Le misure sono in [formato Reels per chi fa musica](formato-reels-musica).
+Alterna tre tipi di contenuto, così il profilo non diventa una bacheca di annunci:
+- **Suono**: il brano con un'immagine forte.
+- **Processo**: come lo hai fatto.
+- **Persona**: cosa pensi, cosa ascolti, cosa è andato storto.
+## Storie: parlare a chi c'è già
+Usa sondaggi e domande. "Versione A o B?" con due clip da dieci secondi ottiene risposte vere, e chi ha votato poi vuole sentire il brano finito. Salva le migliori in una raccolta in evidenza.
+## Messaggi: con rispetto
+Scrivere a un artista con cui vorresti lavorare è normale. Mandare lo stesso messaggio a duecento persone è spam, e si vede subito.
+> Messaggio che può ricevere risposta: "Ciao Marta, il ritornello di [brano] mi è rimasto in testa. Ho un beat a 92 BPM che secondo me sta bene sulla tua voce: posso mandarti trenta secondi?" Breve, specifico, con una domanda sola.
+Se non risponde, lascia stare.
+## Collaborazioni
+Il post in collaborazione compare sui profili di entrambi. È lo strumento gratuito più utile che hai: usalo con chi ha cantato, suonato, girato il video o fatto la copertina.
+## Una settimana tipo
+| Giorno | Contenuto |
+| Lunedì | Reel: il drop con il visualizer |
+| Mercoledì | Storie: sondaggio su due versioni |
+| Venerdì | Reel: come è nato il suono principale |
+| Domenica | Storie: cosa hai ascoltato questa settimana |
+Per il Reel del lunedì prepara quattro clip in una volta sola, cambiando luce e forma. Puoi farti un'idea con la [prova di Morso](prova).
+?? Serve un profilo da creator o aziendale?
+Ti dà le statistiche, ed è utile. Controlla però quali brani puoi usare nei Reels: con un profilo aziendale la libreria musicale può essere limitata.
+?? Conviene mettere in evidenza i post a pagamento?
+Solo se il Reel sta già andando bene da solo. Pagare per un contenuto debole lo fa vedere a più persone che lo salteranno.
+?? Quanti follower servono per cominciare?
+Nessuno. I Reels vengono mostrati anche a chi non ti segue, quindi si parte da zero.
+@@ formato-reels-musica promuovere-musica-tiktok promuovere-la-propria-musica
+
+=== promuovere-video-musicale-youtube | Come promuovere un video musicale su YouTube | Come promuovere un video musicale su YouTube | Titolo, miniatura, descrizione, playlist, Shorts e pubblicità: cosa fare prima e dopo aver caricato un video musicale su YouTube.
+YouTube è un motore di ricerca. Un video musicale cresce se si capisce cos'è prima di aprirlo e se, una volta aperto, la gente resta. Si comincia prima di caricarlo.
+## Prima di pubblicare
+**Titolo.** Artista e titolo davanti, il resto dopo. Per un type beat le parole che la gente cerca vanno all'inizio.
+**Miniatura.** Un'immagine forte, al massimo tre parole. Guardala piccola sul telefono.
+**Descrizione.** Le prime due righe sono le uniche visibili: lì vanno il link per ascoltare o comprare e una frase su cos'è il brano. Sotto: crediti, testo, contatti.
+**Tag.** Pochi. YouTube stesso dice che hanno [un ruolo minimo](https://support.google.com/youtube/answer/146402?hl=it), utile soprattutto se il tuo nome si scrive in modi diversi.
+## Le prime 48 ore
+1. Mandalo alle persone a cui lo hai promesso, una per una.
+2. Fissa un commento con una domanda vera.
+3. Rispondi a tutti.
+4. Pubblica uno Short con il punto migliore e collega il video completo.
+## Trattieni chi arriva
+- Niente introduzione con il logo: parti con la musica.
+- Aggiungi la schermata finale negli ultimi 10-20 secondi, con un altro tuo video.
+- Crea una playlist per stile o atmosfera, non solo "I miei video".
+> Esempio: un canale di type beat con tre playlist, "Beat scuri", "Beat lenti" e "Con chitarra". Chi arriva per uno ne ascolta quattro senza cercare.
+## Se non hai un videoclip
+Un visualizer curato vale più di una copertina ferma, perché ti dà anche il materiale per Shorts e miniatura. I passaggi sono in [come fare un visualizer per YouTube](visualizer-per-youtube). Puoi vedere subito come si muove il tuo brano con [Morso nel browser](prova).
+## La pubblicità conviene?
+Può servire a far partire un video già buono, con un pubblico ristretto: un paese, una fascia d'età, chi guarda artisti simili. Fissa un budget che puoi permetterti di perdere e guarda quanti si iscrivono o ascoltano altro, non solo le visualizzazioni.
+Evita chi vende "10.000 visualizzazioni garantite". Sono spesso finte, violano le regole di YouTube e rovinano i dati del canale.
+## Cosa guardare dopo una settimana
+| Dato | Se è basso |
+| Clic sulla miniatura | Cambia miniatura, poi titolo |
+| Durata media | Lavora sui primi 10 secondi |
+| Traffico dalla ricerca | Rivedi titolo e descrizione |
+?? Quando è meglio pubblicare?
+Quando il tuo pubblico è online: lo trovi nelle statistiche del canale. All'inizio conta di più pubblicare con regolarità.
+?? Devo caricare il brano intero o un'anteprima?
+Il brano intero. L'anteprima mettila negli Shorts, con il collegamento al video completo.
+?? Posso cambiare titolo e miniatura dopo?
+Sì, e spesso conviene. Cambia una cosa alla volta, aspetta qualche giorno e confronta.
+@@ visualizer-per-youtube caricare-type-beat-youtube tag-youtube-type-beat

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prova Morso nel browser, senza registrarti</title>
+<meta name="description" content="Carica la tua traccia, scegli dieci secondi e guardali diventare liquidi. Forme, materiali e diciotto luci da provare. Gratis, senza account.">
+<link rel="canonical" href="https://himorso.date/prova/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morso">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Prova Morso nel browser, senza registrarti">
+<meta property="og:description" content="Carica la tua traccia, scegli dieci secondi e guardali diventare liquidi. Forme, materiali e diciotto luci da provare. Gratis, senza account.">
+<meta property="og:url" content="https://himorso.date/prova/">
+<meta property="og:image" content="https://himorso.date/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/f/largo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/stile.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Morso, prova nel browser", "url": "https://himorso.date/prova/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Qualsiasi, serve WebGL 2", "description": "Carica la tua traccia, scegli dieci secondi e guardali diventare liquidi. Forme, materiali e diciotto luci da provare. Gratis, senza account.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Morso", "url": "https://himorso.date/", "logo": "https://himorso.date/icons/icon-512.png"}}</script>
+</head>
+<body class="pprova" data-tipo="" data-meta="m.p">
+<a class="salta" href="#contenuto" data-t="nav.skip">Vai al contenuto</a>
+<header class="testa"><div class="dentro">
+<a class="marchio" href="../">MORSO</a>
+<nav class="voci" aria-label="Morso">
+<a href="../prova/" aria-current="page" data-t="nav.try">Provalo</a>
+<a href="../guide/" data-t="nav.guides">Guide</a>
+<a href="../#domande" data-t="nav.faq">Domande</a>
+<a href="../#dettagli" data-t="nav.specs">Dettagli</a>
+</nav>
+<div class="lingua" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true" lang="it" aria-label="Italiano">IT</button><button type="button" data-l="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+<button class="apri" type="button" aria-expanded="false" data-t="nav.menu">Menu</button>
+</div></header>
+<main id="contenuto" class="tavolo">
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" data-t="t.h1">Prova Morso</h1>
+<div class="alto"><div id="palco"><canvas id="cv"></canvas><div id="tempo" hidden></div><div id="msg" role="status" hidden></div></div>
+<div class="barra"><button id="play" type="button" data-t="t.play">Play</button><label><span data-t="t.load">Carica brano</span><input type="file" id="file" aria-label="Carica brano"></label><button id="rec" type="button" aria-pressed="false"><i></i><span>Registra</span></button></div><div id="ora" data-x>Alza il volume e premi Play</div></div>
+<div class="comandi">
+<div id="pezzo"><h2><span data-t="t.part">Il tuo pezzo</span> <b id="zona"></b></h2><canvas id="onda" tabindex="0" role="slider" aria-label="Punto di inizio / Start point" aria-valuemin="0"></canvas><canvas id="giro" aria-hidden="true"></canvas><label class="cur"><span data-t="t.len">Durata</span><b id="dval"></b><input type="range" id="durata" min="3" max="10" step="1"></label></div>
+<div><h2 data-t="t.scenes">Scene pronte</h2><div class="riga" id="pre"></div></div><div><h2 data-t="t.panels">Riquadri</h2><div class="riga" id="lay"></div></div><div class="riga" id="tabs" hidden></div>
+<div><h2 data-t="t.shape">Forma</h2><div class="" id="mods"></div></div><div id="gmat"><h2 data-t="t.mat">Materiale</h2><div class="riga" id="mats"></div><h2><span data-t="t.light">Luce</span> <b id="lnome"></b></h2><div id="pals"></div></div><div><h2 data-t="t.listen">Ascolta</h2><div class="riga" id="srcs"></div></div><div><h2 data-t="t.format">Formato</h2><div class="riga" id="fmt"></div></div>
+<div><h2 data-t="t.tune">Regola</h2><div class="curs" id="psl"></div><div class="curs" id="gsl"></div></div><div><h2 data-t="t.drift">I riquadri si muovono</h2><div class="riga" id="dri"></div></div><div><h2 data-t="t.mirror">Specchio</h2><div class="riga" id="mir"></div></div><div><h2 data-t="t.back">Dietro ai riquadri</h2><div class="riga" id="bgs"></div></div>
+<p data-t="t.private">La traccia resta sul tuo dispositivo.</p>
+<div class="invito" id="prezzo"><p data-t="t.limit">La prova si ferma a 10 secondi in HD, 30 fps. Il plugin ha tutte le forme e i formati, e registra il brano intero fino al 4K.</p><a class="b" href="#prezzo" data-compra data-t="cta.buy">Scarica la beta a 2,99 €</a><p data-t="h.price">Prezzo di lancio per i primi 1000. Per Mac e Windows.</p></div><button type="button" class="par" id="rifai" data-t="u.start">Rifai la guida</button>
+</div>
+<aside id="guida" hidden aria-live="polite"></aside></main>
+<dialog id="acquisto" aria-labelledby="acqt"><h2 id="acqt" data-t="buy.title">Le vendite aprono tra poco</h2><p data-t="buy.sub">Stiamo collegando il pagamento. Intanto puoi provare Morso nel browser, con la tua traccia.</p>
+<form hidden><label for="acqm" data-t="buy.mail">Lascia l’email e ti scriviamo quando apre.</label><input id="acqm" type="email" required autocomplete="email" data-ph="buy.label" placeholder="La tua email"><button class="b" data-t="buy.send">Avvisami</button><small data-t="buy.privacy">La usiamo solo per questo avviso.</small></form>
+<div class="gruppo"><a class="b" href="../prova/" data-t="cta.try">Provalo nel browser</a><button type="button" class="b piano" data-chiudi data-t="nav.close">Chiudi</button></div></dialog>
+<script src="../config.js"></script><script src="../lang.js"></script><script src="../assets/sito.js"></script><script src="../assets/motore.js" defer></script><script src="../assets/prova.js" defer></script><script src="../assets/guida.js" defer></script>
+</body>
+</html>

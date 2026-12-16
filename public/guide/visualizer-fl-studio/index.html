@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visualizer in FL Studio: due modi per farlo</title>
+<meta name="description" content="Come creare un visualizer direttamente in FL Studio: con ZGameEditor Visualizer già incluso o con un plugin esterno. Guida passo per passo.">
+<link rel="canonical" href="https://himorso.date/guide/visualizer-fl-studio/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Morso">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Visualizer in FL Studio: due modi per farlo">
+<meta property="og:description" content="Come creare un visualizer direttamente in FL Studio: con ZGameEditor Visualizer già incluso o con un plugin esterno. Guida passo per passo.">
+<meta property="og:url" content="https://himorso.date/guide/visualizer-fl-studio/">
+<meta property="og:image" content="https://himorso.date/assets/img/og-fl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcd9d4">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/f/largo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/stile.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Come fare un visualizer in FL Studio", "description": "Come creare un visualizer direttamente in FL Studio: con ZGameEditor Visualizer già incluso o con un plugin esterno. Guida passo per passo.", "image": "https://himorso.date/assets/img/og-fl.jpg", "inLanguage": "it", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Morso", "url": "https://himorso.date/", "logo": "https://himorso.date/icons/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Morso", "url": "https://himorso.date/", "logo": "https://himorso.date/icons/icon-512.png"}, "mainEntityOfPage": "https://himorso.date/guide/visualizer-fl-studio/", "articleSection": "FL Studio e plugin", "wordCount": 434}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Il visualizer finisce nell'audio esportato?", "acceptedAnswer": {"@type": "Answer", "text": "No, un visualizer non aggiunge suono. Se l'audio cambia, controlla l'instradamento: è probabile che una traccia arrivi due volte al master."}}, {"@type": "Question", "name": "Posso farlo con la Fruity Edition?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal plugin. Quelli esterni funzionano come effetti nel mixer. Per quelli inclusi guarda la tabella delle edizioni sul sito di Image-Line."}}, {"@type": "Question", "name": "Funziona su Mac e Windows?", "acceptedAnswer": {"@type": "Answer", "text": "FL Studio sì. Per i plugin esterni controlla che esista la versione per il tuo sistema."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Morso", "item": "https://himorso.date/"}, {"@type": "ListItem", "position": 2, "name": "Guide", "item": "https://himorso.date/guide/"}, {"@type": "ListItem", "position": 3, "name": "Come fare un visualizer in FL Studio", "item": "https://himorso.date/guide/visualizer-fl-studio/"}]}</script>
+</head>
+<body data-tipo="guida" data-meta="">
+<a class="salta" href="#contenuto" data-t="nav.skip">Vai al contenuto</a>
+<header class="testa"><div class="dentro">
+<a class="marchio" href="../../">MORSO</a>
+<nav class="voci" aria-label="Morso">
+<a href="../../prova/" data-t="nav.try">Provalo</a>
+<a href="../../guide/" aria-current="page" data-t="nav.guides">Guide</a>
+<a href="../../#domande" data-t="nav.faq">Domande</a>
+<a href="../../#dettagli" data-t="nav.specs">Dettagli</a>
+</nav>
+<div class="lingua" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true" lang="it" aria-label="Italiano">IT</button><button type="button" data-l="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+<button class="apri" type="button" aria-expanded="false" data-t="nav.menu">Menu</button>
+</div></header>
+<main id="contenuto"><article class="art">
+<header class="testata"><div class="dentro"><a href="../" data-t="a.back">Tutte le guide</a><h1>Come fare un visualizer in FL Studio</h1><p class="intro">In FL Studio puoi fare un visualizer senza aprire altri programmi. Hai due strade: ZGameEditor Visualizer, che è già dentro, oppure un plugin esterno caricato nel mixer.</p><p class="data"><span data-t="a.updated">Aggiornata il</span> <time datetime="2026-12-16">16 dicembre 2026</time></p></div><img src="../../assets/img/cat-fl.webp" width="1600" height="900" alt=""></header>
+<div class="dentro corpo"><nav class="sommario" aria-label="In questa guida"><p data-t="a.toc">In questa guida</p><ol><li><a href="#dove-va-messo-il-visualizer">Dove va messo il visualizer</a></li><li><a href="#strada-1-zgameeditor-visualizer">Strada 1: ZGameEditor Visualizer</a></li><li><a href="#strada-2-un-plugin-esterno">Strada 2: un plugin esterno</a></li><li><a href="#far-reagire-solo-la-cassa">Far reagire solo la cassa</a></li><li><a href="#prima-di-registrare">Prima di registrare</a></li><li><a href="#domande-frequenti" data-t="a.faq">Domande frequenti</a></li></ol></nav>
+<div><div class="testo"><h2 id="dove-va-messo-il-visualizer">Dove va messo il visualizer</h2>
+<p>Un visualizer è un effetto, quindi va in uno slot del mixer. La traccia che scegli decide cosa ascolta:</p>
+<ul><li>Sul <strong>Master</strong> segue tutto il brano.</li><li>Su una <strong>traccia singola</strong>, per esempio la cassa, segue solo quella.</li></ul>
+<p>Se lo metti sul master, mettilo nell’ultimo slot: ascolterà il suono finale, con tutti gli effetti già applicati.</p>
+<h2 id="strada-1-zgameeditor-visualizer">Strada 1: ZGameEditor Visualizer</h2>
+<ol><li>Apri il mixer e seleziona il Master.</li><li>In uno slot libero scegli <code>ZGameEditor Visualizer</code>.</li><li>Premi <code>Wizard</code> per partire da un modello, oppure aggiungi i livelli a mano.</li><li>Scegli quale traccia del mixer deve muovere l’immagine.</li><li>Usa il comando di esportazione video del plugin.</li></ol>
+<p>Il programma è potente e un po’ dispersivo. Se vuoi usarlo a fondo, leggi la <a href="../zgameeditor-visualizer/">guida a ZGameEditor</a>.</p>
+<h2 id="strada-2-un-plugin-esterno">Strada 2: un plugin esterno</h2>
+<ol><li>Installa il plugin e fallo trovare a FL Studio: i passaggi sono in <a href="../installare-plugin-fl-studio/">come installare un plugin</a>.</li><li>Caricalo nell’ultimo slot del Master.</li><li>Scegli forma, colore e formato.</li><li>Premi il tasto di registrazione del plugin e fai partire il brano.</li></ol>
+<p>Con <a href="../../prova/">Morso</a> funziona così: premi Registra, mandi Play e alla fine trovi un video con l’audio già dentro.</p>
+<div class="esempio"><strong>Esempio</strong> crea un progetto "video" a parte. Importa il master in una traccia della Playlist, metti il visualizer sul Master e salva. Per ogni nuovo beat cambi solo il file audio.</div>
+<h2 id="far-reagire-solo-la-cassa">Far reagire solo la cassa</h2>
+<p>Se il visualizer ascolta tutto il brano, un pad lungo può tenerlo sempre acceso. Hai due soluzioni: scegliere i bassi come sorgente, se il plugin lo permette, oppure mandare una copia della sola cassa a una traccia con il visualizer.</p>
+<p>Attento all’instradamento. Se mandi la cassa a una traccia in più e quella arriva al master, la senti doppia. Disattiva l’invio al master o abbassa a zero il volume della copia.</p>
+<h2 id="prima-di-registrare">Prima di registrare</h2>
+<ul><li>Chiudi i plugin pesanti o congela le tracce: meno carico, video più fluido.</li><li>Parti da una battuta vuota se vuoi sentire bene l’attacco.</li><li>Fai una prova di dieci secondi e guardala sul telefono.</li></ul>
+<h2 id="domande-frequenti" data-t="a.faq">Domande frequenti</h2><details><summary>Il visualizer finisce nell’audio esportato?</summary><p>No, un visualizer non aggiunge suono. Se l’audio cambia, controlla l’instradamento: è probabile che una traccia arrivi due volte al master.</p></details><details><summary>Posso farlo con la Fruity Edition?</summary><p>Dipende dal plugin. Quelli esterni funzionano come effetti nel mixer. Per quelli inclusi guarda la tabella delle edizioni sul sito di Image-Line.</p></details><details><summary>Funziona su Mac e Windows?</summary><p>FL Studio sì. Per i plugin esterni controlla che esista la versione per il tuo sistema.</p></details></div>
+<aside class="prova-ora buio"><h2 data-t="a.ctat">Vedi il tuo beat muoversi</h2><p data-t="a.cta">Carica una traccia, scegli dieci secondi e prova Morso nel browser. Gratis, senza account.</p><a class="b" href="../../prova/" data-t="cta.try">Provalo nel browser</a></aside>
+<nav class="altre" aria-label="Continua con"><h2 data-t="a.rel">Continua con</h2><ul class="lista" style="grid-template-columns:1fr"><li><a href="../zgameeditor-visualizer/"><b>ZGameEditor Visualizer: guida e alternative</b></a></li><li><a href="../installare-plugin-fl-studio/"><b>Come installare un plugin in FL Studio</b></a></li><li><a href="../visualizer-per-youtube/"><b>Come fare un visualizer per YouTube</b></a></li></ul></nav></div></div>
+</article></main>
+<footer class="piede buio"><div class="dentro"><p data-t="foot.note">Morso, visualizer per chi fa musica.</p>
+<a href="../../prova/" data-t="nav.try">Provalo</a><a href="../../guide/" data-t="nav.guides">Guide</a><a href="../../#domande" data-t="nav.faq">Domande</a><a data-contatto hidden data-t="foot.contact">Scrivici</a><a data-ig hidden>Instagram</a></div></footer>
+<dialog id="acquisto" aria-labelledby="acqt"><h2 id="acqt" data-t="buy.title">Le vendite aprono tra poco</h2><p data-t="buy.sub">Stiamo collegando il pagamento. Intanto puoi provare Morso nel browser, con la tua traccia.</p>
+<form hidden><label for="acqm" data-t="buy.mail">Lascia l’email e ti scriviamo quando apre.</label><input id="acqm" type="email" required autocomplete="email" data-ph="buy.label" placeholder="La tua email"><button class="b" data-t="buy.send">Avvisami</button><small data-t="buy.privacy">La usiamo solo per questo avviso.</small></form>
+<div class="gruppo"><a class="b" href="../../prova/" data-t="cta.try">Provalo nel browser</a><button type="button" class="b piano" data-chiudi data-t="nav.close">Chiudi</button></div></dialog>
+<script src="../../config.js"></script><script src="../../lang.js"></script><script src="../../assets/sito.js"></script>
+</body>
+</html>

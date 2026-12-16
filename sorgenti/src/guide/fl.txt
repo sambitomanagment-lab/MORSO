@@ -1,0 +1,292 @@
+=== visualizer-fl-studio | Come fare un visualizer in FL Studio | Visualizer in FL Studio: due modi per farlo | Come creare un visualizer direttamente in FL Studio: con ZGameEditor Visualizer già incluso o con un plugin esterno. Guida passo per passo.
+In FL Studio puoi fare un visualizer senza aprire altri programmi. Hai due strade: ZGameEditor Visualizer, che è già dentro, oppure un plugin esterno caricato nel mixer.
+## Dove va messo il visualizer
+Un visualizer è un effetto, quindi va in uno slot del mixer. La traccia che scegli decide cosa ascolta:
+- Sul **Master** segue tutto il brano.
+- Su una **traccia singola**, per esempio la cassa, segue solo quella.
+Se lo metti sul master, mettilo nell'ultimo slot: ascolterà il suono finale, con tutti gli effetti già applicati.
+## Strada 1: ZGameEditor Visualizer
+1. Apri il mixer e seleziona il Master.
+2. In uno slot libero scegli `ZGameEditor Visualizer`.
+3. Premi `Wizard` per partire da un modello, oppure aggiungi i livelli a mano.
+4. Scegli quale traccia del mixer deve muovere l'immagine.
+5. Usa il comando di esportazione video del plugin.
+Il programma è potente e un po' dispersivo. Se vuoi usarlo a fondo, leggi la [guida a ZGameEditor](zgameeditor-visualizer).
+## Strada 2: un plugin esterno
+1. Installa il plugin e fallo trovare a FL Studio: i passaggi sono in [come installare un plugin](installare-plugin-fl-studio).
+2. Caricalo nell'ultimo slot del Master.
+3. Scegli forma, colore e formato.
+4. Premi il tasto di registrazione del plugin e fai partire il brano.
+Con [Morso](prova) funziona così: premi Registra, mandi Play e alla fine trovi un video con l'audio già dentro.
+> Esempio: crea un progetto "video" a parte. Importa il master in una traccia della Playlist, metti il visualizer sul Master e salva. Per ogni nuovo beat cambi solo il file audio.
+## Far reagire solo la cassa
+Se il visualizer ascolta tutto il brano, un pad lungo può tenerlo sempre acceso. Hai due soluzioni: scegliere i bassi come sorgente, se il plugin lo permette, oppure mandare una copia della sola cassa a una traccia con il visualizer.
+Attento all'instradamento. Se mandi la cassa a una traccia in più e quella arriva al master, la senti doppia. Disattiva l'invio al master o abbassa a zero il volume della copia.
+## Prima di registrare
+- Chiudi i plugin pesanti o congela le tracce: meno carico, video più fluido.
+- Parti da una battuta vuota se vuoi sentire bene l'attacco.
+- Fai una prova di dieci secondi e guardala sul telefono.
+?? Il visualizer finisce nell'audio esportato?
+No, un visualizer non aggiunge suono. Se l'audio cambia, controlla l'instradamento: è probabile che una traccia arrivi due volte al master.
+?? Posso farlo con la Fruity Edition?
+Dipende dal plugin. Quelli esterni funzionano come effetti nel mixer. Per quelli inclusi guarda la tabella delle edizioni sul sito di Image-Line.
+?? Funziona su Mac e Windows?
+FL Studio sì. Per i plugin esterni controlla che esista la versione per il tuo sistema.
+@@ zgameeditor-visualizer installare-plugin-fl-studio visualizer-per-youtube
+
+=== zgameeditor-visualizer | ZGameEditor Visualizer: guida e alternative | ZGameEditor Visualizer: guida rapida e alternative | Come usare ZGameEditor Visualizer in FL Studio, esportare il video, risolvere i problemi più comuni e quando valutare un'alternativa.
+ZGameEditor Visualizer è il visualizer incluso in FL Studio. Costruisce l'immagine a livelli, reagisce alle tracce del mixer ed esporta il video. Ecco come partire senza perdersi nei menu.
+## Come ragiona
+L'immagine è una pila di livelli. Il [manuale di FL Studio](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/ZGameEditor%20Visualizer.htm) parla di un massimo di cento: il primo a sinistra sta sul fondo, l'ultimo a destra sta davanti. Quindi si costruisce partendo dallo sfondo.
+Ogni livello è un effetto: particelle, barre, immagini, testo, correzioni di colore. Ogni effetto ha i suoi cursori, e quasi tutti possono essere mossi dall'audio.
+## Primo video in cinque passi
+1. Carica il plugin in uno slot del Master.
+2. Apri il `Wizard`, scrivi titolo e autore e scegli un modello.
+3. Nella scheda dei contenuti carica la copertina.
+4. Per l'effetto che vuoi muovere scegli la sorgente audio, cioè la traccia del mixer.
+5. Torna alla scheda principale ed esporta il video.
+> Esempio essenziale che funziona: sfondo scuro, copertina al centro, un solo effetto che reagisce alla cassa. Tre livelli. Aggiungi altro solo se manca davvero qualcosa.
+## Problemi comuni
+- **Nel video esportato non si muove niente.** Controlla la sorgente audio di ogni effetto e che la traccia arrivi al plugin anche durante l'esportazione.
+- **L'audio del video è scadente.** Nelle opzioni di esportazione scegli un bitrate più alto o FLAC.
+- **L'esportazione è lentissima.** Il supercampionamento disegna più pixel del necessario per avere bordi puliti. Disattivalo nelle prove e riattivalo alla fine.
+- **L'anteprima scatta.** Riduci la finestra mentre lavori.
+## Quando cercare un'alternativa
+ZGameEditor fa tantissimo, e questo è anche il suo limite: per un risultato pulito devi conoscere livelli, buffer e post-produzione. Se vuoi un'immagine curata in pochi minuti può avere senso un plugin con una sola idea, fatto bene.
+| | ZGameEditor | Plugin dedicato |
+| Costo | Incluso | Di solito a parte |
+| Libertà | Altissima | Dentro lo stile del plugin |
+| Tempo per il primo risultato | Da imparare | Pochi minuti |
+| Altre DAW | È legato a FL Studio | Di solito sì |
+[Morso](prova) appartiene al secondo gruppo: liquidi 3D che seguono il beat, già illuminati. Puoi confrontarlo con un tuo progetto ZGameEditor usando la stessa traccia. Se il tuo l'hai già costruito e ti piace, tienilo: cambiare strumento non è un obbligo.
+?? ZGameEditor Visualizer è gratis?
+È incluso in FL Studio. Per sapere in quali edizioni lo usi senza limiti, guarda la tabella di confronto sul sito di Image-Line.
+?? Posso usarlo fuori da FL Studio?
+È pensato per stare dentro FL Studio. Per altre DAW serve un plugin VST3 o Audio Unit.
+?? Come tolgo le scritte del modello?
+Cerca nella pila il livello di testo e disattivalo, oppure cambia i testi nella scheda dei contenuti.
+@@ visualizer-fl-studio visualizer-online-o-plugin visualizer-ableton
+
+=== installare-plugin-fl-studio | Come installare un plugin in FL Studio | Come installare un plugin VST in FL Studio | Installa un plugin VST3 o AU in FL Studio su Windows e Mac: cartelle giuste, scansione, categorie e come trovarlo nel mixer.
+Installare un plugin in FL Studio sono due cose separate: metterlo nella cartella giusta e dire a FL Studio di cercarlo. Quasi sempre, se non appare, manca la seconda.
+## 1. Installa il plugin
+Chiudi FL Studio e avvia l'installer. Se puoi scegliere il formato, prendi **VST3**: è quello che ti lascia spostare i progetti tra Mac e Windows. Non cambiare cartella se non hai un motivo.
+Le cartelle standard sono queste:
+| Sistema | VST3 | Audio Unit |
+| Windows | C:\Program Files\Common Files\VST3 | Non esiste |
+| Mac | /Libreria/Audio/Plug-Ins/VST3 | /Libreria/Audio/Plug-Ins/Components |
+Se il plugin arriva senza installer, copia tu il file `.vst3` in quella cartella.
+## 2. Fai la scansione
+1. Apri FL Studio e vai su `Options`, poi `Manage plugins`.
+2. Attiva `Verify plugins`: così FL Studio distingue strumenti ed effetti.
+3. Premi `Find installed plugins` e aspetta la fine.
+I plugin nuovi compaiono evidenziati nell'elenco. È la procedura consigliata nel [manuale di Image-Line](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm).
+## 3. Mettilo tra i preferiti
+Nell'elenco fai clic sulla stella accanto al plugin. Da quel momento lo trovi nei menu rapidi, senza cercarlo ogni volta.
+## 4. Aprilo nel posto giusto
+- Uno **strumento** (synth, campionatore) si aggiunge nel Channel Rack.
+- Un **effetto** (equalizzatore, riverbero, visualizer) si carica in uno slot del mixer.
+> Esempio: hai installato un visualizer e nel Channel Rack non c'è. È normale, è un effetto. Apri il mixer, seleziona il Master e clicca su uno slot libero.
+## Se il sistema blocca l'installer
+I programmi nuovi o in beta possono non essere ancora firmati, e il sistema mostra un avviso. Prima di andare avanti controlla di averlo scaricato dal sito di chi lo produce. Su Mac trovi `Apri comunque` in Impostazioni di Sistema, Privacy e sicurezza. Su Windows premi `Ulteriori informazioni`, poi `Esegui comunque`. Se non sai da dove arriva il file, non installarlo.
+Fatto tutto e ancora niente? Passa a [FL Studio non trova il plugin](fl-studio-non-trova-plugin).
+?? Devo installare VST3 o AU su Mac?
+VST3, se prevedi di aprire il progetto anche su Windows o di mandarlo ad altri. Gli Audio Unit esistono solo su Mac.
+?? Posso spostare i plugin su un disco esterno?
+I VST3 conviene lasciarli nella cartella standard. Le librerie di suoni invece, che pesano di più, di solito si possono spostare dalle impostazioni del plugin.
+?? Devo rifare la scansione a ogni plugin nuovo?
+Sì, o almeno è il modo più sicuro per vederlo subito e nella categoria giusta.
+@@ fl-studio-non-trova-plugin differenza-vst-vst3 visualizer-fl-studio
+
+=== fl-studio-non-trova-plugin | FL Studio non trova il plugin: cosa fare | FL Studio non trova il plugin? 7 controlli | Il plugin non compare in FL Studio? Sette controlli in ordine, dal più rapido al più lungo: scansione, cartella, formato, 64 bit, Rosetta.
+Se FL Studio non trova un plugin appena installato, quasi sempre è la scansione, la cartella o il posto in cui lo stai cercando. Segui i controlli in ordine e fermati quando compare.
+## 1. Cercalo nel posto giusto
+Gli effetti non compaiono nel Channel Rack e gli strumenti non compaiono negli slot del mixer. Nel Browser apri `Plugin database`, poi `Installed`, e guarda sia in Effects sia in Generators.
+## 2. Rifai la scansione completa
+Vai su `Options`, `Manage plugins`, attiva `Verify plugins` e premi `Find installed plugins`. Se il plugin era già stato scartato, attiva anche la nuova verifica dei plugin con errori, se la tua versione la mostra.
+## 3. Controlla che il file ci sia davvero
+- Windows: `C:\Program Files\Common Files\VST3`
+- Mac: `/Libreria/Audio/Plug-Ins/VST3` oppure `Components` per gli Audio Unit
+Su Mac c'è anche una cartella Libreria dentro la tua cartella utente: alcuni installer usano quella. Nel Finder premi `Maiusc + Comando + G` e incolla il percorso.
+## 4. Controlla il formato
+Windows non legge gli Audio Unit. Un file `.component` copiato da un Mac lì non funzionerà mai. Scarica la versione giusta per il tuo sistema.
+## 5. 32 o 64 bit
+I plugin molto vecchi possono essere solo a 32 bit. Su Mac FL Studio accetta solo plugin a 64 bit. Su Windows può aprire anche quelli a 32, ma se ne esiste una versione recente usa quella.
+## 6. Mac con Apple Silicon
+Un Mac M1 o successivo può avviare FL Studio in modo nativo o con Rosetta. I plugin vanno cercati di nuovo la prima volta che apri FL Studio in ciascuna delle due modalità. Se hai cambiato modalità da poco, è probabile che il problema sia questo.
+## 7. Il sistema lo sta bloccando
+Su Mac un plugin non firmato può essere fermato senza un messaggio chiaro dentro FL Studio. Apri Impostazioni di Sistema, Privacy e sicurezza, e guarda se in basso c'è un avviso sul plugin. Consenti solo software di cui conosci la provenienza.
+> Come capire in un minuto di chi è la colpa: apri il plugin in un'altra DAW o nella sua versione autonoma. Se lì funziona, il problema è la scansione di FL Studio. Se non va nemmeno lì, va reinstallato.
+## Se ancora non compare
+Riavvia il computer, reinstalla il plugin con FL Studio chiuso e ripeti il punto 2. Poi scrivi all'assistenza del plugin con tre informazioni: versione di FL Studio, sistema operativo e formato installato. Con quelle la risposta arriva prima.
+Per rifare tutto da capo con ordine c'è [come installare un plugin in FL Studio](installare-plugin-fl-studio).
+?? Perché il plugin compare ma si apre vuoto?
+Spesso è un problema grafico. Aggiorna i driver della scheda video e prova a cambiare le opzioni di ridimensionamento nelle impostazioni della finestra del plugin.
+?? Cosa vuol dire se il plugin è in rosso nell'elenco?
+Di solito che la verifica non è riuscita. Può essere incompatibile, incompleto o bloccato dal sistema. Reinstallalo e ripeti la scansione.
+?? La scansione si blocca a metà, che faccio?
+Guarda su quale plugin si ferma. Sposta quel file fuori dalla cartella, ripeti la scansione e poi reinstalla solo quello.
+@@ installare-plugin-fl-studio differenza-vst-vst3 installare-fl-studio-mac
+
+=== installare-fl-studio-mac | Come installare FL Studio su Mac | Come installare FL Studio su Mac (anche M1 e dopo) | Requisiti, installazione e primo avvio di FL Studio su Mac Intel e Apple Silicon. Cosa puoi fare con la versione di prova e cosa no.
+FL Studio gira su Mac senza trucchi e senza Windows. Si scarica dal sito di Image-Line, si trascina in Applicazioni ed è pronto. Ecco cosa controllare prima e cosa sistemare dopo.
+## Cosa serve
+Secondo la [pagina ufficiale](https://support.image-line.com/action/knowledgebase?ans=82) servono almeno:
+- macOS 10.15 o successivo
+- 4 GB di memoria e 4 GB liberi sul disco
+- un processore Intel o Apple Silicon
+Sono i minimi per farlo partire. Per lavorare con strumenti campionati e molti effetti conviene avere più memoria e spazio su un disco veloce.
+## Installazione
+1. Scarica la versione per macOS dal sito di Image-Line.
+2. Apri il file `.dmg` e trascina FL Studio nella cartella Applicazioni.
+3. Avvialo. Se macOS chiede conferma, trovi `Apri comunque` in Impostazioni di Sistema, Privacy e sicurezza.
+4. Accedi con il tuo account Image-Line per sbloccare la licenza, se ce l'hai.
+Non salvare file personali dentro l'app: gli aggiornamenti la sostituiscono per intero. Usa la cartella Documenti.
+## La versione di prova
+La prova non ha scadenza e comprende tutti gli strumenti. Puoi salvare ed esportare. Il limite è uno: non puoi **riaprire** i progetti salvati finché non acquisti un'edizione.
+> Come usarla bene: lavora su un'idea alla volta ed esporta subito [gli stems](esportare-stems-fl-studio). Anche se chiudi il programma, hai le tracce separate da riprendere altrove.
+## Se passi da Windows a Mac
+La licenza vale per tutti e due i sistemi. I progetti si aprono, ma i plugin esterni devono esistere anche per Mac e in formato VST. Prima di cambiare computer fai l'elenco di quelli che usi e controlla uno per uno.
+## Impostazioni utili al primo avvio
+- In `Options`, `Audio settings` scegli la tua scheda audio e una dimensione del buffer intorno a 256.
+- In `Manage plugins` fai la prima scansione, come spiegato in [come installare un plugin](installare-plugin-fl-studio).
+- Attiva il salvataggio automatico.
+- Se usi un Mac Apple Silicon, lascia FL Studio in modalità nativa: gli Intel VST vengono adattati da soli.
+?? FL Studio su Mac è diverso da quello per Windows?
+Le funzioni sono le stesse. Cambiano le scorciatoie, con Comando al posto di Ctrl, e alcuni plugin esterni disponibili solo per un sistema.
+?? Va bene un MacBook Air?
+Sì, per la maggior parte dei beat. Con progetti molto pieni alza il buffer e congela le tracce più pesanti.
+?? Devo comprare due licenze per usarlo su Mac e Windows?
+No, Image-Line indica che una licenza copre entrambi i sistemi, sui tuoi computer.
+@@ installare-plugin-fl-studio fl-studio-non-trova-plugin visualizer-fl-studio
+
+=== differenza-vst-vst3 | Differenza tra VST e VST3: quale usare | Differenza tra VST e VST3: quale installare | VST, VST3, AU e CLAP spiegati in modo semplice: cosa cambia, quale installare sul tuo computer e cosa succede ai vecchi progetti.
+VST è lo standard con cui i plugin parlano con le DAW. VST3 è la sua versione più recente. Se il plugin te le offre entrambe, installa la VST3, a meno che un vecchio progetto non usi già l'altra.
+## Cosa cambia in pratica
+| | VST (VST2) | VST3 |
+| File su Windows | .dll | .vst3 |
+| File su Mac | .vst | .vst3 |
+| Cartella | La scegli tu, spesso in disordine | Una sola, uguale per tutti |
+| Con il silenzio | Continua a lavorare | Può mettersi in pausa |
+| Ingressi laterali (sidechain) | Dipende dal plugin | Previsti dallo standard |
+| Futuro | Non più sviluppato | Sviluppato |
+Sul suono non cambia niente. Lo stesso equalizzatore in VST2 e in VST3 suona uguale.
+## E gli altri formati?
+- **AU (Audio Unit)**: solo su Mac. Serve per Logic Pro e GarageBand.
+- **AAX**: solo per Pro Tools.
+- **CLAP**: più recente e aperto. FL Studio lo legge, non tutte le DAW lo fanno.
+## Quale installare
+1. Usi FL Studio, Ableton, Cubase, Studio One o Reaper: VST3.
+2. Usi Logic Pro: AU.
+3. Lavori con qualcuno su un altro sistema: VST3 per entrambi.
+Di solito basta un solo formato. Installarli tutti riempie gli elenchi di doppioni e ti fa perdere tempo a ogni scansione.
+## Attento ai progetti vecchi
+Per la DAW, VST2 e VST3 dello stesso plugin sono due oggetti diversi. Se togli la versione VST2, i progetti che la usano si aprono con un buco al suo posto.
+> Come passare a VST3 senza rischi: tieni tutte e due le versioni. Nei progetti nuovi usa la VST3. In quelli vecchi salva il preset dalla versione VST2, carica la VST3 e prova ad aprirlo lì. Disinstalla la vecchia solo quando hai sistemato i progetti che ti servono.
+## Come capire quale stai usando
+In FL Studio guarda il database dei plugin: sono divisi in cartelle per tipo. Se non ne vedi uno, passa a [FL Studio non trova il plugin](fl-studio-non-trova-plugin).
+[Morso](prova) esiste in VST3 per Mac e Windows e in Audio Unit per Mac, più una versione che si apre da sola.
+?? VST3 suona meglio di VST2?
+No, il suono dipende da come è fatto il plugin. VST3 migliora l'organizzazione e alcune funzioni, non la qualità audio.
+?? Posso usare un VST su Mac e Windows?
+Serve la versione per ciascun sistema, anche se il nome è lo stesso. Con VST3 da entrambe le parti il progetto si riapre più facilmente.
+?? VST2 smetterà di funzionare?
+I plugin già installati continuano a funzionare finché la tua DAW li supporta. Alcune DAW però hanno iniziato a toglierli, quindi per i nuovi acquisti scegli VST3.
+@@ installare-plugin-fl-studio fl-studio-non-trova-plugin visualizer-ableton
+
+=== visualizer-ableton | Come usare un visualizer in Ableton Live | Visualizer in Ableton Live: come si usa e si registra | Come aggiungere un visualizer in Ableton Live: con Max for Live o con un plugin VST3/AU, dove metterlo e come registrare il video.
+Ableton Live non ha un visualizer già pronto come quello di FL Studio. Si aggiunge in due modi: con un dispositivo Max for Live o con un plugin VST3 o Audio Unit.
+## Opzione 1: Max for Live
+Se la tua edizione comprende Max for Live, puoi usare dispositivi visivi creati dalla comunità. Sono molto flessibili e ottimi dal vivo, perché rispondono anche al MIDI. Hanno due limiti: la qualità cambia da uno all'altro, e registrare un video pulito spesso richiede un programma in più.
+## Opzione 2: un plugin
+1. Installa il plugin in formato VST3, oppure AU su Mac.
+2. In Live apri le impostazioni, scheda `Plug-Ins`, e attiva il formato che hai installato.
+3. Premi `Rescan` se non lo vedi.
+4. Trascinalo dal browser sulla traccia Main o su una traccia singola.
+Un visualizer è un effetto audio: va nella catena dei dispositivi, all'ultimo posto, così ascolta il suono finito.
+## Dove metterlo
+- Su **Main**: segue tutto.
+- Su un **gruppo**, per esempio la batteria: segue solo il ritmo.
+- Su un **ritorno**: ascolta solo quello che gli mandi, e decidi quanto con la manopola di invio.
+> Esempio con il ritorno: crea un ritorno chiamato Video, mettici il visualizer e abbassa a zero il suo volume. Poi alza l'invio solo su cassa e lead, in modalità Pre. L'immagine segue quei due suoni e il mix non cambia.
+## Registrare il video
+Se il plugin registra da solo, premi il suo tasto e fai partire l'arrangiamento dall'inizio. Meglio lavorare in vista Arrangement: la riproduzione è uguale ogni volta.
+Se non registra da solo devi catturare lo schermo, e la qualità dipende da quanto è libero il computer. In quel caso congela le tracce prima di iniziare.
+## Dal vivo
+Porta la finestra del visualizer sul proiettore e tieni Live sullo schermo del portatile. Prova tutto con la stessa risoluzione del proiettore e disattiva il salvaschermo. Fallo il giorno prima, non durante il soundcheck.
+[Morso](prova) si carica in Live come qualsiasi altro effetto VST3 o AU e ha una vista che mostra solo l'immagine. È nato lavorando con FL Studio: se usi Live, inizia dalla prova nel browser e controlla come reagisce ai tuoi suoni.
+?? Serve Ableton Live Suite?
+Per i plugin no. Per i dispositivi Max for Live serve un'edizione che lo comprenda.
+?? Il visualizer aumenta la latenza?
+Se si limita ad ascoltare non dovrebbe aggiungerne. Puoi verificarlo passando il puntatore sul titolo del dispositivo: Live mostra la latenza di ciascuno.
+?? Perché il plugin non compare in Live?
+Controlla che il formato sia attivo nelle impostazioni dei plug-in e ripeti la scansione. Su Mac prova anche la versione Audio Unit.
+@@ differenza-vst-vst3 visualizer-fl-studio come-creare-un-visualizer-musicale
+
+=== esportare-stems-fl-studio | Come esportare gli stems da FL Studio | Come esportare gli stems da FL Studio, senza errori | Esporta le tracce separate da FL Studio con Split mixer tracks: preparazione del mixer, opzioni giuste e controllo finale.
+Gli stems sono le tracce separate del brano: cassa, 808, melodia, voce. In FL Studio si esportano tutte insieme con un'opzione sola. Il lavoro vero è preparare il mixer prima.
+## Prepara il mixer
+1. Assegna ogni suono a una **traccia del mixer** tutta sua. Due suoni sulla stessa traccia escono nello stesso file.
+2. Dai un nome a ogni traccia: Kick, 808, Hat, Lead. I nomi diventano i nomi dei file.
+3. Togli il muto: le tracce silenziate non vengono esportate.
+4. Guarda cosa c'è sul master. Se c'è un limiter, decidi se serve davvero a chi riceve i file.
+Rinominare non è solo ordine. Il [manuale di FL Studio](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm) avverte che certe tracce, se tengono il nome di serie "Insert", possono non essere esportate.
+## Esporta
+1. Vai su `File`, `Export`, `WAV file`.
+2. Scegli una cartella vuota e dai un nome al progetto.
+3. Nella finestra di esportazione attiva `Split mixer tracks`.
+4. Scegli la profondità: 24 bit va bene per quasi tutti, 32 bit float se il mix continua altrove.
+5. Come modalità scegli `Full song` e lascia la coda dei suoni con `Leave remainder`.
+6. Premi `Start`.
+Gli stems escono in WAV. Se ti chiedono gli MP3, converti dopo.
+## Cosa succede agli effetti del master
+Con le tracce separate gli effetti del master non vengono applicati a ogni file. È quasi sempre quello che vuoi: chi fa il mix ha bisogno dei suoni liberi. Se il carattere del brano dipende da un effetto sul master, esporta anche la versione completa e mandala come riferimento.
+> Pacchetto da consegnare: una cartella con nome del brano, BPM e tonalità. Dentro, gli stems in WAV, il mix completo e un file di testo con due righe di note. Esempio: "Notte 142 BPM Fa minore".
+## Controlla prima di mandare
+- Apri un progetto vuoto e importa tutti i file dall'inizio: devono suonare insieme come il brano.
+- Cerca file muti o troppo corti.
+- Ascolta le code di riverberi e delay: non devono essere tagliate.
+## A cosa servono oltre al mix
+Con la sola cassa puoi muovere un'animazione in [After Effects](visualizer-after-effects). E se vendi beat, le licenze più alte di solito comprendono le tracce separate: ne parliamo in [come vendere beat online](vendere-beat-online).
+?? Perché manca una traccia tra gli stems?
+Può essere in muto, senza nome proprio o non assegnata al mixer. Controlla queste tre cose e ripeti l'esportazione.
+?? Meglio 16, 24 o 32 bit?
+24 bit per consegnare a un fonico, 32 bit float se il lavoro prosegue in un'altra DAW. 16 bit solo se te lo chiedono.
+?? Gli stems devono avere gli effetti?
+Tieni quelli che fanno parte del suono, come una distorsione sull'808. Togli riverberi generici e limiter, oppure manda due versioni.
+@@ esportare-midi-fl-studio vendere-beat-online lufs-spotify
+
+=== esportare-midi-fl-studio | Come esportare il MIDI da FL Studio | Come esportare il MIDI da FL Studio (una o tutte le tracce) | Esporta il MIDI da FL Studio: una singola melodia dal Piano roll o tutto il progetto con la macro Prepare for MIDI export.
+Un file MIDI contiene le note, non il suono. Serve per passare una melodia a un altro producer, cambiarle strumento o spostarti su un'altra DAW. In FL Studio i modi sono due: una melodia o il progetto intero.
+## Una sola melodia
+1. Apri il Piano roll con le note che ti interessano.
+2. Apri il menu in alto a sinistra del Piano roll, la freccia.
+3. Vai su `File` e scegli `Export as MIDI file`.
+4. Dai un nome chiaro: strumento, BPM e tonalità.
+È il metodo giusto nel novanta per cento dei casi. Non tocca il resto del progetto.
+## Tutto il progetto
+Qui serve attenzione, perché la procedura **cambia il progetto**.
+1. Salva il progetto.
+2. Salvalo di nuovo con un altro nome, per esempio "Notte MIDI". Da qui lavora solo su questa copia.
+3. Vai su `Tools`, `Macros`, `Prepare for MIDI export`. I canali diventano uscite MIDI.
+4. Vai su `File`, `Export`, `MIDI file` e premi `Start`.
+5. Chiudi senza salvare sull'originale.
+Il passo 2 è quello che salva la giornata. Dopo la macro i tuoi strumenti non ci sono più: se salvi sopra il progetto vero, li perdi. Lo segnala anche il [manuale di FL Studio](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm).
+## Cosa passa e cosa no
+| Passa nel MIDI | Non passa |
+| Note e durata | Il suono dello strumento |
+| Intensità delle note | Effetti del mixer |
+| Tempo del brano | Campioni e audio |
+| | Slide e altre funzioni proprie di FL Studio |
+Se il giro dipende da uno slide dell'808, manda anche un WAV: chi riceve il MIDI non lo sentirà.
+> Esempio: vuoi far suonare la tua melodia a un pianista. Esporta il MIDI del solo lead, aggiungi un MP3 del beat e scrivi BPM e tonalità nel nome: "Lead Notte 142 Fm.mid".
+## Controlla il risultato
+Trascina il file MIDI in un progetto vuoto e mettici un pianoforte. Se le note sono giuste e a tempo, è pronto. Se suonano tutte forti uguali, controlla l'intensità prima di esportare.
+Se invece ti servono i suoni, quello che cerchi sono [gli stems](esportare-stems-fl-studio).
+?? Posso esportare solo alcune note?
+Sì: copia le note in un pattern nuovo ed esporta quello. È più rapido che ripulire il file dopo.
+?? Perché il MIDI suona diverso in un'altra DAW?
+Perché porta solo le note. Lo strumento lo scegli tu dall'altra parte, quindi il timbro cambia.
+?? Ho già salvato dopo la macro, recupero gli strumenti?
+Cerca nella cartella dei backup di FL Studio: il salvataggio automatico conserva versioni precedenti del progetto.
+@@ esportare-stems-fl-studio installare-fl-studio-mac visualizer-fl-studio

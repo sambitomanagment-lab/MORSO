@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quanti LUFS per Spotify? La risposta pratica</title>
+<meta name="description" content="Spotify riproduce i brani a circa -14 LUFS. Cosa vuol dire per il tuo master, quale true peak tenere e perché non devi per forza abbassarlo.">
+<link rel="canonical" href="https://himorso.date/guide/lufs-spotify/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Morso">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Quanti LUFS per Spotify? La risposta pratica">
+<meta property="og:description" content="Spotify riproduce i brani a circa -14 LUFS. Cosa vuol dire per il tuo master, quale true peak tenere e perché non devi per forza abbassarlo.">
+<meta property="og:url" content="https://himorso.date/guide/lufs-spotify/">
+<meta property="og:image" content="https://himorso.date/assets/img/og-spo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcd9d4">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/f/largo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/stile.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Quanti LUFS per Spotify", "description": "Spotify riproduce i brani a circa -14 LUFS. Cosa vuol dire per il tuo master, quale true peak tenere e perché non devi per forza abbassarlo.", "image": "https://himorso.date/assets/img/og-spo.jpg", "inLanguage": "it", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Morso", "url": "https://himorso.date/", "logo": "https://himorso.date/icons/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Morso", "url": "https://himorso.date/", "logo": "https://himorso.date/icons/icon-512.png"}, "mainEntityOfPage": "https://himorso.date/guide/lufs-spotify/", "articleSection": "Spotify", "wordCount": 472}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Un master a -14 LUFS suona più piano?", "acceptedAnswer": {"@type": "Answer", "text": "Con la normalizzazione attiva no. Può sembrare più piano dove non c'è, per esempio nel lettore web o in un DJ set."}}, {"@type": "Question", "name": "Devo fare un master diverso per ogni piattaforma?", "acceptedAnswer": {"@type": "Answer", "text": "Di solito no. Un solo master con picchi sotto -1 dBTP, o -2 se è molto forte, va bene quasi ovunque."}}, {"@type": "Question", "name": "La normalizzazione rovina il suono?", "acceptedAnswer": {"@type": "Answer", "text": "Abbassare il volume no. Il danno, se c'è, è nel limiter usato troppo prima di consegnare il brano."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Morso", "item": "https://himorso.date/"}, {"@type": "ListItem", "position": 2, "name": "Guide", "item": "https://himorso.date/guide/"}, {"@type": "ListItem", "position": 3, "name": "Quanti LUFS per Spotify", "item": "https://himorso.date/guide/lufs-spotify/"}]}</script>
+</head>
+<body data-tipo="guida" data-meta="">
+<a class="salta" href="#contenuto" data-t="nav.skip">Vai al contenuto</a>
+<header class="testa"><div class="dentro">
+<a class="marchio" href="../../">MORSO</a>
+<nav class="voci" aria-label="Morso">
+<a href="../../prova/" data-t="nav.try">Provalo</a>
+<a href="../../guide/" aria-current="page" data-t="nav.guides">Guide</a>
+<a href="../../#domande" data-t="nav.faq">Domande</a>
+<a href="../../#dettagli" data-t="nav.specs">Dettagli</a>
+</nav>
+<div class="lingua" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true" lang="it" aria-label="Italiano">IT</button><button type="button" data-l="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+<button class="apri" type="button" aria-expanded="false" data-t="nav.menu">Menu</button>
+</div></header>
+<main id="contenuto"><article class="art">
+<header class="testata"><div class="dentro"><a href="../" data-t="a.back">Tutte le guide</a><h1>Quanti LUFS per Spotify</h1><p class="intro">Spotify porta i brani a circa <strong>-14 LUFS</strong> durante l’ascolto. Non è un obbligo per il tuo master: è il volume a cui verrà riprodotto. Se il tuo è più forte, Spotify lo abbassa.</p><p class="data"><span data-t="a.updated">Aggiornata il</span> <time datetime="2026-12-16">16 dicembre 2026</time></p></div><img src="../../assets/img/cat-spo.webp" width="1600" height="900" alt=""></header>
+<div class="dentro corpo"><nav class="sommario" aria-label="In questa guida"><p data-t="a.toc">In questa guida</p><ol><li><a href="#cosa-sono-i-lufs">Cosa sono i LUFS</a></li><li><a href="#le-indicazioni-di-spotify">Le indicazioni di Spotify</a></li><li><a href="#cosa-succede-in-pratica">Cosa succede in pratica</a></li><li><a href="#allora-a-quanto-faccio-il-master">Allora a quanto faccio il master?</a></li><li><a href="#come-misurare-in-fl-studio">Come misurare in FL Studio</a></li><li><a href="#domande-frequenti" data-t="a.faq">Domande frequenti</a></li></ol></nav>
+<div><div class="testo"><h2 id="cosa-sono-i-lufs">Cosa sono i LUFS</h2>
+<p>Misurano quanto un brano suona forte per l’orecchio, non il picco più alto. Il valore "integrato" è la media su tutto il brano, ed è quello che conta qui. I picchi si misurano a parte, in dBTP (true peak).</p>
+<h2 id="le-indicazioni-di-spotify">Le indicazioni di Spotify</h2>
+<p>Dalla <a href="https://support.spotify.com/it/artists/article/loudness-normalization/" rel="noopener">pagina ufficiale</a>:</p>
+<div class="scorri"><table><thead><tr><th scope="col">Il tuo master</th><th scope="col">True peak consigliato</th></tr></thead><tbody><tr><td>Intorno a -14 LUFS</td><td>Sotto -1 dBTP</td></tr><tr><td>Più forte di -14 LUFS</td><td>Sotto -2 dBTP</td></tr></tbody></table></div>
+<p>Il margine serve perché il brano viene compresso per lo streaming, e la compressione può alzare i picchi fino a farli distorcere.</p>
+<h2 id="cosa-succede-in-pratica">Cosa succede in pratica</h2>
+<ul><li><strong>Master a -8 LUFS</strong>: abbassato di 6 dB. Suona allo stesso volume degli altri, ma tiene la sua compressione.</li><li><strong>Master a -14 LUFS</strong>: resta com’è.</li><li><strong>Master a -20 LUFS, picco a -5</strong>: alzato solo fino a -16, perché Spotify lascia 1 dB di margine sui picchi.</li></ul>
+<p>Chi è abbonato può scegliere un livello di ascolto più forte o più basso, oppure spegnere la normalizzazione. Il lettore web non la usa. Quindi lo stesso brano può suonare a volumi diversi.</p>
+<h2 id="allora-a-quanto-faccio-il-master">Allora a quanto faccio il master?</h2>
+<p>Trap, drill ed elettronica stanno spesso molto sopra -14, perché la densità fa parte del suono. Non devi rinunciarci per un numero. Fai così:</p>
+<ol><li>Cerca il punto in cui il brano suona come vuoi tu.</li><li>Abbassalo finché misura -14 LUFS e confrontalo con una versione meno compressa, allo stesso volume.</li><li>Se quella meno compressa ha più impatto, avevi esagerato. Se preferisci la tua, tienila.</li></ol>
+<div class="esempio"><strong>Esempio</strong> hai un beat a -7 LUFS con la cassa schiacciata. Portato a -9 perde quasi niente in aggressività e la cassa torna a bucare. Su Spotify suoneranno allo stesso volume, ma il secondo avrà più pugno.</div>
+<h2 id="come-misurare-in-fl-studio">Come misurare in FL Studio</h2>
+<p>Metti un misuratore di loudness come ultimo plugin sul Master e fai suonare <strong>tutto</strong> il brano, non solo il drop. Leggi il valore integrato e il true peak massimo. Esistono misuratori gratuiti affidabili.</p>
+<p>Quando il master è pronto, passa a <a href="../mettere-musica-su-spotify/">come mettere la musica su Spotify</a>. E se hai un visualizer sul master, niente paura: uno come <a href="../../prova/">Morso</a> ascolta e non cambia il livello.</p>
+<h2 id="domande-frequenti" data-t="a.faq">Domande frequenti</h2><details><summary>Un master a -14 LUFS suona più piano?</summary><p>Con la normalizzazione attiva no. Può sembrare più piano dove non c’è, per esempio nel lettore web o in un DJ set.</p></details><details><summary>Devo fare un master diverso per ogni piattaforma?</summary><p>Di solito no. Un solo master con picchi sotto -1 dBTP, o -2 se è molto forte, va bene quasi ovunque.</p></details><details><summary>La normalizzazione rovina il suono?</summary><p>Abbassare il volume no. Il danno, se c’è, è nel limiter usato troppo prima di consegnare il brano.</p></details></div>
+<aside class="prova-ora buio"><h2 data-t="a.ctat">Vedi il tuo beat muoversi</h2><p data-t="a.cta">Carica una traccia, scegli dieci secondi e prova Morso nel browser. Gratis, senza account.</p><a class="b" href="../../prova/" data-t="cta.try">Provalo nel browser</a></aside>
+<nav class="altre" aria-label="Continua con"><h2 data-t="a.rel">Continua con</h2><ul class="lista" style="grid-template-columns:1fr"><li><a href="../mettere-musica-su-spotify/"><b>Come mettere la propria musica su Spotify</b></a></li><li><a href="../esportare-stems-fl-studio/"><b>Come esportare gli stems da FL Studio</b></a></li><li><a href="../promuovere-musica-spotify/"><b>Come promuovere la propria musica su Spotify</b></a></li></ul></nav></div></div>
+</article></main>
+<footer class="piede buio"><div class="dentro"><p data-t="foot.note">Morso, visualizer per chi fa musica.</p>
+<a href="../../prova/" data-t="nav.try">Provalo</a><a href="../../guide/" data-t="nav.guides">Guide</a><a href="../../#domande" data-t="nav.faq">Domande</a><a data-contatto hidden data-t="foot.contact">Scrivici</a><a data-ig hidden>Instagram</a></div></footer>
+<dialog id="acquisto" aria-labelledby="acqt"><h2 id="acqt" data-t="buy.title">Le vendite aprono tra poco</h2><p data-t="buy.sub">Stiamo collegando il pagamento. Intanto puoi provare Morso nel browser, con la tua traccia.</p>
+<form hidden><label for="acqm" data-t="buy.mail">Lascia l’email e ti scriviamo quando apre.</label><input id="acqm" type="email" required autocomplete="email" data-ph="buy.label" placeholder="La tua email"><button class="b" data-t="buy.send">Avvisami</button><small data-t="buy.privacy">La usiamo solo per questo avviso.</small></form>
+<div class="gruppo"><a class="b" href="../../prova/" data-t="cta.try">Provalo nel browser</a><button type="button" class="b piano" data-chiudi data-t="nav.close">Chiudi</button></div></dialog>
+<script src="../../config.js"></script><script src="../../lang.js"></script><script src="../../assets/sito.js"></script>
+</body>
+</html>

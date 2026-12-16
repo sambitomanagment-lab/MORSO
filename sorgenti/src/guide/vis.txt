@@ -1,0 +1,246 @@
+=== cos-e-un-visualizer-musicale | Cos'è un visualizer musicale e a cosa serve | Cos'è un visualizer musicale e a cosa serve | Cosa vuol dire visualizer, in cosa è diverso da un videoclip e da un lyric video, e quando conviene usarlo per un beat o una canzone.
+Un visualizer è un'immagine che si muove insieme alla musica. Non racconta una storia come un videoclip: dà al brano un aspetto, così non esce online con una copertina ferma.
+## Cosa fa davvero un visualizer
+Un visualizer ascolta l'audio e ne ricava alcuni numeri: quanto è forte il suono, quanta energia c'è nei bassi, nei medi e negli alti, quando arriva un colpo. Poi usa quei numeri per muovere qualcosa: barre, linee, particelle, forme 3D.
+La differenza tra uno che sembra vivo e uno che sembra finto sta quasi sempre qui. Se la cassa spinge e l'immagine reagisce nello stesso istante, l'occhio crede a quello che vede. Se l'immagine va per conto suo, diventa uno sfondo.
+## Visualizer, videoclip e lyric video
+| Formato | Cosa mostra | Quando usarlo |
+| Visualizer | Un'immagine che segue il suono | Beat, singoli, brani senza budget video |
+| Videoclip | Persone, luoghi, una storia | Il singolo su cui punti di più |
+| Lyric video | Il testo a tempo | Brani cantati con parole forti |
+I tre formati convivono. Molti artisti pubblicano il visualizer il giorno dell'uscita e il videoclip qualche settimana dopo, così lo stesso brano ha due momenti.
+## Dove si usa
+- Su YouTube, come video del brano o del type beat.
+- Su Spotify, tagliato in un loop verticale per il Canvas.
+- Su TikTok e Reels, con il pezzo migliore del brano.
+- Dal vivo, proiettato dietro a chi suona.
+> Esempio pratico: hai un beat di due minuti e mezzo. Registri un visualizer orizzontale per YouTube, poi uno verticale di quindici secondi sul drop per i social e un loop di otto secondi per Spotify. Tre contenuti, una sola idea visiva.
+## Come riconoscerne uno fatto bene
+1. Reagisce ai suoni giusti: la cassa muove qualcosa di diverso dal charleston.
+2. Ha una sola idea. Una forma, una luce, un colore che torna.
+3. Si guarda anche senza audio per qualche secondo senza stancare.
+4. È nitido: bordi puliti, niente scatti.
+Se vuoi farne uno tuo, parti da [come creare un visualizer musicale](come-creare-un-visualizer-musicale). Se lavori già in una DAW, può bastare un plugin: in [Morso](prova) lo vedi reagire nel browser prima di installare qualcosa.
+?? Un visualizer è uguale a un video musicale?
+No. Il video musicale racconta qualcosa con riprese e montaggio. Il visualizer trasforma il suono in movimento e si prepara in molto meno tempo.
+?? Serve per forza per pubblicare una canzone?
+No, puoi pubblicare anche con la sola copertina. Un'immagine che si muove però ti dà materiale per YouTube, Canvas e social senza girare un video.
+?? Posso usare lo stesso visualizer per più brani?
+Puoi, ma ogni brano perde un pezzo della sua identità. Meglio tenere lo stesso stile e cambiare forma o colore a ogni uscita.
+@@ come-creare-un-visualizer-musicale visualizer-online-o-plugin visualizer-per-youtube
+
+=== come-creare-un-visualizer-musicale | Come creare un visualizer musicale, passo per passo | Come creare un visualizer musicale: guida in 5 passi | Dall'audio definitivo all'esportazione: i cinque passi per creare un visualizer che segue davvero la musica, con gli errori da evitare.
+Per creare un visualizer ti servono tre cose: l'audio definitivo, un'idea visiva sola e uno strumento che legga il suono. Il resto è ordine. Ecco i cinque passi, validi con qualsiasi programma.
+## 1. Parti dall'audio definitivo
+Lavora sul master, non su una bozza. Se cambi il mix dopo, cambiano anche i punti in cui l'immagine reagisce. Esporta in WAV e controlla che il brano parta subito, senza secondi di silenzio all'inizio.
+## 2. Scegli il formato prima dello stile
+Orizzontale e verticale non sono lo stesso video tagliato in due modi: cambia dove metti il soggetto. Decidi prima dove pubblichi e poi componi.
+- YouTube: 16:9.
+- TikTok, Reels, Shorts e Canvas: 9:16.
+- Feed di Instagram: 4:5 o 1:1.
+Se pubblichi ovunque, leggi [quale formato scegliere](formato-verticale-quadrato-orizzontale).
+## 3. Decidi cosa deve reagire a cosa
+È il passo che quasi tutti saltano. Prendi il brano e rispondi a tre domande: cosa fa la cassa, cosa fa la melodia, cosa succede nel drop.
+> Esempio per un beat trap: la cassa e l'808 gonfiano la forma, i charleston increspano la superficie, il drop cambia la luce. Chi guarda capisce il ritmo anche con il volume basso.
+## 4. Scegli lo strumento
+| Strumento | Vantaggio | Limite |
+| Sito online | Niente da installare | Modelli uguali per tutti, a volte un marchio sul video |
+| Programma di montaggio | Controllo totale | Tempi lunghi, sincronia da costruire a mano |
+| Plugin nella DAW | Reagisce al suono mentre lavori | Va installato |
+Ne parliamo meglio in [visualizer online o plugin](visualizer-online-o-plugin).
+## 5. Registra e riguarda sul telefono
+Esporta almeno in Full HD, a 30 o 60 fotogrammi al secondo. Poi guarda il video dove lo guarderanno gli altri: sul telefono, prima senza audio e poi con le cuffie. Se nei primi tre secondi non succede niente, sposta l'inizio.
+## Gli errori più comuni
+- Troppi effetti insieme. Togline uno e riguarda.
+- Colori scelti a caso, che non c'entrano con la copertina.
+- Scritte piccole, illeggibili sul telefono.
+- Luci che lampeggiano in fretta: danno fastidio e possono essere un problema per chi è fotosensibile.
+Per vedere subito come reagisce il tuo brano, carica la traccia nella [prova di Morso](prova): il file resta sul tuo dispositivo.
+?? Quanto tempo ci vuole per fare un visualizer?
+Con un plugin o un sito puoi avere un primo video in mezz'ora. Con un programma di animazione, costruendo tutto da zero, conta da qualche ora a qualche giorno.
+?? Devo saper montare i video?
+No, se lo strumento ti dà un video già con l'audio. Il montaggio serve quando vuoi aggiungere scritte, tagli o riprese.
+?? Meglio 30 o 60 fotogrammi al secondo?
+60 rende più morbidi i movimenti veloci. 30 pesa meno ed è sufficiente per immagini lente. L'importante è restare sullo stesso valore dall'inizio alla fine.
+@@ visualizer-gratis visualizer-per-youtube visualizer-fl-studio
+
+=== visualizer-gratis | Come creare un visualizer gratis | Come creare un visualizer gratis senza sorprese | Tre modi per fare un visualizer gratis e cosa controllare prima: marchi sul video, risoluzione, durata e diritti d'uso.
+Si può fare un buon visualizer senza spendere. La parte gratuita però di solito ha un prezzo nascosto: un marchio sul video, una risoluzione bassa o un limite di durata. Basta saperlo prima di perderci un pomeriggio.
+## Le tre strade gratuite
+1. **Quello che hai già nella DAW.** Chi usa FL Studio trova [ZGameEditor Visualizer](zgameeditor-visualizer) tra gli effetti: esporta video senza comprare altro.
+2. **Un programma di montaggio gratuito.** Metti la copertina, aggiungi una forma d'onda e qualche movimento. È il metodo di [CapCut](visualizer-capcut).
+3. **Un sito.** Carichi il brano, scegli un modello e scarichi. È la via più rapida e quella con più limiti.
+## Cosa controllare prima di iniziare
+- Il video finale ha un marchio sopra?
+- A che risoluzione esce la versione gratuita? Per YouTube cerca almeno 1080p.
+- C'è un limite di durata o di esportazioni al mese?
+- Puoi usare il video a scopo commerciale? Se vendi beat, la risposta conta.
+- Cosa succede al tuo brano dopo il caricamento?
+> Prova da due minuti: prima di lavorare sul brano intero, esporta dieci secondi. Se c'è un marchio o la qualità è bassa, lo scopri subito.
+## Come farlo sembrare curato
+Il modello gratuito lo usano in tanti. Per non sembrare uno dei tanti, cambia quello che puoi: due soli colori presi dalla copertina, un carattere semplice, niente effetti di serie sopra l'effetto. Meno cose, scelte bene.
+Anche il taglio conta. Un visualizer gratuito di quindici secondi sul punto migliore del brano funziona meglio di tre minuti tutti uguali.
+## Quando conviene spendere qualcosa
+Se pubblichi un brano ogni tanto, il gratis basta. Se pubblichi ogni settimana, il tempo perso a ricaricare, aspettare e aggirare i limiti costa più dello strumento. In quel caso guarda il confronto tra [visualizer online e plugin](visualizer-online-o-plugin).
+[Morso](prova) sta nel mezzo: la prova nel browser è gratuita, registra fino a 10 secondi in HD e non chiede un account. Per il brano intero serve il plugin.
+?? Esiste un visualizer gratis senza watermark?
+Sì. ZGameEditor Visualizer dentro FL Studio e molti programmi di montaggio gratuiti esportano senza marchio. Con i siti fai prima una clip di prova, perché le condizioni cambiano spesso.
+?? Posso usare un visualizer gratis per vendere beat?
+Dipende dalla licenza dello strumento. Cerca nelle condizioni la voce sull'uso commerciale prima di pubblicare.
+?? Il brano che carico su un sito resta al sicuro?
+Dipende dal sito. Per un inedito è più prudente usare uno strumento che lavora sul tuo computer, così il file non parte da lì.
+@@ visualizer-capcut zgameeditor-visualizer visualizer-online-o-plugin
+
+=== visualizer-online-o-plugin | Visualizer online o plugin: quale scegliere | Visualizer online o plugin: quale scegliere | Confronto pratico tra visualizer online e plugin per DAW: velocità, controllo, qualità, privacy e costo. Con una regola per decidere.
+Un sito è più veloce la prima volta. Un plugin è più veloce tutte le altre. La scelta dipende da quanto pubblichi, non da quale dei due sia migliore.
+## La differenza in una riga
+Il visualizer online lavora sul file finito: carichi, aspetti, scarichi. Il plugin lavora dentro la DAW: vedi l'immagine mentre il brano suona, e se cambi il beat cambia anche lei.
+## Confronto
+| | Online | Plugin |
+| Per iniziare | Apri il sito | Installi una volta |
+| Cosa ascolta | Il brano intero | Il canale che vuoi tu |
+| Se cambi il mix | Ricarichi tutto | Registri di nuovo |
+| Inediti | Il file viene caricato | Resta sul computer |
+| Costo tipico | Abbonamento o limiti | Acquisto unico o incluso |
+| Dal telefono | Di solito sì | No |
+## Quando scegliere il sito
+- Non usi una DAW, hai solo il file finale.
+- Ti serve un video adesso, una volta sola.
+- Lavori dal telefono.
+## Quando scegliere il plugin
+- Pubblichi spesso e vuoi uno stile tuo.
+- Vuoi che la forma segua solo la cassa, o solo la voce.
+- Lavori su brani non ancora usciti.
+- Vuoi formati diversi dallo stesso progetto.
+> Esempio: un producer che carica tre type beat a settimana fa circa dodici video al mese. Con un sito sono dodici caricamenti e dodici attese. Con un plugin il progetto è già aperto: cambi luce, registri, passi al successivo.
+## La regola per decidere
+Conta i video che hai pubblicato negli ultimi due mesi. Fino a due, usa un sito o uno strumento gratuito. Da quattro in su, installa un plugin e tieni un progetto pronto da riusare.
+Se vuoi capire come si comporta un plugin prima di installarlo, la [prova di Morso](prova) fa girare lo stesso tipo di immagine nel browser. Se invece usi FL Studio, guarda [come si fa un visualizer lì dentro](visualizer-fl-studio).
+?? Un plugin visualizer rallenta la DAW?
+Il disegno lo fa soprattutto la scheda grafica, quindi pesa poco sull'audio. Su un computer vecchio conviene registrare il video a progetto finito.
+?? Posso usare un visualizer online dal telefono?
+Di solito sì. Controlla però che il file esportato sia almeno in 1080p e che la versione mobile non abbia limiti diversi.
+?? Il plugin cambia il suono del brano?
+Un plugin che fa solo da visualizer non dovrebbe toccare l'audio. Per verificarlo, accendilo e spegnilo durante l'ascolto: non devi sentire differenze.
+@@ visualizer-gratis visualizer-fl-studio differenza-vst-vst3
+
+=== visualizer-capcut | Come fare un visualizer con CapCut | Come fare un visualizer con CapCut, passo per passo | Crea un visualizer con CapCut usando copertina, audio e keyframe: preparazione, movimento a tempo, esportazione e limiti da conoscere.
+Con CapCut puoi fare un visualizer semplice partendo dalla copertina del brano. Non legge il suono come un visualizer vero, ma con qualche fotogramma chiave messo bene il risultato regge.
+## Cosa prepari prima
+- Il brano in WAV o MP3.
+- La copertina, almeno 1080 pixel per lato.
+- Uno sfondo: la stessa copertina ingrandita e sfocata va benissimo.
+## Il metodo della copertina che pulsa
+1. Crea un progetto nel formato giusto: 9:16 per i social, 16:9 per YouTube.
+2. Metti lo sfondo sulla prima traccia e la copertina sopra, al centro.
+3. Aggiungi l'audio e segna i battiti principali. CapCut ha una funzione per i battiti nelle opzioni audio: usala come base e correggi a orecchio.
+4. Su ogni cassa metti due fotogrammi chiave sulla dimensione della copertina: 100% appena prima, 104% sul colpo. Poi torna a 100%.
+5. Copia il blocco per le battute successive.
+> Misura utile: resta tra il 103% e il 106%. Sotto non si vede, sopra sembra un effetto da discoteca.
+I nomi dei menu cambiano tra telefono e computer e da una versione all'altra. Se non trovi una voce, cercala nella barra di ricerca degli effetti.
+## Aggiungere una vera forma d'onda
+Se vuoi qualcosa che segua il suono per davvero, crealo altrove e portalo in CapCut come video. Registra la forma su fondo verde o nero: il verde lo togli con il chroma key, il nero lo fondi scegliendo la modalità di fusione "schermo".
+È un buon uso anche per [Morso](prova): registri una scena su fondo nero, la fondi in modalità schermo e in CapCut aggiungi titolo e copertina.
+## Esportazione
+Esporta a 1080p, con gli stessi fotogrammi al secondo del progetto. Prima di pubblicare controlla due cose: che non sia rimasta una schermata finale con il marchio dell'app e che il brano non sia tagliato in fondo.
+## I limiti da conoscere
+- La sincronia la costruisci tu, colpo per colpo.
+- Su un brano intero il lavoro si moltiplica: meglio usarlo per clip brevi.
+- Alcuni effetti richiedono il piano a pagamento, e lo scopri spesso all'esportazione.
+Per un brano intero può convenire [un visualizer per YouTube](visualizer-per-youtube) fatto con uno strumento che ascolta l'audio da solo.
+?? CapCut ha un visualizer automatico?
+Offre effetti e modelli legati all'audio, che cambiano con la versione e il paese. Per un movimento preciso sulla cassa, i fotogrammi chiave a mano restano il metodo più affidabile.
+?? Posso usare la musica di CapCut per i miei video?
+Se stai promuovendo il tuo brano, carica il tuo file. I suoni della libreria hanno condizioni proprie e non sempre coprono l'uso commerciale.
+?? Meglio CapCut dal telefono o dal computer?
+Per quindici secondi va bene il telefono. Per un brano intero il computer ti fa copiare e allineare i fotogrammi chiave molto più in fretta.
+@@ formato-video-tiktok visualizer-gratis visualizer-after-effects
+
+=== visualizer-after-effects | Come fare un visualizer con After Effects | Come fare un visualizer con After Effects | Visualizer con After Effects: audio in fotogrammi chiave, espressioni per legare il movimento alla cassa ed esportazione corretta.
+After Effects è la strada più libera per un visualizer: qualsiasi cosa può reagire al suono. Costa tempo. Qui trovi il metodo di base, quello su cui si costruisce tutto il resto.
+## Converti l'audio in fotogrammi chiave
+1. Crea una composizione nel formato finale, per esempio 1920 × 1080 a 60 fotogrammi al secondo.
+2. Trascina il brano nella linea temporale.
+3. Fai clic destro sul livello audio e scegli `Assistente fotogramma chiave`, poi `Converti audio in fotogrammi chiave`.
+Appare un livello chiamato Ampiezza audio. Contiene tre cursori: canale sinistro, destro ed entrambi. Quei numeri sono il volume del brano, fotogramma per fotogramma.
+## Lega il movimento al suono
+Prendi la tua forma, apri la proprietà Scala e aggiungi un'espressione. L'idea è questa: quando il volume sale da 0 a 30, la scala passa da 100 a 120.
+> Espressione di partenza: `a = thisComp.layer("Ampiezza audio").effect("Entrambi i canali")("Cursore"); s = linear(a, 0, 30, 100, 120); [s, s]`. Se il tuo After Effects è in inglese, i nomi sono "Audio Amplitude", "Both Channels" e "Slider".
+Cambia 30 guardando il valore massimo del cursore nel tuo brano. Se la forma resta sempre gonfia, quel numero è troppo basso.
+## Fai reagire solo la cassa
+Il volume totale mescola tutto. Per un movimento più preciso esporta dalla DAW la sola cassa, convertila in fotogrammi chiave e usa quella per muovere la forma. Il brano completo resta come audio da ascoltare. È il trucco che fa più differenza, e per farlo ti servono gli [stems](esportare-stems-fl-studio).
+## Lo spettro già pronto
+Tra gli effetti, nella categoria Genera, trovi Spettro audio e Forma d'onda audio. Applicali a un livello solido e indica il brano come sorgente. Sono veloci, ma li usano tutti: cambia spessore, colore e tracciato per renderli tuoi.
+## Esporta senza perdere qualità
+Manda la composizione ad Adobe Media Encoder ed esporta in H.264. Per un video Full HD a 60 fotogrammi YouTube indica [circa 12 Mbps](https://support.google.com/youtube/answer/1722171?hl=it). Puoi salire un po' se ci sono sfumature scure.
+## Conviene per ogni brano?
+Per il singolo importante sì. Per un beat a settimana no: ogni modifica al brano ti costringe a riconvertire l'audio. In quel caso uno strumento che ascolta in tempo reale ti fa risparmiare ore. Puoi farti un'idea con la [prova di Morso](prova).
+?? Serve un computer potente?
+Per forme semplici no. Con particelle, 3D e 4K i tempi di esportazione crescono parecchio. Lavora con l'anteprima a metà risoluzione.
+?? Perché l'espressione dà errore?
+Quasi sempre per i nomi: il livello o l'effetto sono in un'altra lingua. Usa la spirale di collegamento accanto all'espressione e il nome giusto viene scritto da solo.
+?? Posso usare un modello già pronto?
+Sì, se la licenza copre il tuo uso. Cambia almeno colori, carattere e forma, altrimenti il tuo video somiglierà a molti altri.
+@@ visualizer-premiere-pro esportare-stems-fl-studio come-creare-un-visualizer-musicale
+
+=== visualizer-premiere-pro | Come fare un visualizer con Premiere Pro | Come fare un visualizer con Premiere Pro | Visualizer con Premiere Pro: cosa puoi fare davvero, come animare a tempo con i marcatori e quando conviene un altro strumento.
+Premiere Pro è un programma di montaggio, non di animazione. Un visualizer semplice si può fare, ma la sincronia con il suono va costruita a mano. Conviene quando hai già immagini da montare a tempo.
+## Prepara la sequenza
+1. Crea una sequenza 1920 × 1080 oppure 1080 × 1920, a 30 o 60 fotogrammi al secondo.
+2. Importa il brano e allarga la traccia audio finché vedi bene i picchi.
+3. Premi `M` durante l'ascolto per mettere un marcatore su ogni colpo importante.
+## Anima la copertina a tempo
+Seleziona la copertina, apri Controllo effetti e attiva i fotogrammi chiave sulla Scala. In corrispondenza di un marcatore passa da 100 a 104, e tre o quattro fotogrammi dopo torna a 100. Copia i fotogrammi chiave e incollali sugli altri marcatori.
+> Esempio: a 140 BPM in mezzo tempo una battuta dura circa 1,7 secondi. Se animi quattro battute e le ripeti, copri quasi sette secondi con un solo blocco di lavoro.
+## Usa tagli e luce, non solo lo zoom
+- Cambia inquadratura all'inizio di ogni sezione: strofa, ritornello, drop.
+- Metti un livello di regolazione e alza leggermente l'esposizione sul rullante.
+- Lascia qualche battuta senza effetti, così il drop si sente di più.
+## Porta dentro un visualizer già fatto
+È il modo più rapido per avere un risultato curato. Registri il visualizer con uno strumento che ascolta l'audio e lo importi in Premiere, dove aggiungi titolo, riprese e tagli.
+Se il visualizer ha uno sfondo verde, toglilo con l'effetto Ultra Key. Se ha lo sfondo nero, imposta la fusione del livello su Schermo. [Morso](prova) registra un file MOV con l'audio dentro: l'allineamento con il brano si fa in pochi secondi.
+## Esporta
+Scegli H.264 e parti dal modello per YouTube in 1080p. Controlla che la frequenza dei fotogrammi sia uguale a quella della sequenza: se è diversa il movimento diventa irregolare.
+## Premiere o After Effects?
+| Ti serve | Meglio |
+| Montare riprese a tempo | Premiere Pro |
+| Far reagire una forma al suono | [After Effects](visualizer-after-effects) |
+| Un video a settimana | Un plugin nella DAW |
+?? Premiere Pro ha un visualizer integrato?
+Non ha un effetto completo paragonabile allo spettro audio di After Effects. Di solito si anima a mano o si importa un video già pronto.
+?? Come metto i marcatori a tempo senza sbagliare?
+Esporta dalla DAW una traccia con il solo metronomo, allineala al brano e segui quella. Alla fine la elimini.
+?? Il video esportato scatta, perché?
+Controlla per prima cosa i fotogrammi al secondo: clip, sequenza ed esportazione devono avere lo stesso valore.
+@@ visualizer-after-effects visualizer-capcut formato-verticale-quadrato-orizzontale
+
+=== visualizer-per-youtube | Come fare un visualizer per YouTube | Visualizer per YouTube: misure, durata, esportazione | Le impostazioni giuste per un visualizer su YouTube: formato, risoluzione, bitrate, miniatura e primi secondi del video.
+Su YouTube un visualizer sostituisce la copertina ferma e tiene aperto il video mentre la gente ascolta. Non serve che sia complicato. Serve che sia nitido, che parta subito e che abbia una miniatura leggibile.
+## Le impostazioni tecniche
+| Voce | Valore consigliato |
+| Formato | 16:9, 1920 × 1080 o 3840 × 2160 |
+| Contenitore e codec | MP4, H.264 |
+| Bitrate a 1080p | 8 Mbps a 30 fps, 12 Mbps a 60 fps |
+| Bitrate in 4K | 35-45 Mbps a 30 fps, 53-68 Mbps a 60 fps |
+| Audio | Stereo, 384 kbps |
+Sono i valori indicati nella [guida ufficiale di YouTube](https://support.google.com/youtube/answer/1722171?hl=it). YouTube ricomprime comunque ogni file, quindi dargli una buona sorgente conta.
+## Perché le sfumature scure si rovinano
+Un fondo nero con una luce morbida è la cosa più difficile da comprimere: compaiono bande a gradini. Tre rimedi:
+- Carica in 4K anche se il progetto è in Full HD: in genere la compressione è più leggera.
+- Aggiungi una grana leggerissima, che rompe le bande.
+- Evita sfumature enormi quasi nere su tutto lo schermo.
+## I primi cinque secondi
+Non aprire con un logo. Il suono deve partire subito e l'immagine deve già muoversi. Il titolo del brano può entrare dopo due o tre secondi e restare in un angolo.
+> Esempio di struttura per un type beat: 0:00 attacca il beat, 0:03 compare il nome del beat con BPM e tonalità, 0:08 la scritta se ne va, a ogni ritornello cambia la luce.
+## La miniatura
+La miniatura si guarda prima del video. Prendi il fotogramma più forte del visualizer, aggiungi al massimo tre parole grandi e controlla come appare sul telefono, dove è larga pochi centimetri. Se pubblichi spesso, tieni lo stesso stile: chi torna ti riconosce.
+## E per gli Shorts?
+Gli Shorts sono verticali. Non tagliare il video orizzontale: registra di nuovo in 9:16, con la forma al centro. Nel plugin di [Morso](prova) il formato si cambia con un tasto, senza rifare la scena.
+Quando il video è pronto, passa al lato pratico: [come promuovere un video musicale su YouTube](promuovere-video-musicale-youtube).
+?? È meglio caricare un visualizer o una copertina ferma?
+La copertina ferma funziona per chi ti cerca già. Il movimento dà un motivo in più per restare e ti lascia materiale da tagliare per i social.
+?? Posso monetizzare un video con un visualizer?
+Conta che la musica sia tua o che tu ne abbia i diritti, e che il contenuto non sembri prodotto in serie. Un'immagine curata e diversa per ogni brano aiuta.
+?? Quanto deve durare?
+Quanto il brano. Non allungarlo con parti vuote e non tagliare la coda finale.
+@@ promuovere-video-musicale-youtube caricare-type-beat-youtube come-creare-un-visualizer-musicale

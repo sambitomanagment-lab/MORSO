@@ -1,0 +1,91 @@
+MORSO, IL SITO
+Solo HTML, CSS e JavaScript. Nessun programma da installare, nessun database.
+
+
+PUBBLICARLO IN 3 PASSI
+
+1. IL DOMINIO
+   E' gia' impostato in tutte le pagine: https://himorso.date
+   Se un giorno lo cambi, va sostituito ovunque. Su Mac: apri Terminale, scrivi
+   "cd " (con lo spazio), trascina dentro la cartella del sito, premi Invio e
+   incolla questa riga con il nuovo dominio al posto di NUOVO.it:
+
+   grep -rl "himorso.date" . --include="*.html" --include="*.xml" --include="robots.txt" | xargs sed -i '' 's#https://himorso.date#https://NUOVO.it#g'
+
+2. CARICA I FILE
+   Carica il CONTENUTO della cartella (non la cartella) nella radice del sito:
+   - Hosting classico (Aruba, SiteGround...): nella cartella "public_html" o
+     "www", con il File Manager o un programma FTP.
+   - Netlify o Cloudflare Pages: trascina la cartella nella pagina di
+     caricamento.
+   Attiva il certificato HTTPS: senza, la registrazione nella prova puo' non
+   funzionare.
+
+3. DILLO A GOOGLE
+   Entra in Google Search Console, aggiungi il dominio e invia la mappa:
+   https://himorso.date/sitemap.xml
+   Per essere indicizzati servono giorni o settimane.
+
+
+PAGAMENTO ED EMAIL (quando sono pronti)
+
+Apri config.js e incolla il valore fra le virgolette:
+- acquisto    gia' collegato al prodotto su Payhip. Se lo svuoti, il pulsante
+              torna a dire "Le vendite aprono tra poco".
+- modulo      l'indirizzo del servizio email. Finche' e' vuoto, il campo
+              email non si vede.
+- contatto    la tua email, mostrata in fondo al sito.
+- instagram   il tuo nome utente: fa comparire il link in fondo al sito.
+- secondiProva  durata massima nella prova gratuita (10 secondi al massimo).
+
+Il sito NON conta gli ordini. Imposta il limite di 1000 nel servizio di
+pagamento. Quando finiscono, cambia il prezzo in lang.js (cerca "2,99" e "2.99",
+in italiano e in inglese) e "price" in index.html.
+
+Dopo il pagamento, fai consegnare l'installer dal servizio di pagamento.
+Non mettere .pkg e .exe dentro questa cartella: li scaricherebbe chiunque.
+
+
+PRIMA DI VENDERE, DA CHIARIRE CON UN COMMERCIALISTA
+- Partita IVA, IVA sui prodotti digitali e dati da mostrare sul sito.
+- Condizioni di vendita e diritto di recesso per i contenuti digitali.
+- Informativa privacy, appena raccogli email o ricevi pagamenti.
+- Il prezzo e' scritto come "prezzo di lancio per i primi 1000", senza un
+  prezzo barrato: in Italia uno sconto di norma si calcola sul prezzo piu'
+  basso dei 30 giorni precedenti.
+
+
+LA PROVA NEL BROWSER
+- Fino a 10 secondi, HD a 30 fps. Forme libere: Membrana, Stagno, Labirinto,
+  Nastro, Colata. Formati liberi: 16:9 e 4:5. Il resto ha il lucchetto.
+- Per cambiare forme o formati liberi: assets/prova.js, in alto, LIBERE e
+  FORMATI.
+- Il lucchetto ferma chi usa il sito normalmente, non chi sa modificare il
+  codice di una pagina: il motore grafico gira sul computer di chi visita.
+
+
+CAMBIARE I TESTI
+- Pagina iniziale, prova, menu: lang.js, in italiano e in inglese. L'italiano
+  e' scritto anche nelle pagine .html, per Google: se cambi un testo
+  importante, cambialo in tutti e due i posti.
+- Guide: ogni guida e' in guide/nome-guida/index.html. Sono in italiano.
+
+
+GUARDARLO SUL COMPUTER
+Decomprimi lo zip e fai doppio clic su index.html.
+
+
+COSA C'E' DENTRO
+index.html        pagina iniziale
+prova/            Morso nel browser
+guide/            indice e 40 guide
+link/             pagina per il link nella bio di Instagram
+lang.js           testi nelle due lingue
+config.js         pagamento, email, durata della prova
+assets/           stile, motore grafico, immagini, caratteri
+icons/            icone 192 e 512
+sitemap.xml, robots.txt, site.webmanifest, 404.html
+
+Caratteri: Anybody e Hanken Grotesk, licenza SIL Open Font
+(assets/f/OFL.txt). Il sito non usa cookie ne' statistiche.
+Ricorda solo la lingua scelta, nel browser di chi visita.

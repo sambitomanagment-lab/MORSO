@@ -1,0 +1,260 @@
+=== type-beat-significato | Cosa vuol dire type beat | Cosa vuol dire type beat? Significato ed esempi | Type beat: cosa significa, perché si usano i nomi degli artisti, se è legale e come si usa per trovare o vendere una base.
+Un **type beat** è una base nello stile di un artista conosciuto. "Dark trap type beat" descrive un genere. Un titolo con il nome di un artista seguito da "type beat" vuol dire: questa base suona come quelle su cui canta lui. L'artista non c'entra niente con la produzione.
+## Da dove viene il nome
+"Type" in inglese vuol dire "tipo". Chi cerca una base spesso non sa descriverla con parole tecniche, ma sa su cosa vorrebbe cantare. Così scrive il nome dell'artista e aggiunge "type beat". I producer hanno iniziato a usare le stesse parole nei titoli.
+## Come si legge un titolo
+> Esempio: "[FREE] Dark Trap Type Beat "Notte" | 142 BPM Fm". Tra parentesi c'è la condizione d'uso, poi lo stile, il nome che il producer ha dato alla base, la velocità e la tonalità.
+| Parola | Cosa vuol dire |
+| Free | Ascolto e uso gratuito con limiti, da leggere in descrizione |
+| Free for profit | Il producer dichiara che puoi anche guadagnarci, di solito a certe condizioni |
+| Tagged | Nella base c'è la firma vocale del producer |
+| Lease | Licenza non esclusiva |
+| Exclusive | Da quel momento la base non viene più venduta |
+## È legale usare il nome di un artista?
+È una pratica molto diffusa per descrivere uno stile. Diventa rischiosa quando fa credere che l'artista abbia partecipato: usare la sua foto, scrivere "feat." o copiare una sua melodia. Uno stile in generale non è protetto, una melodia sì. In caso di dubbio su un progetto importante chiedi a un avvocato che si occupa di musica.
+## Se cerchi una base
+1. Cerca lo stile più "type beat" e aggiungi una parola: "melodico", "chitarra", "lento".
+2. Leggi la descrizione prima di scrivere il testo.
+3. Se il brano deve uscire, compra la licenza **prima** di pubblicarlo.
+Cosa vuol dire davvero "free" è spiegato in [beat senza copyright](beat-senza-copyright).
+## Se produci beat
+Il type beat è un modo per farsi trovare, non un'identità. Usalo per il titolo, ma dai a ogni base un nome tuo e un'immagine riconoscibile. Chi torna cerca te, non l'artista nel titolo.
+Per la parte visiva puoi far muovere la base con [Morso](prova). Per il resto parti da [come caricare un type beat su YouTube](caricare-type-beat-youtube).
+?? Type beat e beat originale sono la stessa cosa?
+Un type beat può essere del tutto originale: segue lo stile di qualcuno, non copia una sua canzone.
+?? Posso cantare su un type beat trovato su YouTube?
+Per provare a casa sì. Per pubblicare serve la licenza del producer, anche se nel titolo c'è scritto "free".
+?? Posso mettere due artisti nel titolo?
+Si fa spesso, ma i due stili devono sentirsi davvero. Un titolo pieno di nomi che non c'entrano confonde chi cerca e può sembrare ingannevole.
+@@ caricare-type-beat-youtube beat-senza-copyright vendere-beat-online
+
+=== caricare-type-beat-youtube | Come caricare un type beat su YouTube | Come caricare un type beat su YouTube | Titolo, descrizione, video, licenza e miniatura per caricare un type beat su YouTube in modo ordinato. Con un modello da copiare.
+Caricare un type beat richiede dieci minuti se hai un modello pronto. La differenza la fanno titolo, prime due righe della descrizione e un video che non sia una foto ferma.
+## Prima prepara tre file
+- Il video con la base completa e la tua firma vocale.
+- La miniatura, 1280 × 720.
+- La pagina dove si compra la licenza, già attiva.
+Il video lo ottieni con un visualizer: registri la base mentre suona e hai già l'audio dentro. Qui trovi le [impostazioni per YouTube](visualizer-per-youtube).
+## Il titolo
+Metti all'inizio le parole che la gente cerca, poi il nome della base.
+> Modello: `[FREE] (Stile) Type Beat "Nome"`. Esempio: `[FREE] Dark Trap Type Beat "Notte"`. Se la scritta FREE non è vera in nessun senso, toglila.
+BPM e tonalità stanno meglio nella descrizione: nel titolo occupano spazio e sul telefono vengono tagliati.
+## La descrizione
+Le prime due righe si vedono senza aprire. Usale così:
+1. Link per acquistare la licenza.
+2. Una frase sulle condizioni d'uso.
+Poi, sotto:
+- BPM e tonalità
+- cosa comprende ogni licenza
+- cosa si può fare con la versione gratuita e come citarti
+- email per le esclusive
+- tre link ad altre basi simili
+Scrivi le condizioni in modo chiaro, per esempio: "Uso gratuito solo per prove e provini non pubblicati. Per pubblicare serve una licenza."
+## Le impostazioni
+- Categoria Musica.
+- Pochi tag, scelti come spiegato in [tag YouTube per type beat](tag-youtube-type-beat).
+- Una playlist per stile.
+- Schermata finale con un'altra base.
+- Un commento fissato con il link della licenza.
+Se hai usato campioni, controlla prima di avere i diritti. Un campione non autorizzato può bloccare il video tuo e quello di chi ha comprato la base.
+## L'orario e il ritmo
+Non esiste un'ora perfetta. Esiste la regolarità: due o tre basi a settimana, negli stessi giorni, sono più utili di dieci caricate insieme. Preparane quattro in un pomeriggio e programma l'uscita.
+## Riusa tutto
+Da ogni base ricava uno Short di quindici secondi con il punto migliore. Registralo in verticale, non ritagliarlo. Se prima vuoi vedere come si muove la tua base, scegli dieci secondi e guardali nella [prova di Morso](prova).
+?? Devo mettere la firma vocale nella base?
+Sì, nella versione pubblica. Ricorda chi l'ha fatta e scoraggia chi la scarica senza licenza. La versione pulita la consegni a chi compra.
+?? Meglio la base intera o un'anteprima?
+Intera. Chi scrive vuole provarci sopra strofa e ritornello prima di decidere.
+?? Posso registrare le basi nel Content ID?
+Fai attenzione: se vendi licenze non esclusive, chi compra potrebbe ricevere una segnalazione sul proprio brano. Leggi bene le condizioni del servizio prima di attivarlo.
+@@ tag-youtube-type-beat visualizer-per-youtube vendere-beat-online
+
+=== tag-youtube-type-beat | Tag YouTube per type beat: quali usare | Tag YouTube per type beat: quali usare davvero | I tag contano poco su YouTube. Quali mettere su un type beat, quanti usarne e cosa curare al loro posto per farsi trovare.
+I tag su un type beat servono poco. Non lo diciamo noi: YouTube scrive che hanno [un ruolo minimo](https://support.google.com/youtube/answer/146402?hl=it) nel far trovare i video e che contano di più titolo, miniatura e descrizione. Mettine pochi, giusti, e passa oltre.
+## Quali mettere
+Da cinque a otto tag bastano. Lo spazio totale è di circa 500 caratteri, ma non devi riempirlo.
+1. Lo stile esatto: "dark trap type beat"
+2. Una variante: "trap type beat"
+3. La versione con "free", solo se è vera
+4. Il nome della base: "notte type beat"
+5. Il tuo nome, anche scritto nel modo in cui lo sbagliano
+> Esempio completo: dark trap type beat, trap type beat, free trap type beat, notte type beat, base trap italiana, nome producer, nomeproducer.
+L'ultimo punto è quello che YouTube indica come uso davvero utile: gli errori di scrittura.
+## Cosa non fare
+- Mettere artisti che non c'entrano con la base.
+- Incollare l'elenco dei tag nella descrizione: YouTube lo considera spam.
+- Copiare i tag di un canale grande. Quel canale si trova per altri motivi.
+- Cambiarli ogni settimana.
+## Tag e hashtag sono diversi
+| | Tag | Hashtag |
+| Dove si scrivono | Nel campo dedicato | Nel titolo o nella descrizione, con # |
+| Chi li vede | Nessuno | Tutti |
+| A cosa servono | Errori di scrittura, contesto | Collegano a una pagina con video simili |
+Metti al massimo tre hashtag, per esempio #typebeat e lo stile. I più seguiti compaiono vicino al titolo.
+## Dove usare il tempo risparmiato
+**Titolo.** Scrivi lo stile nella barra di ricerca di YouTube e guarda i suggerimenti: sono ricerche vere. Se la tua base rientra in uno di quelli, usa quelle parole.
+**Miniatura.** Guarda le prime dieci basi per quella ricerca. Se sono tutte scure con un volto, una chiara e pulita si nota.
+**Primi secondi.** La base deve partire subito, con un'immagine che si muove. Un modo rapido per averla è [un visualizer](visualizer-per-youtube), e puoi [provarne uno](prova) con la tua traccia.
+**Descrizione.** Due righe chiare su licenza e link, come nel modello di [come caricare un type beat](caricare-type-beat-youtube).
+?? Quanti tag devo mettere?
+Cinque o otto pertinenti. Riempire tutti i 500 caratteri non porta vantaggi.
+?? I generatori di tag servono?
+Possono darti idee per il titolo. Come tag aggiungono poco, perché il peso dei tag è basso.
+?? Posso vedere i tag degli altri canali?
+Esistono estensioni che li mostrano. È più utile studiare titoli e miniature dei video che compaiono per primi.
+@@ caricare-type-beat-youtube promuovere-video-musicale-youtube type-beat-significato
+
+=== vendere-beat-online | Come vendere beat online | Come vendere beat online: guida per iniziare | Da zero alla prima vendita: licenze, prezzi, dove vendere, cosa consegnare e gli aspetti fiscali da chiarire prima di iniziare.
+Per vendere beat online ti servono tre cose: un catalogo piccolo ma curato, licenze scritte bene e un posto dove la gente possa pagare. Farsi trovare è un lavoro a parte, e dura di più.
+## 1. Parti da dieci basi
+Dieci basi nello stesso stile valgono più di quaranta tutte diverse. Chi ne sente una che gli piace ne cerca un'altra simile. Preparale complete:
+- versione MP3 con la firma vocale, da far ascoltare
+- MP3 e WAV puliti
+- [stems](esportare-stems-fl-studio) in una cartella ordinata
+- BPM e tonalità nel nome
+## 2. Scrivi le licenze
+| Licenza | Di solito comprende |
+| Base | MP3, limiti di ascolti e copie |
+| Premium | WAV, limiti più alti |
+| Con tracce separate | WAV e stems |
+| Esclusiva | Tutti i file, non la vendi più ad altri |
+Per ognuna chiarisci: dove si può pubblicare, quanti ascolti copre, se vale per video e concerti, come sei citato, chi possiede cosa. I modelli delle piattaforme sono un buon punto di partenza. Per un'esclusiva importante fatti aiutare da chi se ne intende.
+## 3. Fissa i prezzi
+Guarda cosa chiedono producer del tuo livello, nel tuo genere, con un pubblico simile. Poi scegli prezzi semplici e tienili fermi per qualche mese.
+> Esempio di ragionamento: la licenza base deve costare poco, perché è il primo acquisto. Quella con gli stems può valere tre o quattro volte tanto. L'esclusiva si tratta a parte, perché rinunci a tutte le vendite future di quella base.
+## 4. Scegli dove vendere
+- **Un negozio specializzato**, come [BeatStars](vendere-beat-beatstars): licenze e consegna automatiche, costi e commissioni da controllare.
+- **Il tuo sito**: più libertà, ma contratti, pagamenti e assistenza sono tuoi.
+- **Contatto diretto**: ottimo per esclusive e lavori su misura.
+Molti iniziano con il primo e aggiungono il resto.
+## 5. Fatti trovare
+YouTube è ancora il posto dove chi scrive cerca una base. Carica con regolarità, con [titolo e descrizione fatti bene](caricare-type-beat-youtube), e dai a ogni base un'immagine riconoscibile. Con un visualizer come [Morso](prova) la fai in pochi minuti e sempre con lo stesso stile.
+Poi scrivi agli artisti, pochi e scelti. Ascolta prima cosa fanno e proponi una base sola.
+## 6. Chiarisci le tasse prima
+Vendere beat produce reddito, anche se la cifra è piccola. Come si dichiara, se serve la partita IVA e come funziona l'IVA con clienti esteri dipende dalla tua situazione. Parlane con un commercialista prima di partire: un'ora di consulenza costa meno di un errore.
+?? Quanto si guadagna vendendo beat?
+Varia moltissimo, e per la maggior parte di chi inizia è poco. Trattalo come un progetto di uno o due anni, non come un'entrata immediata.
+?? Posso vendere un beat con un campione?
+Solo se hai i diritti su quel campione. Quelli delle librerie hanno una licenza da leggere. Un pezzo di una canzone va autorizzato.
+?? Cosa succede se vendo l'esclusiva di una base già venduta?
+Le licenze precedenti di norma restano valide. Dillo a chi compra l'esclusiva e scrivilo nel contratto.
+@@ vendere-beat-beatstars caricare-type-beat-youtube beat-senza-copyright
+
+=== vendere-beat-beatstars | Come vendere beat su BeatStars | Come vendere beat su BeatStars: guida pratica | Aprire il negozio su BeatStars, impostare licenze e pagamenti, scegliere il piano e portare visite. Cosa fare nella prima settimana.
+BeatStars è un negozio online fatto per i producer: carichi le basi, imposti le licenze e il sito pensa a pagamento, contratto e consegna dei file. Non pensa a portarti clienti, o lo fa poco. Ecco come partire bene.
+## Cosa decidere prima
+- **Il piano.** C'è un piano gratuito con limiti sul numero di brani e una commissione sulle vendite, più piani a pagamento. Le condizioni cambiano: guarda la pagina dei prezzi prima di scegliere.
+- **Il nome.** Uguale a quello di YouTube e Instagram.
+- **Lo stile.** Il negozio deve dire subito cosa fai.
+Per iniziare il piano gratuito basta. Passa a uno a pagamento quando la commissione che paghi ogni mese supera il costo dell'abbonamento.
+> Il conto: se il piano costa 20 al mese e la commissione sul gratuito è del 30%, il pareggio è intorno a 67 di vendite mensili (20 diviso 0,30). Sotto, resta sul gratuito. Usa le cifre vere del giorno in cui leggi.
+## Imposta i pagamenti
+Collega il metodo di incasso tra quelli disponibili per l'Italia e fai un controllo completo dei dati. Senza questo passaggio il negozio sembra aperto ma non può vendere.
+## Imposta le licenze
+Tieni tre o quattro livelli, non otto. Per ciascuno controlla:
+1. quali file vengono consegnati
+2. i limiti di ascolti, copie e video
+3. la durata
+4. come devi essere citato
+I testi sono in inglese e seguono regole pensate per un pubblico internazionale. Leggili prima di usarli, perché sono contratti.
+## Cura la vetrina
+- Metti in evidenza le tre basi migliori, non le ultime.
+- Una copertina diversa per ogni base, stesso stile per tutte.
+- Crea raccolte per atmosfera.
+- Scrivi due righe su chi sei e che musica fai.
+Le copertine puoi ricavarle dal suono stesso: un fotogramma della base in [Morso](prova) e hai una serie coerente.
+## Porta visite
+Il traffico arriva quasi sempre da fuori. Metti il link del negozio nelle prime due righe dei [video su YouTube](caricare-type-beat-youtube), nel profilo Instagram e nella firma delle email. Il link deve portare alla base che stanno ascoltando, non alla pagina iniziale.
+## La prima settimana
+| Giorno | Cosa fare |
+| 1 | Profilo, pagamenti, licenze |
+| 2-4 | Dieci basi caricate per bene |
+| 5 | Un acquisto di prova fatto da un amico |
+| 6-7 | Tre video su YouTube con il link |
+L'acquisto di prova vale più di tutto il resto: scopri se i file arrivano, se il contratto è giusto e quanto incassi davvero.
+Per il caricamento passo per passo leggi [come caricare beat su BeatStars](caricare-beat-beatstars).
+?? BeatStars è gratis?
+Ha un piano gratuito, con limiti e una commissione sulle vendite. I valori aggiornati sono sulla loro pagina dei prezzi.
+?? Posso vendere le stesse basi anche altrove?
+Con licenze non esclusive di solito sì. Se vendi un'esclusiva, toglila subito da tutti i negozi.
+?? Devo emettere fattura per le vendite?
+Dipende dalla tua posizione fiscale. Chiedi a un commercialista e tieni nota di ogni vendita dal primo giorno.
+@@ caricare-beat-beatstars vendere-beat-online type-beat-significato
+
+=== caricare-beat-beatstars | Come caricare beat su BeatStars | Come caricare beat su BeatStars, passo per passo | I file da preparare, i campi da compilare e gli errori da evitare quando carichi una base su BeatStars. Con una lista da spuntare.
+Caricare una base su BeatStars è semplice: file, dati, licenze, pubblica. Il tempo si perde quando i file non sono pronti. Preparali tutti prima e vai spedito.
+## I file da preparare
+| File | A cosa serve |
+| MP3 con firma vocale | L'ascolto pubblico |
+| WAV pulito | Consegna a chi compra |
+| Archivio ZIP con gli stems | Licenze con tracce separate |
+| Copertina quadrata | La vetrina |
+Nomi ordinati: "Notte 142 Fm.wav", non "beat finale 3 DEF.wav". Il cliente vedrà quel nome. Per gli stems segui [come esportarli da FL Studio](esportare-stems-fl-studio).
+## Il caricamento
+1. Entra in BeatStars Studio e scegli di caricare una traccia.
+2. Carica il WAV e, a parte, l'MP3 con la firma come versione da ascoltare.
+3. Aggiungi lo ZIP degli stems, se vendi quella licenza.
+4. Compila titolo, genere, atmosfera, BPM e tonalità.
+5. Carica la copertina.
+6. Controlla quali licenze sono attive e a che prezzo.
+7. Pubblica, oppure programma la data.
+I nomi dei pulsanti possono cambiare, ma l'ordine resta questo. Il piano che hai può limitare il numero di brani o il tipo di file.
+## I campi che contano
+**Titolo.** Il nome della base, corto. Lo stile lo indichi negli altri campi.
+**Genere e atmosfera.** Chi cerca usa i filtri. Scegli quelli veri, non quelli più affollati.
+**BPM.** Controlla che non sia il doppio o la metà. Un beat trap a 142 spesso viene indicato anche come 71.
+**Tonalità.** Serve a chi canta. Se non sei sicuro, verificala con un pianoforte.
+**Etichette.** Poche e descrittive: "scuro", "chitarra", "lento".
+> Esempio compilato: titolo "Notte", genere Trap, atmosfera Dark, 142 BPM, Fa minore, etichette "808, piano, melodic". Copertina: forma scura su fondo latte, come le altre della serie.
+## Prima di pubblicare
+- Ascolta l'anteprima dall'inizio alla fine.
+- Scarica tu stesso i file della licenza più alta e aprili.
+- Controlla che nella versione da consegnare la firma vocale **non** ci sia.
+- Se hai usato campioni, verifica di poterli usare.
+## Dopo
+Copia il link diretto della base e usalo nel [video su YouTube](caricare-type-beat-youtube) e nei social. Pubblicare il video lo stesso giorno aiuta: chi scopre la base trova subito dove prenderla. Se ti manca il video, puoi partire dalla [prova di Morso](prova).
+?? MP3 o WAV?
+Carica il WAV come file principale e l'MP3 con la firma per l'ascolto. Non trasformare un MP3 in WAV: pesa di più e non migliora.
+?? Posso sostituire i file dopo la pubblicazione?
+Di solito sì. Se qualcuno ha già comprato, avvisalo e mandagli la versione corretta.
+?? Quante basi devo caricare per cominciare?
+Dieci curate. Con meno il negozio sembra vuoto, con troppe tutte insieme non riesci a promuoverle.
+@@ vendere-beat-beatstars esportare-stems-fl-studio vendere-beat-online
+
+=== beat-senza-copyright | Beat senza copyright: cosa significa davvero | Beat senza copyright: cosa significa davvero | Free, royalty free, no copyright, free for profit: cosa vogliono dire, cosa puoi fare e come usare una base senza ritrovarti il brano bloccato.
+Un beat "senza copyright" quasi non esiste. Chi crea una base ne ha i diritti dal momento in cui la crea. Quando leggi "free" o "no copyright" vuol dire che il producer **ti permette** certi usi. Quali, lo dice la licenza.
+## Le parole che trovi in giro
+| Parola | Cosa vuol dire di solito |
+| Free | Gratis per provare o per usi non commerciali |
+| Free for profit | Puoi guadagnarci, a condizioni da leggere |
+| Royalty free | Paghi una volta e non a ogni uso |
+| No copyright | Espressione vaga: cerca le condizioni scritte |
+| Creative Commons | Licenza standard, spesso con obbligo di citazione |
+| Pubblico dominio | I diritti sono scaduti o c'è una rinuncia |
+"Di solito" è la parola importante. Non sono termini con un significato unico: vale quello che c'è scritto in descrizione o nel contratto.
+## Prima di usare una base gratuita
+1. Cerca le condizioni nella descrizione del video o sul sito del producer.
+2. Controlla se puoi pubblicare su Spotify e monetizzare.
+3. Guarda se devi citare il producer, e come.
+4. Salva una schermata con la data. Le descrizioni cambiano.
+5. Se qualcosa non è chiaro, scrivi e chiedi.
+> Messaggio pronto: "Ciao, vorrei usare la base 'Notte' per un brano che pubblico su Spotify e YouTube. La versione gratuita lo permette? Se no, quale licenza mi serve?" Due righe ti risparmiano un brano rimosso.
+## Perché un brano con una base "free" viene bloccato
+- La licenza gratuita non copriva l'uso commerciale.
+- La base contiene un campione non autorizzato.
+- Il producer l'ha registrata in un sistema di riconoscimento automatico.
+- Qualcun altro ha comprato l'esclusiva.
+In tutti i casi, avere la licenza scritta è quello che ti permette di rispondere.
+## Se il brano deve uscire davvero
+Compra la licenza base. Spesso costa meno di una cena, e ti dà un contratto, i file puliti e qualcuno a cui scrivere. Se prevedi molti ascolti, guarda i limiti delle licenze superiori. Poi segui [come mettere la tua musica su Spotify](mettere-musica-su-spotify).
+## Se i beat li fai tu
+Scrivi le condizioni in modo che le capisca chiunque: cosa è gratis, cosa no, quanto costa passare al livello successivo. Evita "no copyright", che non protegge te e non chiarisce niente a chi ascolta. I modelli di licenza sono in [come vendere beat online](vendere-beat-online).
+E se ti serve un'immagine per il video della base, puoi generarla dal suono con [Morso](prova), senza cercare foto di altri.
+Questa è una spiegazione generale, non una consulenza legale. Per un contratto importante rivolgiti a un professionista.
+?? Posso usare un beat free per una canzone su Spotify?
+Solo se le condizioni lo dicono. Nella maggior parte dei casi "free" copre le prove, non la pubblicazione.
+?? Se cito il producer sono a posto?
+La citazione non sostituisce il permesso. È valida solo se il producer ha scritto che basta quella.
+?? Come controllo se una base ha un copyright registrato?
+Non c'è un controllo che dia la certezza. Puoi caricare il brano come video non in elenco su YouTube e vedere se arrivano segnalazioni, ma la prova vera è la licenza scritta.
+@@ type-beat-significato vendere-beat-online mettere-musica-su-spotify

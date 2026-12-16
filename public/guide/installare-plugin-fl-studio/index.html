@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Come installare un plugin VST in FL Studio</title>
+<meta name="description" content="Installa un plugin VST3 o AU in FL Studio su Windows e Mac: cartelle giuste, scansione, categorie e come trovarlo nel mixer.">
+<link rel="canonical" href="https://himorso.date/guide/installare-plugin-fl-studio/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Morso">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Come installare un plugin VST in FL Studio">
+<meta property="og:description" content="Installa un plugin VST3 o AU in FL Studio su Windows e Mac: cartelle giuste, scansione, categorie e come trovarlo nel mixer.">
+<meta property="og:url" content="https://himorso.date/guide/installare-plugin-fl-studio/">
+<meta property="og:image" content="https://himorso.date/assets/img/og-fl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcd9d4">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/f/largo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/stile.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Come installare un plugin in FL Studio", "description": "Installa un plugin VST3 o AU in FL Studio su Windows e Mac: cartelle giuste, scansione, categorie e come trovarlo nel mixer.", "image": "https://himorso.date/assets/img/og-fl.jpg", "inLanguage": "it", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Morso", "url": "https://himorso.date/", "logo": "https://himorso.date/icons/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Morso", "url": "https://himorso.date/", "logo": "https://himorso.date/icons/icon-512.png"}, "mainEntityOfPage": "https://himorso.date/guide/installare-plugin-fl-studio/", "articleSection": "FL Studio e plugin", "wordCount": 394}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Devo installare VST3 o AU su Mac?", "acceptedAnswer": {"@type": "Answer", "text": "VST3, se prevedi di aprire il progetto anche su Windows o di mandarlo ad altri. Gli Audio Unit esistono solo su Mac."}}, {"@type": "Question", "name": "Posso spostare i plugin su un disco esterno?", "acceptedAnswer": {"@type": "Answer", "text": "I VST3 conviene lasciarli nella cartella standard. Le librerie di suoni invece, che pesano di più, di solito si possono spostare dalle impostazioni del plugin."}}, {"@type": "Question", "name": "Devo rifare la scansione a ogni plugin nuovo?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, o almeno è il modo più sicuro per vederlo subito e nella categoria giusta."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Morso", "item": "https://himorso.date/"}, {"@type": "ListItem", "position": 2, "name": "Guide", "item": "https://himorso.date/guide/"}, {"@type": "ListItem", "position": 3, "name": "Come installare un plugin in FL Studio", "item": "https://himorso.date/guide/installare-plugin-fl-studio/"}]}</script>
+</head>
+<body data-tipo="guida" data-meta="">
+<a class="salta" href="#contenuto" data-t="nav.skip">Vai al contenuto</a>
+<header class="testa"><div class="dentro">
+<a class="marchio" href="../../">MORSO</a>
+<nav class="voci" aria-label="Morso">
+<a href="../../prova/" data-t="nav.try">Provalo</a>
+<a href="../../guide/" aria-current="page" data-t="nav.guides">Guide</a>
+<a href="../../#domande" data-t="nav.faq">Domande</a>
+<a href="../../#dettagli" data-t="nav.specs">Dettagli</a>
+</nav>
+<div class="lingua" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true" lang="it" aria-label="Italiano">IT</button><button type="button" data-l="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+<button class="apri" type="button" aria-expanded="false" data-t="nav.menu">Menu</button>
+</div></header>
+<main id="contenuto"><article class="art">
+<header class="testata"><div class="dentro"><a href="../" data-t="a.back">Tutte le guide</a><h1>Come installare un plugin in FL Studio</h1><p class="intro">Installare un plugin in FL Studio sono due cose separate: metterlo nella cartella giusta e dire a FL Studio di cercarlo. Quasi sempre, se non appare, manca la seconda.</p><p class="data"><span data-t="a.updated">Aggiornata il</span> <time datetime="2026-12-16">16 dicembre 2026</time></p></div><img src="../../assets/img/cat-fl.webp" width="1600" height="900" alt=""></header>
+<div class="dentro corpo"><nav class="sommario" aria-label="In questa guida"><p data-t="a.toc">In questa guida</p><ol><li><a href="#1-installa-il-plugin">1. Installa il plugin</a></li><li><a href="#2-fai-la-scansione">2. Fai la scansione</a></li><li><a href="#3-mettilo-tra-i-preferiti">3. Mettilo tra i preferiti</a></li><li><a href="#4-aprilo-nel-posto-giusto">4. Aprilo nel posto giusto</a></li><li><a href="#se-il-sistema-blocca-l-installer">Se il sistema blocca l’installer</a></li><li><a href="#domande-frequenti" data-t="a.faq">Domande frequenti</a></li></ol></nav>
+<div><div class="testo"><h2 id="1-installa-il-plugin">1. Installa il plugin</h2>
+<p>Chiudi FL Studio e avvia l’installer. Se puoi scegliere il formato, prendi <strong>VST3</strong>: è quello che ti lascia spostare i progetti tra Mac e Windows. Non cambiare cartella se non hai un motivo.</p>
+<p>Le cartelle standard sono queste:</p>
+<div class="scorri"><table><thead><tr><th scope="col">Sistema</th><th scope="col">VST3</th><th scope="col">Audio Unit</th></tr></thead><tbody><tr><td>Windows</td><td>C:\Program Files\Common Files\VST3</td><td>Non esiste</td></tr><tr><td>Mac</td><td>/Libreria/Audio/Plug-Ins/VST3</td><td>/Libreria/Audio/Plug-Ins/Components</td></tr></tbody></table></div>
+<p>Se il plugin arriva senza installer, copia tu il file <code>.vst3</code> in quella cartella.</p>
+<h2 id="2-fai-la-scansione">2. Fai la scansione</h2>
+<ol><li>Apri FL Studio e vai su <code>Options</code>, poi <code>Manage plugins</code>.</li><li>Attiva <code>Verify plugins</code>: così FL Studio distingue strumenti ed effetti.</li><li>Premi <code>Find installed plugins</code> e aspetta la fine.</li></ol>
+<p>I plugin nuovi compaiono evidenziati nell’elenco. È la procedura consigliata nel <a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm" rel="noopener">manuale di Image-Line</a>.</p>
+<h2 id="3-mettilo-tra-i-preferiti">3. Mettilo tra i preferiti</h2>
+<p>Nell’elenco fai clic sulla stella accanto al plugin. Da quel momento lo trovi nei menu rapidi, senza cercarlo ogni volta.</p>
+<h2 id="4-aprilo-nel-posto-giusto">4. Aprilo nel posto giusto</h2>
+<ul><li>Uno <strong>strumento</strong> (synth, campionatore) si aggiunge nel Channel Rack.</li><li>Un <strong>effetto</strong> (equalizzatore, riverbero, visualizer) si carica in uno slot del mixer.</li></ul>
+<div class="esempio"><strong>Esempio</strong> hai installato un visualizer e nel Channel Rack non c’è. È normale, è un effetto. Apri il mixer, seleziona il Master e clicca su uno slot libero.</div>
+<h2 id="se-il-sistema-blocca-l-installer">Se il sistema blocca l’installer</h2>
+<p>I programmi nuovi o in beta possono non essere ancora firmati, e il sistema mostra un avviso. Prima di andare avanti controlla di averlo scaricato dal sito di chi lo produce. Su Mac trovi <code>Apri comunque</code> in Impostazioni di Sistema, Privacy e sicurezza. Su Windows premi <code>Ulteriori informazioni</code>, poi <code>Esegui comunque</code>. Se non sai da dove arriva il file, non installarlo.</p>
+<p>Fatto tutto e ancora niente? Passa a <a href="../fl-studio-non-trova-plugin/">FL Studio non trova il plugin</a>.</p>
+<h2 id="domande-frequenti" data-t="a.faq">Domande frequenti</h2><details><summary>Devo installare VST3 o AU su Mac?</summary><p>VST3, se prevedi di aprire il progetto anche su Windows o di mandarlo ad altri. Gli Audio Unit esistono solo su Mac.</p></details><details><summary>Posso spostare i plugin su un disco esterno?</summary><p>I VST3 conviene lasciarli nella cartella standard. Le librerie di suoni invece, che pesano di più, di solito si possono spostare dalle impostazioni del plugin.</p></details><details><summary>Devo rifare la scansione a ogni plugin nuovo?</summary><p>Sì, o almeno è il modo più sicuro per vederlo subito e nella categoria giusta.</p></details></div>
+<aside class="prova-ora buio"><h2 data-t="a.ctat">Vedi il tuo beat muoversi</h2><p data-t="a.cta">Carica una traccia, scegli dieci secondi e prova Morso nel browser. Gratis, senza account.</p><a class="b" href="../../prova/" data-t="cta.try">Provalo nel browser</a></aside>
+<nav class="altre" aria-label="Continua con"><h2 data-t="a.rel">Continua con</h2><ul class="lista" style="grid-template-columns:1fr"><li><a href="../fl-studio-non-trova-plugin/"><b>FL Studio non trova il plugin: cosa fare</b></a></li><li><a href="../differenza-vst-vst3/"><b>Differenza tra VST e VST3: quale usare</b></a></li><li><a href="../visualizer-fl-studio/"><b>Come fare un visualizer in FL Studio</b></a></li></ul></nav></div></div>
+</article></main>
+<footer class="piede buio"><div class="dentro"><p data-t="foot.note">Morso, visualizer per chi fa musica.</p>
+<a href="../../prova/" data-t="nav.try">Provalo</a><a href="../../guide/" data-t="nav.guides">Guide</a><a href="../../#domande" data-t="nav.faq">Domande</a><a data-contatto hidden data-t="foot.contact">Scrivici</a><a data-ig hidden>Instagram</a></div></footer>
+<dialog id="acquisto" aria-labelledby="acqt"><h2 id="acqt" data-t="buy.title">Le vendite aprono tra poco</h2><p data-t="buy.sub">Stiamo collegando il pagamento. Intanto puoi provare Morso nel browser, con la tua traccia.</p>
+<form hidden><label for="acqm" data-t="buy.mail">Lascia l’email e ti scriviamo quando apre.</label><input id="acqm" type="email" required autocomplete="email" data-ph="buy.label" placeholder="La tua email"><button class="b" data-t="buy.send">Avvisami</button><small data-t="buy.privacy">La usiamo solo per questo avviso.</small></form>
+<div class="gruppo"><a class="b" href="../../prova/" data-t="cta.try">Provalo nel browser</a><button type="button" class="b piano" data-chiudi data-t="nav.close">Chiudi</button></div></dialog>
+<script src="../../config.js"></script><script src="../../lang.js"></script><script src="../../assets/sito.js"></script>
+</body>
+</html>

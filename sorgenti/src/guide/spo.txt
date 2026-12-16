@@ -1,0 +1,240 @@
+=== spotify-canvas-cos-e | Spotify Canvas: cos'è e come funziona | Spotify Canvas: cos'è, dove si vede, come averlo | Cos'è il Canvas di Spotify, dove compare, chi può caricarlo e quando ha senso usarlo. Spiegato in modo semplice, con esempi pratici.
+Il Canvas è il video verticale che si ripete al posto della copertina mentre ascolti un brano su Spotify dal telefono. Dura pochi secondi, non ha audio proprio ed è una delle poche cose visive che controlli tu.
+## Dove si vede
+Compare nella schermata di riproduzione dell'app mobile, a tutto schermo, sotto i comandi. La copertina resta ovunque altrove: nelle playlist, nella ricerca, sul computer. Quindi il Canvas si aggiunge alla copertina, non la sostituisce.
+Chi ascolta può disattivare i Canvas dalle impostazioni dell'app. Non dare per scontato che lo vedano tutti.
+## Chi può caricarlo
+Serve l'accesso a Spotify for Artists, il pannello gratuito per gli artisti. Lì, con un ruolo che permette le modifiche, scegli il brano e carichi il file. Il brano deve essere già stato consegnato dal tuo distributore.
+Alcuni distributori offrono il caricamento del Canvas dal loro pannello. Il risultato è lo stesso.
+## Le regole essenziali
+- Da 3 a 8 secondi.
+- Verticale, in 9:16.
+- File MP4 o JPG.
+Sono indicate nelle [linee guida ufficiali](https://support.spotify.com/it/artists/article/canvas-guidelines/). I dettagli tecnici sono in [dimensioni, durata e formato](spotify-canvas-dimensioni).
+## Cosa funziona
+Il Canvas si guarda a ripetizione, quindi il punto critico è il passaggio tra la fine e l'inizio. Se si vede lo scatto, dopo tre giri infastidisce.
+- **Loop continuo**: un movimento che torna da dove è partito. Un liquido, una luce che gira.
+- **Avanti e indietro**: la clip va in un senso e poi nell'altro.
+- **Stacco netto**: il taglio si vede ed è voluto, a tempo con un'idea.
+Evita labiale e scritte lunghe. Otto secondi non possono seguire il testo, e titolo e artista sono già sullo schermo.
+> Esempio: per un beat scuro, un fondo quasi nero con una forma lucida che respira lentamente. Nessuna scritta. Dopo dieci giri si guarda ancora volentieri.
+## Vale la pena?
+Costa poco e rende il brano più curato, quindi sì, se hai già un'immagine da usare. Non aspettarti però che da solo porti ascolti: aiuta chi è già arrivato. Per portarne di nuovi serve [un piano di promozione](promuovere-musica-spotify).
+Se ti manca l'immagine, puoi generarla dal brano stesso: nella [prova di Morso](prova) scegli la forma e la luce, il formato 9:16 è nel plugin.
+?? Il Canvas si vede anche sul computer?
+È pensato per l'app mobile. Su computer, televisori e web nella maggior parte dei casi resta la copertina.
+?? Posso cambiarlo dopo l'uscita?
+Sì, puoi sostituirlo quando vuoi. C'è chi lo cambia per un anniversario, un tour o un remix.
+?? Il Canvas si paga?
+Caricarlo da Spotify for Artists è gratuito. Può costare la creazione del video, se la affidi a qualcuno.
+@@ come-fare-canvas-spotify spotify-canvas-dimensioni copertina-spotify-dimensioni
+
+=== come-fare-canvas-spotify | Come fare un Canvas per Spotify | Come fare un Canvas per Spotify in 5 passi | Crea un Canvas per Spotify con un loop che non si interrompe: idea, registrazione, taglio, esportazione e caricamento passo per passo.
+Per fare un Canvas ti servono otto secondi verticali che si ripetono bene. Il difficile non è girarli, è farli finire dove iniziano. Ecco il procedimento completo.
+## 1. Scegli un movimento, non una scena
+Un gesto solo: una forma che si deforma, il fumo, una luce che passa, un oggetto che gira. Una scena con un inizio e una fine si interrompe male quando riparte.
+## 2. Registra più del necessario
+Registra venti o trenta secondi in verticale, 1080 × 1920. Ti serve margine per trovare il punto in cui l'immagine torna simile a se stessa.
+Con un visualizer il percorso è breve: fai partire il brano dal punto che preferisci e registri. In [Morso](prova) abbassa la velocità e tieni un riquadro solo: un'immagine sola riempie meglio il telefono. Il 9:16 si registra dal plugin.
+## 3. Chiudi il loop
+Hai tre modi:
+1. **Dissolvenza incrociata.** Taglia il primo secondo, mettilo in coda alla clip e dissolvi tra i due. È il più adatto ai liquidi.
+2. **Avanti e indietro.** Duplica la clip, inverti la copia e attaccala in fondo. Attento: con un'onda sonora o una camminata si nota.
+3. **Giro completo.** Se l'oggetto ruota, taglia dopo esattamente 360 gradi.
+> Esempio di dissolvenza: clip di 8 secondi. Esporti i secondi da 1 a 8, e sugli ultimi 24 fotogrammi sovrapponi in dissolvenza il secondo 0-1. La fine ora combacia con l'inizio e il loop dura 7 secondi.
+## 4. Esporta
+- MP4, codec H.264
+- verticale 9:16
+- tra 3 e 8 secondi
+- senza audio, o con l'audio tolto
+Le misure precise sono in [Spotify Canvas: dimensioni, durata e formato](spotify-canvas-dimensioni).
+Prima di caricarlo, mettilo in riproduzione continua sul telefono e guardalo per mezzo minuto. Se l'occhio aspetta il punto di taglio, torna al passo 3.
+## 5. Carica
+Entra in Spotify for Artists, apri la tua musica, scegli il brano e cerca la voce Canvas. Carichi il file, controlli l'anteprima e confermi. Può servire un po' prima che compaia a tutti.
+## Errori da evitare
+- Soggetto in basso: i comandi dell'app lo coprono.
+- Titolo scritto sopra: è già sullo schermo.
+- Luci che lampeggiano: stancano e possono dare problemi a chi è fotosensibile.
+- Logo di altri social.
+?? Posso fare un Canvas dal telefono?
+Sì. Registri in verticale, monti la dissolvenza con un'app di montaggio e carichi dall'app Spotify for Artists.
+?? Posso usare un pezzo del videoclip?
+Puoi, ma scegli un'inquadratura senza persone che cantano: il labiale non coinciderà mai con la musica.
+?? Perché il mio Canvas viene rifiutato?
+Di solito per durata, proporzioni o contenuto. Controlla che sia 9:16 esatto, tra 3 e 8 secondi, e che non contenga materiale di altri.
+@@ spotify-canvas-dimensioni spotify-canvas-cos-e creare-copertina-spotify
+
+=== spotify-canvas-dimensioni | Spotify Canvas: dimensioni, durata e formato | Spotify Canvas: dimensioni, durata e formato giusti | Le specifiche del Canvas di Spotify in una tabella: proporzioni, pixel, durata, tipo di file. Più l'area sicura e le impostazioni di esportazione.
+Il Canvas deve essere verticale in 9:16, durare da 3 a 8 secondi ed essere un file MP4 o JPG. Qui sotto trovi la tabella e le impostazioni per esportarlo senza sorprese.
+## Le specifiche
+| Voce | Valore |
+| Proporzioni | 9:16 verticale |
+| Altezza indicata da Spotify | Tra 720 e 1080 pixel |
+| Durata | Da 3 a 8 secondi |
+| File | MP4 o JPG |
+| Audio | Non serve, si sente il brano |
+Fonte: [Canvas guidelines, Spotify for Artists](https://support.spotify.com/it/artists/article/canvas-guidelines/). Le regole possono cambiare, quindi dai un'occhiata prima di un'uscita importante.
+## Quali pixel usare
+Con 9:16 e un'altezza tra 720 e 1080 pixel, le misure pratiche sono queste:
+- 608 × 1080
+- 540 × 960
+- 406 × 720
+Lavora comunque a **1080 × 1920** e tieni quella come copia principale: ti serve per TikTok, Reels e Shorts. Per Spotify esporta poi una versione ridotta dalla stessa clip. Se il pannello accetta direttamente la versione grande, meglio ancora.
+> Attento alle proporzioni: 600 × 1080 sembra giusto ma non è 9:16. Parti da 1080 × 1920 e riduci tutto della stessa percentuale.
+## Quanto farlo durare
+Otto secondi danno più respiro, ma conta la musica. A 120 BPM una battuta dura 2 secondi: quattro battute fanno esattamente 8 secondi. A 140 BPM quattro battute durano 6,86 secondi. Se il movimento segue il ritmo, scegli una durata che contenga battute intere.
+| BPM | 4 battute |
+| 120 | 8,00 s |
+| 128 | 7,50 s |
+| 140 | 6,86 s |
+| 150 | 6,40 s |
+Il video e il brano non partono per forza insieme, quindi non contare su una sincronia perfetta. Un multiplo del ritmo però si sente più naturale.
+## Area sicura
+Gli schermi hanno proporzioni diverse, e i bordi possono essere tagliati. Sopra la parte bassa ci sono titolo e comandi. Tieni il soggetto nel terzo centrale e lascia vuoto l'ultimo quarto in basso.
+## Impostazioni di esportazione
+- Codec H.264, 30 fotogrammi al secondo
+- Bitrate tra 5 e 10 Mbps
+- Colore Rec. 709 o sRGB
+- Audio disattivato
+Per la parte creativa e per chiudere bene il loop leggi [come fare un Canvas per Spotify](come-fare-canvas-spotify). Vuoi una forma che nasca dal tuo brano? [Provala nel browser](prova).
+?? Posso caricare un Canvas di 10 secondi?
+No, il limite è 8. Taglialo, oppure accelera leggermente la clip.
+?? Posso usare una GIF?
+No, i formati indicati sono MP4 e JPG. Converti la GIF in MP4: peserà anche meno.
+?? Meglio un'immagine ferma o un video?
+Il JPG è accettato, ma non aggiunge molto rispetto alla copertina. Il motivo per fare un Canvas è il movimento.
+@@ come-fare-canvas-spotify formato-video-tiktok copertina-spotify-dimensioni
+
+=== copertina-spotify-dimensioni | Copertina Spotify: dimensioni e formato | Copertina Spotify: dimensioni in pixel e formato | Dimensioni della copertina per Spotify: quadrata, da 640 a 10000 pixel, TIFF, PNG o JPG in sRGB. Cosa chiedono i distributori e cosa evitare.
+La copertina per Spotify è quadrata. Prepara un file da **3000 × 3000 pixel**, in JPG o PNG, con colori sRGB: rispetta le regole di Spotify e va bene per quasi tutti i distributori.
+## Le regole di Spotify
+| Voce | Valore |
+| Proporzioni | 1:1, quadrata |
+| Lato | Da 640 a 10000 pixel |
+| File | TIFF, PNG o JPG |
+| Colore | sRGB, 24 bit |
+Sono quelle della [pagina ufficiale](https://support.spotify.com/it/artists/article/cover-art-requirements/), che chiede anche di non ingrandire immagini piccole. Un file da 800 pixel portato a 3000 resta sfocato, solo più grande.
+## Perché allora 3000 × 3000
+Perché la copertina non la carichi tu su Spotify: la consegna il distributore a tutti i negozi insieme, e i negozi hanno richieste diverse. 3000 × 3000 è la misura chiesta più spesso. Controlla sempre la pagina del tuo distributore, perché è lui a rifiutarla.
+## Cosa fa rifiutare una copertina
+- Indirizzi di siti, nomi di social o codici QR.
+- Loghi dei servizi di streaming.
+- Prezzi e scritte come "in uscita".
+- Un titolo o un artista diversi da quelli inseriti nella pubblicazione.
+- Foto, marchi o personaggi di cui non hai i diritti.
+- Immagini sfocate o ruotate.
+## Colori che cambiano
+Se la copertina sul telefono sembra spenta o troppo accesa, di solito è in CMYK o in un profilo ampio. Esporta convertendo in **sRGB**. Il nero puro va bene, ma un nero con un filo di colore tiene meglio su schermi diversi.
+> Prova dei 60 pixel: riduci la copertina a 60 × 60 e guardala sul telefono. È la misura con cui appare negli elenchi. Se non capisci cosa c'è, semplifica.
+## Altre misure utili
+| Dove | Misura |
+| Copertina del brano | 3000 × 3000 |
+| Canvas | Verticale 9:16, vedi [la guida](spotify-canvas-dimensioni) |
+| Post quadrato su Instagram | 1080 × 1080 |
+| Miniatura YouTube | 1280 × 720 |
+Quando il file è a posto tecnicamente resta la parte divertente: [come creare una copertina](creare-copertina-spotify) che si riconosca anche in piccolo.
+?? Posso cambiare la copertina dopo l'uscita?
+Sì, dal tuo distributore. Può richiedere qualche giorno prima di aggiornarsi ovunque.
+?? JPG o PNG?
+Con una foto o un render va bene un JPG di alta qualità. Con scritte nette o colori piatti usa il PNG.
+?? Le dimensioni della copertina di una playlist sono le stesse?
+Anche quella è quadrata, ma la carichi dall'app e bastano misure più piccole. Parti da un file grande e lascia che sia l'app a ridurlo.
+@@ creare-copertina-spotify spotify-canvas-cos-e mettere-musica-su-spotify
+
+=== creare-copertina-spotify | Come creare una copertina per Spotify | Come creare una copertina per Spotify che si riconosca | Dall'idea al file finale: come creare una copertina per Spotify leggibile in piccolo, con colori scelti bene e senza problemi di diritti.
+Una copertina si guarda quasi sempre larga un centimetro. Se funziona lì, funziona ovunque. Parti da questa misura e molte decisioni si prendono da sole.
+## 1. Scegli un soggetto solo
+Un volto, un oggetto, una forma. Due soggetti si disturbano. Se l'idea ha bisogno di una spiegazione, in un centimetro non passa.
+## 2. Decidi la luce prima dei colori
+Guarda la copertina in bianco e nero: si capisce ancora? Se sì, il contrasto funziona. Poi scegli i colori, due o tre al massimo. Uno domina, uno accompagna, uno si usa poco.
+## 3. Testo: meno è meglio
+Titolo e artista compaiono già accanto alla copertina. Puoi anche non scrivere niente. Se vuoi il testo:
+- massimo tre parole
+- un carattere solo
+- grande abbastanza da leggersi a 60 pixel
+- lontano dai bordi
+## 4. Tre modi per avere l'immagine
+1. **Una foto tua.** Anche dal telefono, con una luce laterale e uno sfondo semplice.
+2. **Un grafico.** Dagli il brano, tre riferimenti e una frase sul significato. Fatti dare per iscritto il diritto di usarla.
+3. **Un'immagine nata dal suono.** Fai reagire una forma al brano, fermi il fotogramma più bello e lo salvi.
+Il terzo modo ha un vantaggio: copertina, video e Canvas parlano la stessa lingua. In Morso puoi salvare un fotogramma o far nascere la copertina dall'impronta del brano. Intanto puoi [vedere come reagisce la tua traccia](prova).
+> Esempio: un EP di quattro beat. Stessa forma, stesso sfondo, quattro luci diverse. Messe in fila sembrano una serie, e ognuna si distingue.
+## 5. Controlla i diritti
+Un'immagine trovata online non è libera solo perché si può scaricare. Servono una licenza che copra l'uso commerciale o il permesso dell'autore. Vale anche per i caratteri e per i volti delle persone riconoscibili. Se usi immagini generate con l'intelligenza artificiale, leggi le condizioni dello strumento e quelle del tuo distributore.
+## 6. Esporta
+3000 × 3000 pixel, JPG o PNG, sRGB. I dettagli e i motivi di rifiuto sono in [copertina Spotify: dimensioni e formato](copertina-spotify-dimensioni).
+## L'ultimo controllo
+Metti la tua copertina in uno screenshot di una playlist del tuo genere, tra le altre. Se sparisce, alza il contrasto o togli qualcosa. Se è l'unica che noti, è finita.
+?? Posso fare la copertina dal telefono?
+Sì. L'importante è esportare un quadrato grande, almeno 3000 pixel per lato, senza passare da screenshot.
+?? Devo mettere il logo Parental Advisory?
+È un marchio con regole d'uso proprie. Di solito basta segnare il brano come esplicito quando lo carichi: l'etichetta la mostra la piattaforma.
+?? Singolo e album possono avere la stessa copertina?
+Possono, ma conviene differenziarli: chi scorre la tua pagina deve capire che sono due uscite.
+@@ copertina-spotify-dimensioni come-fare-canvas-spotify mettere-musica-su-spotify
+
+=== mettere-musica-su-spotify | Come mettere la propria musica su Spotify | Come mettere la propria musica su Spotify | I passi per pubblicare il tuo brano su Spotify: distributore, file, dati, tempi, Spotify for Artists e cosa fare prima dell'uscita.
+Su Spotify non si carica un brano direttamente: serve un **distributore**, un servizio che lo consegna a Spotify e agli altri negozi. Tu prepari i file, lui fa il resto. Ecco l'ordine giusto.
+## 1. Prepara i file
+- Il master in WAV, 16 o 24 bit, a 44,1 kHz o superiore.
+- La copertina quadrata da 3000 × 3000 pixel.
+- Titolo, artisti, autori e produttori scritti in modo identico ovunque.
+- La data di uscita.
+Per il volume del master leggi [quanti LUFS per Spotify](lufs-spotify).
+## 2. Scegli il distributore
+Non ce n'è uno migliore per tutti. Confrontali su queste voci:
+| Domanda | Perché conta |
+| Si paga all'anno, a brano o in percentuale? | Cambia tutto se pubblichi spesso |
+| Cosa succede ai brani se smetti di pagare? | In certi casi vengono tolti |
+| Puoi dividere i guadagni con altri? | Serve con un cantante o un coproduttore |
+| L'assistenza risponde in italiano? | Utile quando qualcosa si blocca |
+## 3. Carica con anticipo
+Scegli una data almeno **tre o quattro settimane** avanti. Lascia tempo ai controlli e alla proposta per le playlist: Spotify chiede di avere il brano [almeno 7 giorni prima](https://support.spotify.com/it/artists/article/pitching-music-and-videos-to-playlist-editors/).
+## 4. Attiva Spotify for Artists
+È gratuito. Da lì gestisci foto, biografia, [Canvas](spotify-canvas-cos-e), statistiche e proposte agli editor. Puoi chiedere l'accesso dal sito di Spotify for Artists o, spesso, dal pannello del distributore.
+## 5. Prepara i contenuti prima dell'uscita
+> Calendario di un singolo: quattro settimane prima carichi il brano. Tre settimane prima mandi la proposta agli editor. Due settimane prima prepari visualizer, Canvas e tre clip verticali. Nell'ultima settimana pubblichi la prima clip. Il giorno dell'uscita metti il link ovunque.
+Per i contenuti visivi basta una sola scena, registrata in più formati: puoi provarla con [Morso nel browser](prova).
+## Se il brano usa un beat di altri
+Leggi la licenza prima di pubblicare. Molte licenze base mettono un limite agli ascolti o vietano alcuni usi. Se hai un beat "free", quasi mai significa che puoi pubblicarlo a scopo commerciale: lo spieghiamo in [beat senza copyright](beat-senza-copyright).
+## E la SIAE?
+Il distributore raccoglie i guadagni della registrazione. I diritti d'autore sono un'altra cosa e passano da una società di gestione, come SIAE o Soundreef in Italia. Se scrivi musica tua e pubblichi con regolarità, informati direttamente da loro su condizioni e costi.
+?? Quanto costa mettere una canzone su Spotify?
+Dipende dal distributore: alcuni chiedono un abbonamento annuale, altri una cifra a brano, altri trattengono una percentuale. Controlla i prezzi aggiornati sui loro siti.
+?? Quanto tempo ci mette a uscire?
+Da pochi giorni a un paio di settimane, a seconda dei controlli. Programmare la data in anticipo evita l'ansia.
+?? Posso pubblicare un beat senza voce?
+Sì, i brani strumentali sono accettati. Se però vendi lo stesso beat con licenze non esclusive, verifica di non creare conflitti con chi lo ha comprato.
+@@ promuovere-musica-spotify lufs-spotify copertina-spotify-dimensioni
+
+=== lufs-spotify | Quanti LUFS per Spotify | Quanti LUFS per Spotify? La risposta pratica | Spotify riproduce i brani a circa -14 LUFS. Cosa vuol dire per il tuo master, quale true peak tenere e perché non devi per forza abbassarlo.
+Spotify porta i brani a circa **-14 LUFS** durante l'ascolto. Non è un obbligo per il tuo master: è il volume a cui verrà riprodotto. Se il tuo è più forte, Spotify lo abbassa.
+## Cosa sono i LUFS
+Misurano quanto un brano suona forte per l'orecchio, non il picco più alto. Il valore "integrato" è la media su tutto il brano, ed è quello che conta qui. I picchi si misurano a parte, in dBTP (true peak).
+## Le indicazioni di Spotify
+Dalla [pagina ufficiale](https://support.spotify.com/it/artists/article/loudness-normalization/):
+| Il tuo master | True peak consigliato |
+| Intorno a -14 LUFS | Sotto -1 dBTP |
+| Più forte di -14 LUFS | Sotto -2 dBTP |
+Il margine serve perché il brano viene compresso per lo streaming, e la compressione può alzare i picchi fino a farli distorcere.
+## Cosa succede in pratica
+- **Master a -8 LUFS**: abbassato di 6 dB. Suona allo stesso volume degli altri, ma tiene la sua compressione.
+- **Master a -14 LUFS**: resta com'è.
+- **Master a -20 LUFS, picco a -5**: alzato solo fino a -16, perché Spotify lascia 1 dB di margine sui picchi.
+Chi è abbonato può scegliere un livello di ascolto più forte o più basso, oppure spegnere la normalizzazione. Il lettore web non la usa. Quindi lo stesso brano può suonare a volumi diversi.
+## Allora a quanto faccio il master?
+Trap, drill ed elettronica stanno spesso molto sopra -14, perché la densità fa parte del suono. Non devi rinunciarci per un numero. Fai così:
+1. Cerca il punto in cui il brano suona come vuoi tu.
+2. Abbassalo finché misura -14 LUFS e confrontalo con una versione meno compressa, allo stesso volume.
+3. Se quella meno compressa ha più impatto, avevi esagerato. Se preferisci la tua, tienila.
+> Esempio: hai un beat a -7 LUFS con la cassa schiacciata. Portato a -9 perde quasi niente in aggressività e la cassa torna a bucare. Su Spotify suoneranno allo stesso volume, ma il secondo avrà più pugno.
+## Come misurare in FL Studio
+Metti un misuratore di loudness come ultimo plugin sul Master e fai suonare **tutto** il brano, non solo il drop. Leggi il valore integrato e il true peak massimo. Esistono misuratori gratuiti affidabili.
+Quando il master è pronto, passa a [come mettere la musica su Spotify](mettere-musica-su-spotify). E se hai un visualizer sul master, niente paura: uno come [Morso](prova) ascolta e non cambia il livello.
+?? Un master a -14 LUFS suona più piano?
+Con la normalizzazione attiva no. Può sembrare più piano dove non c'è, per esempio nel lettore web o in un DJ set.
+?? Devo fare un master diverso per ogni piattaforma?
+Di solito no. Un solo master con picchi sotto -1 dBTP, o -2 se è molto forte, va bene quasi ovunque.
+?? La normalizzazione rovina il suono?
+Abbassare il volume no. Il danno, se c'è, è nel limiter usato troppo prima di consegnare il brano.
+@@ mettere-musica-su-spotify esportare-stems-fl-studio promuovere-musica-spotify

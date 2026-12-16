@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Come esportare il MIDI da FL Studio (una o tutte le tracce)</title>
+<meta name="description" content="Esporta il MIDI da FL Studio: una singola melodia dal Piano roll o tutto il progetto con la macro Prepare for MIDI export.">
+<link rel="canonical" href="https://himorso.date/guide/esportare-midi-fl-studio/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Morso">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Come esportare il MIDI da FL Studio (una o tutte le tracce)">
+<meta property="og:description" content="Esporta il MIDI da FL Studio: una singola melodia dal Piano roll o tutto il progetto con la macro Prepare for MIDI export.">
+<meta property="og:url" content="https://himorso.date/guide/esportare-midi-fl-studio/">
+<meta property="og:image" content="https://himorso.date/assets/img/og-fl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcd9d4">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/f/largo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/stile.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Come esportare il MIDI da FL Studio", "description": "Esporta il MIDI da FL Studio: una singola melodia dal Piano roll o tutto il progetto con la macro Prepare for MIDI export.", "image": "https://himorso.date/assets/img/og-fl.jpg", "inLanguage": "it", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Morso", "url": "https://himorso.date/", "logo": "https://himorso.date/icons/icon-512.png"}, "publisher": {"@type": "Organization", "name": "Morso", "url": "https://himorso.date/", "logo": "https://himorso.date/icons/icon-512.png"}, "mainEntityOfPage": "https://himorso.date/guide/esportare-midi-fl-studio/", "articleSection": "FL Studio e plugin", "wordCount": 407}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Posso esportare solo alcune note?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: copia le note in un pattern nuovo ed esporta quello. È più rapido che ripulire il file dopo."}}, {"@type": "Question", "name": "Perché il MIDI suona diverso in un'altra DAW?", "acceptedAnswer": {"@type": "Answer", "text": "Perché porta solo le note. Lo strumento lo scegli tu dall'altra parte, quindi il timbro cambia."}}, {"@type": "Question", "name": "Ho già salvato dopo la macro, recupero gli strumenti?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca nella cartella dei backup di FL Studio: il salvataggio automatico conserva versioni precedenti del progetto."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Morso", "item": "https://himorso.date/"}, {"@type": "ListItem", "position": 2, "name": "Guide", "item": "https://himorso.date/guide/"}, {"@type": "ListItem", "position": 3, "name": "Come esportare il MIDI da FL Studio", "item": "https://himorso.date/guide/esportare-midi-fl-studio/"}]}</script>
+</head>
+<body data-tipo="guida" data-meta="">
+<a class="salta" href="#contenuto" data-t="nav.skip">Vai al contenuto</a>
+<header class="testa"><div class="dentro">
+<a class="marchio" href="../../">MORSO</a>
+<nav class="voci" aria-label="Morso">
+<a href="../../prova/" data-t="nav.try">Provalo</a>
+<a href="../../guide/" aria-current="page" data-t="nav.guides">Guide</a>
+<a href="../../#domande" data-t="nav.faq">Domande</a>
+<a href="../../#dettagli" data-t="nav.specs">Dettagli</a>
+</nav>
+<div class="lingua" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true" lang="it" aria-label="Italiano">IT</button><button type="button" data-l="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+<button class="apri" type="button" aria-expanded="false" data-t="nav.menu">Menu</button>
+</div></header>
+<main id="contenuto"><article class="art">
+<header class="testata"><div class="dentro"><a href="../" data-t="a.back">Tutte le guide</a><h1>Come esportare il MIDI da FL Studio</h1><p class="intro">Un file MIDI contiene le note, non il suono. Serve per passare una melodia a un altro producer, cambiarle strumento o spostarti su un’altra DAW. In FL Studio i modi sono due: una melodia o il progetto intero.</p><p class="data"><span data-t="a.updated">Aggiornata il</span> <time datetime="2026-12-16">16 dicembre 2026</time></p></div><img src="../../assets/img/cat-fl.webp" width="1600" height="900" alt=""></header>
+<div class="dentro corpo"><nav class="sommario" aria-label="In questa guida"><p data-t="a.toc">In questa guida</p><ol><li><a href="#una-sola-melodia">Una sola melodia</a></li><li><a href="#tutto-il-progetto">Tutto il progetto</a></li><li><a href="#cosa-passa-e-cosa-no">Cosa passa e cosa no</a></li><li><a href="#controlla-il-risultato">Controlla il risultato</a></li><li><a href="#domande-frequenti" data-t="a.faq">Domande frequenti</a></li></ol></nav>
+<div><div class="testo"><h2 id="una-sola-melodia">Una sola melodia</h2>
+<ol><li>Apri il Piano roll con le note che ti interessano.</li><li>Apri il menu in alto a sinistra del Piano roll, la freccia.</li><li>Vai su <code>File</code> e scegli <code>Export as MIDI file</code>.</li><li>Dai un nome chiaro: strumento, BPM e tonalità.</li></ol>
+<p>È il metodo giusto nel novanta per cento dei casi. Non tocca il resto del progetto.</p>
+<h2 id="tutto-il-progetto">Tutto il progetto</h2>
+<p>Qui serve attenzione, perché la procedura <strong>cambia il progetto</strong>.</p>
+<ol><li>Salva il progetto.</li><li>Salvalo di nuovo con un altro nome, per esempio "Notte MIDI". Da qui lavora solo su questa copia.</li><li>Vai su <code>Tools</code>, <code>Macros</code>, <code>Prepare for MIDI export</code>. I canali diventano uscite MIDI.</li><li>Vai su <code>File</code>, <code>Export</code>, <code>MIDI file</code> e premi <code>Start</code>.</li><li>Chiudi senza salvare sull’originale.</li></ol>
+<p>Il passo 2 è quello che salva la giornata. Dopo la macro i tuoi strumenti non ci sono più: se salvi sopra il progetto vero, li perdi. Lo segnala anche il <a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm" rel="noopener">manuale di FL Studio</a>.</p>
+<h2 id="cosa-passa-e-cosa-no">Cosa passa e cosa no</h2>
+<div class="scorri"><table><thead><tr><th scope="col">Passa nel MIDI</th><th scope="col">Non passa</th></tr></thead><tbody><tr><td>Note e durata</td><td>Il suono dello strumento</td></tr><tr><td>Intensità delle note</td><td>Effetti del mixer</td></tr><tr><td>Tempo del brano</td><td>Campioni e audio</td></tr><tr><td></td><td>Slide e altre funzioni proprie di FL Studio</td></tr></tbody></table></div>
+<p>Se il giro dipende da uno slide dell’808, manda anche un WAV: chi riceve il MIDI non lo sentirà.</p>
+<div class="esempio"><strong>Esempio</strong> vuoi far suonare la tua melodia a un pianista. Esporta il MIDI del solo lead, aggiungi un MP3 del beat e scrivi BPM e tonalità nel nome: "Lead Notte 142 Fm.mid".</div>
+<h2 id="controlla-il-risultato">Controlla il risultato</h2>
+<p>Trascina il file MIDI in un progetto vuoto e mettici un pianoforte. Se le note sono giuste e a tempo, è pronto. Se suonano tutte forti uguali, controlla l’intensità prima di esportare.</p>
+<p>Se invece ti servono i suoni, quello che cerchi sono <a href="../esportare-stems-fl-studio/">gli stems</a>.</p>
+<h2 id="domande-frequenti" data-t="a.faq">Domande frequenti</h2><details><summary>Posso esportare solo alcune note?</summary><p>Sì: copia le note in un pattern nuovo ed esporta quello. È più rapido che ripulire il file dopo.</p></details><details><summary>Perché il MIDI suona diverso in un’altra DAW?</summary><p>Perché porta solo le note. Lo strumento lo scegli tu dall’altra parte, quindi il timbro cambia.</p></details><details><summary>Ho già salvato dopo la macro, recupero gli strumenti?</summary><p>Cerca nella cartella dei backup di FL Studio: il salvataggio automatico conserva versioni precedenti del progetto.</p></details></div>
+<aside class="prova-ora buio"><h2 data-t="a.ctat">Vedi il tuo beat muoversi</h2><p data-t="a.cta">Carica una traccia, scegli dieci secondi e prova Morso nel browser. Gratis, senza account.</p><a class="b" href="../../prova/" data-t="cta.try">Provalo nel browser</a></aside>
+<nav class="altre" aria-label="Continua con"><h2 data-t="a.rel">Continua con</h2><ul class="lista" style="grid-template-columns:1fr"><li><a href="../esportare-stems-fl-studio/"><b>Come esportare gli stems da FL Studio</b></a></li><li><a href="../installare-fl-studio-mac/"><b>Come installare FL Studio su Mac</b></a></li><li><a href="../visualizer-fl-studio/"><b>Come fare un visualizer in FL Studio</b></a></li></ul></nav></div></div>
+</article></main>
+<footer class="piede buio"><div class="dentro"><p data-t="foot.note">Morso, visualizer per chi fa musica.</p>
+<a href="../../prova/" data-t="nav.try">Provalo</a><a href="../../guide/" data-t="nav.guides">Guide</a><a href="../../#domande" data-t="nav.faq">Domande</a><a data-contatto hidden data-t="foot.contact">Scrivici</a><a data-ig hidden>Instagram</a></div></footer>
+<dialog id="acquisto" aria-labelledby="acqt"><h2 id="acqt" data-t="buy.title">Le vendite aprono tra poco</h2><p data-t="buy.sub">Stiamo collegando il pagamento. Intanto puoi provare Morso nel browser, con la tua traccia.</p>
+<form hidden><label for="acqm" data-t="buy.mail">Lascia l’email e ti scriviamo quando apre.</label><input id="acqm" type="email" required autocomplete="email" data-ph="buy.label" placeholder="La tua email"><button class="b" data-t="buy.send">Avvisami</button><small data-t="buy.privacy">La usiamo solo per questo avviso.</small></form>
+<div class="gruppo"><a class="b" href="../../prova/" data-t="cta.try">Provalo nel browser</a><button type="button" class="b piano" data-chiudi data-t="nav.close">Chiudi</button></div></dialog>
+<script src="../../config.js"></script><script src="../../lang.js"></script><script src="../../assets/sito.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+import pathlib,html,re
+O=pathlib.Path('/home/claude/sito/kit/mail');D='https://himorso.date'
+# (chiave, immagine, marketing, {lingua:(oggetto, anteprima, titolo, blocchi)})  blocchi: testo | ('b',testo,link) | ('l',[voci]) | ('h',testo)
+M=[
+('1-iscrizione','vetro',True,{
+'it':('Ci sei. Ti scriviamo quando apre','Intanto puoi provarlo con la tua traccia.','Sei nella lista.',['Ti scriviamo una volta sola, quando la beta di Morso è pronta da scaricare. I primi 1000 la prendono a 2,99 €.','Nel frattempo puoi già vedere come si muove un tuo beat. Scegli dieci secondi, cambi forma e luce, salvi il video.',('b','Provalo nel browser',D+'/prova/#guida'),'La traccia resta sul tuo dispositivo.']),
+'en':('You’re in. We’ll write when it opens','Meanwhile, try it with your own track.','You’re on the list.',['We’ll write once, when the Morso beta is ready to download. The first 1000 get it for €2.99.','Until then you can already see one of your beats move. Pick ten seconds, change shape and light, save the video.',('b','Try it in your browser',D+'/prova/?lang=en#guida'),'Your track stays on your device.'])}),
+('2-apertura','gorgo',True,{
+'it':('La beta di Morso è aperta: 2,99 €','Prezzo di lancio per i primi 1000.','Ora lo scarichi.',['Ti avevamo promesso una mail all’apertura: eccola. La beta di Morso è pronta, per Mac e Windows.',('b','Scarica la beta a 2,99 €','https://payhip.com/b/Oy2tQ'),('l',['10 forme, 6 materiali, 18 luci','Video con l’audio dentro, fino al 4K','9:16, 4:5, 1:1 e 16:9 dallo stesso progetto','Il suono del beat non cambia']),'È una beta: funziona, ma può avere difetti. Se ne trovi uno, rispondi a questa mail.']),
+'en':('The Morso beta is open: €2.99','Launch price for the first 1000.','Now you can download it.',['We promised you one email when it opened: here it is. The Morso beta is ready, for Mac and Windows.',('b','Get the beta for €2.99','https://payhip.com/b/Oy2tQ'),('l',['10 shapes, 6 materials, 18 lights','Video with the audio in it, up to 4K','9:16, 4:5, 1:1 and 16:9 from the same project','Your beat sounds exactly the same']),'It’s a beta: it works, but it may have faults. If you find one, reply to this email.'])}),
+('3-consegna','vetro',False,{
+'it':('Ecco Morso: scarica e installa','I link per Mac e Windows, e i due clic da fare.','Grazie, è tuo.',['Scarica la versione per il tuo computer.',('b','Scarica per Mac','{{LINK_MAC}}'),('b','Scarica per Windows','{{LINK_WINDOWS}}'),('h','Il computer ti chiederà conferma'),'La beta non è ancora firmata con un certificato, quindi compare un avviso. Procedi solo se hai scaricato il file da questa mail.',('l',['**Mac:** chiudi l’avviso, apri Impostazioni di Sistema, Privacy e sicurezza, e premi “Apri comunque”.','**Windows:** premi “Ulteriori informazioni”, poi “Esegui comunque”.']),('h','In FL Studio'),('l',['Chiudi FL Studio prima di installare, poi riaprilo.','Vai su Options, Manage plugins, e premi “Find installed plugins”.','Carica Morso in uno slot del mixer, sul Master.']),'Qualcosa non va? Rispondi a questa mail con il tuo sistema e la tua DAW.']),
+'en':('Here’s Morso: download and install','Links for Mac and Windows, and the two clicks you need.','Thank you, it’s yours.',['Download the version for your computer.',('b','Download for Mac','{{LINK_MAC}}'),('b','Download for Windows','{{LINK_WINDOWS}}'),('h','Your computer will ask you to confirm'),'The beta isn’t signed with a certificate yet, so you’ll see a warning. Go ahead only if you downloaded the file from this email.',('l',['**Mac:** close the warning, open System Settings, Privacy & Security, and press “Open Anyway”.','**Windows:** press “More info”, then “Run anyway”.']),('h','In FL Studio'),('l',['Close FL Studio before installing, then reopen it.','Go to Options, Manage plugins, and press “Find installed plugins”.','Load Morso in a mixer slot, on the Master.']),'Something wrong? Reply to this email with your system and your DAW.'])}),
+('4-dopo-tre-giorni','gocce',True,{
+'it':('Tre cose da provare con Morso','Dieci minuti, un video pronto da pubblicare.','Com’è andato il primo video?',['Se non l’hai ancora fatto, parti da qui.',('h','Fai seguire solo i bassi'),'In Materia scegli “Bassi” sotto Ascolta. La forma si muove con la cassa e l’808 e ignora il resto.',('h','Usa due riquadri'),'In Scena scegli Duo. Poi fai ascoltare i bassi a un riquadro e i medi all’altro: cassa e melodia si separano.',('h','Registra in 9:16'),'In Video scegli 9:16, registra il drop e hai il prossimo Reel.','Se lo pubblichi, taggaci: {{INSTAGRAM}}. E se qualcosa ti ha dato fastidio, rispondi e diccelo. La beta serve a questo.']),
+'en':('Three things to try with Morso','Ten minutes, one video ready to post.','How did your first video go?',['If you haven’t made it yet, start here.',('h','Follow only the lows'),'In Materia, under Ascolta, choose “Bassi”. The shape moves with kick and 808 and ignores the rest.',('h','Use two panels'),'In Scena choose Duo. Then set one panel to “Bassi” and the other to “Medi”: kick and melody split apart.',('h','Record in 9:16'),'In Video choose 9:16, record the drop and your next Reel is done.','If you post it, tag us: {{INSTAGRAM}}. And if something annoyed you, reply and tell us. That’s what a beta is for.'])})]
+F="font-family:'Hanken Grotesk',Helvetica,Arial,sans-serif;"
+e=lambda s:re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',html.escape(s,quote=False))
+def blocco(b):
+    if isinstance(b,str):return f'<p style="margin:0 0 18px;{F}font-size:17px;line-height:1.55;color:#0a0a0a;">{e(b)}</p>'
+    if b[0]=='h':return f'<h2 style="margin:26px 0 8px;{F}font-size:20px;line-height:1.3;font-weight:700;color:#0a0a0a;">{e(b[1])}</h2>'
+    if b[0]=='l':return f'<ul style="margin:0 0 20px;padding:0 0 0 20px;{F}font-size:17px;line-height:1.5;color:#0a0a0a;">'+''.join(f'<li style="margin:0 0 8px;">{e(x)}</li>' for x in b[1])+'</ul>'
+    return f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 14px;"><tr><td bgcolor="#0a0a0a"><a href="{b[2]}" style="display:inline-block;padding:17px 28px;{F}font-size:17px;font-weight:700;color:#ffffff;text-decoration:none;">{e(b[1])}</a></td></tr></table>'
+def testo(b):
+    p=lambda s:s.replace('**','')
+    return p(b) if isinstance(b,str) else p(b[1]).upper() if b[0]=='h' else '\n'.join('- '+p(x) for x in b[1]) if b[0]=='l' else f'{p(b[1])}:\n{b[2]}'
+for k,img,mk,V in M:
+    for lg,(og,pre,ti,B) in V.items():
+        pie=('Ricevi questa mail perché hai lasciato il tuo indirizzo sul sito di Morso.' if lg=='it' else 'You get this email because you left your address on the Morso website.') if mk and k[0]!='4' else ('Ricevi questa mail perché hai acquistato Morso.' if lg=='it' else 'You get this email because you bought Morso.')
+        un=f' <a href="{{{{DISISCRIVITI}}}}" style="color:#57493a;">{"Cancellati" if lg=="it" else "Unsubscribe"}</a>.' if mk else ''
+        h=f'''<!DOCTYPE html>
+<html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>{e(og)}</title>
+<style>@media(max-width:620px){{.in{{padding-left:22px!important;padding-right:22px!important}}.ti{{font-size:30px!important}}}}</style></head>
+<body style="margin:0;padding:0;background:#dcd9d4;">
+<div style="display:none;max-height:0;overflow:hidden;">{e(pre)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#dcd9d4"><tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+<tr><td class="in" style="padding:28px 36px 18px;"><a href="{D}/"><img src="{D}/assets/mail/morso.png" width="111" alt="MORSO" style="display:block;border:0;{F}font-size:24px;font-weight:700;color:#0a0a0a;"></a></td></tr>
+<tr><td><img src="{D}/assets/mail/{img}.jpg" width="600" alt="" style="display:block;width:100%;height:auto;border:0;"></td></tr>
+<tr><td class="in" bgcolor="#eceae6" style="padding:36px 36px 26px;background:#eceae6;"><h1 class="ti" style="margin:0 0 18px;{F}font-size:36px;line-height:1.1;font-weight:800;color:#0a0a0a;">{e(ti)}</h1>
+{chr(10).join(blocco(b) for b in B)}</td></tr>
+<tr><td class="in" style="padding:22px 36px 40px;{F}font-size:14px;line-height:1.55;color:#57493a;">{pie}{un}<br>{{{{DATI_MITTENTE}}}}<br>morso.visualizer@gmail.com</td></tr>
+</table></td></tr></table></body></html>'''
+        d=O/('italiano' if lg=='it' else 'english');d.mkdir(parents=True,exist_ok=True);(d/f'{k}.html').write_text(h)
+        (d/f'{k}.txt').write_text(f'{"OGGETTO" if lg=="it" else "SUBJECT"}: {og}\n{"ANTEPRIMA" if lg=="it" else "PREVIEW"}: {pre}\n\n{ti}\n\n'+'\n\n'.join(testo(b) for b in B)+f'\n\n--\n{pie}{" {{DISISCRIVITI}}" if mk else ""}\n{{{{DATI_MITTENTE}}}}\nmorso.visualizer@gmail.com\n')
+(O/'firma.html').write_text(f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Firma Morso</title></head><body><table cellpadding="0" cellspacing="0" border="0"><tr><td style="{F}font-size:15px;line-height:1.5;color:#0a0a0a;"><strong style="font-size:18px;">MORSO</strong><br>Il tuo beat, in immagine.<br><a href="{D}/" style="color:#0a0a0a;">{D.replace("https://","")}</a><br>morso.visualizer@gmail.com</td></tr></table></body></html>''')
