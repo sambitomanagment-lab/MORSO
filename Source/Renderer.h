@@ -12,6 +12,7 @@ public:
     static Rects layoutRects (int layout, float w, float h);
 
     juce::String init();        // restituisce l'errore, vuoto se tutto bene
+    std::atomic<bool> abort { false };   // chi chiude la finestra non aspetta la preparazione degli shader
     void release();
     // simSlot: ogni gruppo di pannelli ha il suo fluido (0 dal vivo, 4 export, 8+ miniature)
     void render (const Scene&, Dyns&, int simSlot, int w, int h, float quality, double time, unsigned int target);

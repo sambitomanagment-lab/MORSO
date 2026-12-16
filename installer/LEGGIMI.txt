@@ -1,4 +1,4 @@
-MORSO 0.9.0 beta 3
+MORSO 0.9.0 beta 4
 
 Trasforma l'audio in liquidi 3D. Si mette come effetto su un canale o sul master: il suono non cambia.
 
@@ -15,27 +15,29 @@ Windows (10 o 11, 64 bit)
 
 Se non compare, fai cercare di nuovo i plugin alla DAW.
 
-NOVITA DELLA BETA 3
+NOVITA DELLA BETA 4
 
-- Interfaccia nuova: il video lascia una scia, e la scia diventa la striscia del brano.
-- 18 palette nuove. I progetti della beta 2 passano da soli alla più vicina.
-- Linee molto più nitide, anche nel vetro, e luci senza alone.
-- Rivedi la ripresa prima di esportarla. Salva un fotogramma in HD o 4K, o la copertina del brano.
+- Sul Mac puoi spostare la finestra nella DAW senza che si blocchi niente: il video ora è indipendente dalla finestra.
+- MORSO usa al massimo metà del tempo della scheda video: il resto resta alla DAW.
+- "Solo visualizer" chiude tutti i comandi: resta il video, che puoi staccare dalla DAW e tenere dove vuoi.
+- Si apre al 75%, con il video intero. La scia la tiri fuori tu.
 
 USARE
 
 1. Metti MORSO su un canale o sul master e premi Play.
 2. Scegli forma, materiale e luce. In "Scena" trovi dieci scene pronte.
-3. Trascina la freccetta bianca sotto il video: decide da dove esce la scia. Doppio clic e torna automatica.
+3. Trascina verso destra la freccetta bianca a sinistra del video: esce la scia. Doppio clic e si richiude.
 4. Tieni premuto sul video per vederlo intero. Con più riquadri, clicca quello da regolare.
 5. La striscia si scrive mentre il brano suona. Clicca un punto: torna il look che avevi lì. "Riscrivi" la ricomincia.
-6. Per il video: Registra, poi Play. Quando hai finito, Ferma. Poi Rivedi, Rifai, Esporta o Chiudi.
+6. "Solo visualizer", in basso, chiude i comandi. La finestra si ridimensiona dall'angolo. Doppio clic e i comandi tornano.
+7. Per il video: Registra, poi Play. Quando hai finito, Ferma. Poi Rivedi, Rifai, Esporta o Chiudi.
    Esce un .mov con l'audio: tieni aperta la finestra finché finisce. Per le prove usa Veloce, 30, HD.
 
 MORSO non cambia il suono. Solo mentre premi "Rivedi" senti la ripresa al posto della traccia.
 
 COSA PROVARE (15 minuti)
 
+0. Sposta la finestra di MORSO mentre il brano suona: resta tutto fluido?
 1. Si apre senza problemi? Quanto ci mette la prima volta?
 2. Su un pezzo tuo, i movimenti seguono la musica?
 3. Va fluido o a scatti? Con un riquadro e con quattro?
