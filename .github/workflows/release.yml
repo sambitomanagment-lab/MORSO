@@ -13,6 +13,6 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       - run: |
-          gh run download 49697749832 -D a
-          for k in Mac Windows; do (cd a/MORSO-$k && zip -q ../../MORSO-0.9.0-beta1-$k.zip *); done
-          gh release create v0.9.0-beta1 MORSO-0.9.0-beta1-*.zip --prerelease --target main --title "MORSO 0.9.0 beta 1" --notes "Installer per i tester. Le istruzioni sono in LEGGIMI.txt, dentro lo zip."
+          gh run download 49766415731 -D a
+          for k in Mac Windows; do (cd a/MORSO-$k && zip -q ../../MORSO-0.9.0-beta2-$k.zip *); done
+          gh release create v0.9.0-beta2 MORSO-0.9.0-beta2-*.zip --prerelease --target main --title "MORSO 0.9.0 beta 2" --notes "Installer per i tester. Le istruzioni sono in LEGGIMI.txt, dentro lo zip."
