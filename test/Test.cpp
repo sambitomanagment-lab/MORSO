@@ -20,7 +20,14 @@ struct App : juce::JUCEApplication, juce::Timer
     }
     void timerCallback() override
     {
-        static int beat = 0; if (++beat % 250 == 0) std::cout << "fase " << phase << " fps" << e->stage.diagnostics().fromFirstOccurrenceOf ("Fluidita:", false, false).upToFirstOccurrenceOf ("\n", false, false) << std::endl;
+        // MUOVI: sposta la finestra di continuo e misura quanto aspetta il thread dei messaggi, cioe' l'interfaccia della DAW
+        static const bool moving = juce::SystemStats::getEnvironmentVariable ("MUOVI", {}).isNotEmpty();
+        if (moving)
+        {
+            static int n = -300, round = 0; static double worst = 0, sum = 0, t0 = 0, gap = 0, lastT = 0; const double a0 = juce::Time::getMillisecondCounterHiRes(); if (n == 0) { worst = sum = gap = 0; t0 = a0; } if (n > 0) gap = std::max (gap, a0 - lastT); lastT = a0; ++n;
+            if (n > 0 && round % 2 == 1) { e->setTopLeftPosition (60 + (int) (50 * std::sin (n * .13)), 60 + (int) (30 * std::cos (n * .09))); const double d = juce::Time::getMillisecondCounterHiRes() - a0; worst = std::max (worst, d); sum += d; }
+            if (n == 400) { std::cout << (round % 2 ? "IN MOVIMENTO" : "FERMA") << ": attesa media " << sum / n << " ms, peggiore " << worst << " ms, buco piu lungo " << gap << " ms, 400 passi in " << a0 - t0 << " ms (ideale 8000), video " << e->stage.diagnostics().fromFirstOccurrenceOf ("Fluidita: ", false, false).upToFirstOccurrenceOf ("\n", false, false).trim() << std::endl; n = -100; ++round; }
+        }
         if (phase == 0)
         {
             for (int b = 0; b < 2; ++b) { juce::AudioBuffer<float> x (2, 512); juce::MidiBuffer m; for (int c = 0; c < 2; ++c) x.copyFrom (c, 0, a, c, pos, 512); head.t = pos / sr; p->processBlock (x, m); for (int c = 0; c < 2; ++c) for (int i = 0; i < 512; ++i) maxDiff = std::max (maxDiff, std::abs (x.getSample (c, i) - a.getSample (c, pos + i))); pos += 512; }

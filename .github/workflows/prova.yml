@@ -7,17 +7,16 @@ permissions:
 jobs:
   mac:
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -B prova -G Ninja -DCMAKE_BUILD_TYPE=Release -DMORSO_TESTS=ON && cmake --build prova --target MorsoTest > b.log 2>&1 || { tail -30 b.log; exit 1; }
-      - name: Esegui
-        run: |
+      - run: |
+          cmake -B n -G Ninja -DCMAKE_BUILD_TYPE=Release -DMORSO_TESTS=ON && cmake --build n --target MorsoTest > b.log 2>&1 || { grep -A6 error: b.log | head -60; exit 1; }
+          cmake -S vecchio -B v -G Ninja -DCMAKE_BUILD_TYPE=Release -DMORSO_TESTS=ON -DFETCHCONTENT_SOURCE_DIR_JUCE="$PWD/n/_deps/juce-src" && cmake --build v --target MorsoTest > b.log 2>&1 || { grep -A6 error: b.log | head -60; exit 1; }
+      - run: |
           python3 -c "
           import wave,math,struct
           w=wave.open('in.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(44100)
-          for i in range(44100*12):
+          for i in range(44100*30):
               t=i/44100;b=t%.43;v=int(20000*math.sin(300*b)*math.exp(-8*b)+4000*math.sin(690*t));w.writeframesraw(struct.pack('<hh',v,v))"
-          prova/MorsoTest_artefacts/Release/MorsoTest.app/Contents/MacOS/MorsoTest "$PWD/in.wav" "$PWD/out.mov" 4 3 long > t.log 2>&1 & P=$!
-          for i in 1 2; do sleep 100; screencapture -x s$i.png; sips -Z 1000 s$i.png -s format jpeg -s formatOptions 55 --out s$i.jpg >/dev/null; echo "FOTO$i"; base64 -b 180 -i s$i.jpg; echo "FINE$i"; done
-          cat t.log | tail -3; kill $P || true
+          for k in v n; do MUOVI=1 ZOOM=75 $k/MorsoTest_artefacts/Release/MorsoTest.app/Contents/MacOS/MorsoTest "$PWD/in.wav" "$PWD/o.mov" 4 3 long > $k.log 2>&1 & P=$!; sleep 75; screencapture -x s.png; sips -Z 900 s.png -s format jpeg -s formatOptions 50 --out s.jpg >/dev/null; sleep 25; sample $P 2 -f s.txt >/dev/null 2>&1; kill $P; sleep 2; echo "RISULTATO $k"; cat $k.log; echo "FOTO$k"; base64 -b 180 -i s.jpg; echo "FINE$k"; echo "ATTESE $k"; grep -E "CGLLock|update|psynch_mutex|surfaceNeeds" s.txt | head -8 | cut -c1-160; done
