@@ -12,7 +12,7 @@ pack(){ # nome, file, destinazione
   mkdir -p "$W/$1"; ditto "$2" "$W/$1/$(basename "$2")"
   pkgbuild --analyze --root "$W/$1" "$W/$1.plist" >/dev/null
   # senza questo macOS potrebbe installare sopra una copia spostata altrove
-  /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$W/$1.plist"
+  /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$W/$1.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :0:BundleIsRelocatable bool false" "$W/$1.plist"
   pkgbuild --root "$W/$1" --component-plist "$W/$1.plist" --identifier "com.morso.visualizer.$1" --version $V --install-location "$3" "$W/$1.pkg"
 }
 pack vst3 "$A/VST3/MORSO.vst3" /Library/Audio/Plug-Ins/VST3
