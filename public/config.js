@@ -1,7 +1,7 @@
 // MORSO, le uniche cose da collegare. Modifica solo il testo fra le virgolette.
 window.MORSO_CONFIG = {
   // Link di pagamento (Stripe, Gumroad, Lemon Squeezy...). Finché è vuoto, il pulsante apre un avviso "vendite in arrivo".
-  acquisto: "https://payhip.com/b/Oy2tQ",
+  acquisto: "https://payhip.com/buy?link=Oy2tQ",
   // Indirizzo del tuo servizio email (il valore "action" del modulo). Finché è vuoto, il campo email non compare.
   modulo: "",
   // Nome del campo email chiesto dal servizio (quasi sempre "email").
