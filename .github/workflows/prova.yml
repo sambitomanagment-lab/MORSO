@@ -10,7 +10,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -B n -G Ninja -DCMAKE_BUILD_TYPE=Release -DMORSO_TESTS=ON && cmake --build n --target MorsoTest > b.log 2>&1 || { grep -A6 error: b.log | head -60; exit 1; }
+      - run: |
+          cmake -B n -G Ninja -DCMAKE_BUILD_TYPE=Release -DMORSO_TESTS=ON && cmake --build n --target MorsoTest > b.log 2>&1 || { grep -A6 error: b.log | head -60; exit 1; }
       - run: |
           python3 -c "
           import wave
