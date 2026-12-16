@@ -17,7 +17,7 @@ public:
     static constexpr int W = 1280, band = 540, stripY = 548, stripH = 62, H = 610;
 
     std::function<void (int)> onPick;                                    // riquadro scelto
-    std::function<void()> onLeave;                                       // clic mentre si guarda solo il video
+    std::function<void()> onLeave;                                       // dal solo visualizer si torna ai comandi
     std::function<void (bool, juce::File, juce::String)> onExportDone;   // sul thread dei messaggi
     std::function<void (juce::Image)> onStill;                           // fotogramma o copertina pronti
 
@@ -35,7 +35,8 @@ public:
     juce::String error() const { const juce::ScopedLock l (shareLock); return err; }
 
     std::atomic<int> uiPanel { 0 };
-    std::atomic<bool> onlyVideo { false };
+    std::atomic<bool> onlyVideo { false };  // comandi chiusi: la finestra e' il visualizer
+    bool trailOpen() const { return cut > 0; }
     std::atomic<double> clock { 0 };       // secondi mostrati accanto a "Riscrivi"
     std::atomic<bool> written { false };
 
@@ -43,7 +44,7 @@ public:
     void mouseDrag (const juce::MouseEvent&) override;
     void mouseUp (const juce::MouseEvent&) override;
     void mouseMove (const juce::MouseEvent&) override;
-    void mouseExit (const juce::MouseEvent&) override { over = false; }
+    void mouseExit (const juce::MouseEvent&) override { over = false; moved = 0; }
     void mouseDoubleClick (const juce::MouseEvent&) override;
 
 private:
@@ -82,7 +83,7 @@ private:
     double takeA = -1, takeB = -1;
     juce::String gpu; std::atomic<float> liveFps { 0 }, liveQ { 0 };
     juce::CriticalSection jobLock, shareLock; std::unique_ptr<Job> job; juce::String err; juce::Image crop; std::array<Look, 32> looks;
-    std::atomic<bool> busy { false }, cancel { false }, wantStill { false }, wantCover { false }, wantWipe { false }, held { false }, over { false }, drag { false }; std::atomic<int> wantMark { 0 }, stillW { 0 }, stillH { 0 };
+    std::atomic<bool> busy { false }, cancel { false }, wantStill { false }, wantCover { false }, wantWipe { false }, held { false }, over { false }, drag { false }; std::atomic<juce::uint32> moved { 0 }; std::atomic<int> wantMark { 0 }, stillW { 0 }, stillH { 0 };
     std::atomic<float> prog { 0 }, cut { 0 }; std::atomic<double> span { 16 };
     bool pressing = false; juce::uint32 pressAt = 0; float dragFrom = 0;
     std::unique_ptr<Screen> screen;      // ultimo: si chiude prima di tutto il resto
@@ -147,7 +148,7 @@ public:
     void setPanel (int);
     void sync();
     static constexpr int W = 1280, H = 250;
-    Press rec { "Registra", 28 }, review { "Rivedi", 18 }, redo { "Rifai", 18 }, save { "Esporta", 18 }, close { "Chiudi", 18 }, still { "Salva un fotogramma" }, cover { "Copertina del brano" }, only { "Solo video" }, report { "Segnala" }, again { "Riscrivi" }, size { "100%" };
+    Press rec { "Registra", 28 }, review { "Rivedi", 18 }, redo { "Rifai", 18 }, save { "Esporta", 18 }, close { "Chiudi", 18 }, still { "Salva un fotogramma" }, cover { "Copertina del brano" }, report { "Segnala" }, again { "Riscrivi" }, size { "100%" }, only { "Solo visualizer" };
     juce::String status, time;
     void showTab (int);
 private:
@@ -173,10 +174,13 @@ private:
     void timerCallback() override;
     void recClicked();
     void chooseSize();
+    void setCompact (bool);
+    void applyMode();
+    double compactAspect() const;
     void say (const juce::String& t, int ms = 8000) { note = t; noteUntil = juce::Time::getMillisecondCounter() + (juce::uint32) ms; }
     void savePng (const juce::Image&);
     static constexpr int W = 1280, H = 860; float k = 1;
     MorsoProcessor& proc; juce::LookAndFeel_V4 look;
     std::unique_ptr<juce::FileChooser> chooser; juce::TooltipWindow tips { this };
-    juce::String note, stillName; juce::uint32 noteUntil = 0, reviewAt = 0; bool wasReview = false, wasRunning = false;
+    juce::String note, stillName; juce::uint32 noteUntil = 0, reviewAt = 0; bool compact = false, switching = false; double lockedAspect = 0;
 };

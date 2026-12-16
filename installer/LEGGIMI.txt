@@ -19,6 +19,7 @@ NOVITA DELLA BETA 4
 
 - Sul Mac puoi spostare la finestra nella DAW senza che si blocchi niente: il video ora è indipendente dalla finestra.
 - MORSO usa al massimo metà del tempo della scheda video: il resto resta alla DAW.
+- "Solo visualizer" chiude tutti i comandi: resta il video, che puoi staccare dalla DAW e tenere dove vuoi.
 - Si apre al 75%, con il video intero. La scia la tiri fuori tu.
 
 USARE
@@ -28,7 +29,8 @@ USARE
 3. Trascina verso destra la freccetta bianca a sinistra del video: esce la scia. Doppio clic e si richiude.
 4. Tieni premuto sul video per vederlo intero. Con più riquadri, clicca quello da regolare.
 5. La striscia si scrive mentre il brano suona. Clicca un punto: torna il look che avevi lì. "Riscrivi" la ricomincia.
-6. Per il video: Registra, poi Play. Quando hai finito, Ferma. Poi Rivedi, Rifai, Esporta o Chiudi.
+6. "Solo visualizer", in basso, chiude i comandi. La finestra si ridimensiona dall'angolo. Doppio clic e i comandi tornano.
+7. Per il video: Registra, poi Play. Quando hai finito, Ferma. Poi Rivedi, Rifai, Esporta o Chiudi.
    Esce un .mov con l'audio: tieni aperta la finestra finché finisce. Per le prove usa Veloce, 30, HD.
 
 MORSO non cambia il suono. Solo mentre premi "Rivedi" senti la ripresa al posto della traccia.
