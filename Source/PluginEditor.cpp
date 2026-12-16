@@ -66,7 +66,7 @@ void Stage::renderOpenGL()
     if (frameNo - lastStep > 60)
     {
         if (avg > 21 && quality > .45f) { ceiling = quality - .1f; quality = jmax (.45f, quality - .1f); lastStep = frameNo; }
-        else if (avg < 17.5 && quality < ceiling && frameNo - lastStep > 600) { quality = jmin (ceiling, quality + .1f); lastStep = frameNo; }
+        else if (avg < 17.5 && quality < ceiling && frameNo - lastStep > 120) { quality = jmin (ceiling, quality + .1f); lastStep = frameNo; }
     }
     if (an == nullptr || ! approximatelyEqual (anRate, proc.analysisRate())) { anRate = proc.analysisRate(); an = std::make_unique<Analyzer> (anRate); }
     const auto s = proc.scene();

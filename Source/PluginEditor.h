@@ -48,7 +48,7 @@ private:
     Renderer ren; bool ready = false;
     std::unique_ptr<Analyzer> an; double anRate = 0; std::array<PanelDyn, 4> dyn; std::vector<float> win;
     juce::CriticalSection thumbLock; juce::Image thumbImg; int thumbIdx = -1, thumbNext = 0; std::vector<PanelDyn> thumbDyn;
-    double last = 0, avg = 16; float quality = .8f, ceiling = 1.f, smoothDt = 1.f / 60; int frameNo = 0, lastStep = 0;
+    double last = 0, avg = 16; float quality = .8f, ceiling = 1.4f, smoothDt = 1.f / 60; int frameNo = 0, lastStep = 0;
     juce::String gpu; std::atomic<float> liveFps { 0 }, liveQ { 0 };
     juce::CriticalSection jobLock, errLock; std::unique_ptr<Job> job; juce::String err;
     std::atomic<bool> busy { false }, cancel { false }; std::atomic<float> prog { 0 };

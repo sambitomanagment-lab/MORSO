@@ -24,7 +24,7 @@ juce::String Renderer::build (const juce::String& id)
     const bool bake = id.startsWith ("bake:");
     juce::String err, body = Core::text (id.fromLastOccurrenceOf (":", false, false) + ".glsl");
     auto src = juce::String (prelude);
-    if (id != juce::String ("composite") && ! id.startsWith ("sim") && id != juce::String ("resolve") && id != juce::String ("bloom"))
+    if (id != juce::String ("composite") && ! id.startsWith ("sim") && id != juce::String ("resolve") && id != juce::String ("bloom") && id != juce::String ("edges"))
     {
         src << Core::text ("common.glsl");
         if (body.contains ("float map(")) src << Core::text ("march.glsl");
@@ -53,7 +53,7 @@ juce::String Renderer::init()
     ids = Core::names ("modules");
     for (auto& id : ids) if (err = build (id); err.isNotEmpty()) return err;
     simIds = Core::names ("sim");
-    for (auto* id : { "simA", "simB", "resolve", "bloom" }) if (err = build (id); err.isNotEmpty()) return err;
+    for (auto* id : { "simA", "simB", "resolve", "bloom", "edges" }) if (err = build (id); err.isNotEmpty()) return err;
     for (auto& id : ids) if (Core::text (id + ".glsl").contains ("relief("))
     {
         fieldIds.add (id);
@@ -134,10 +134,13 @@ const Renderer::Hist& Renderer::resolve (int slot, int unit, int w, int h)
             glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
         }
     }
-    auto& P = progs["resolve"]; glUseProgram (P.id);
     glActiveTexture (GL_TEXTURE5); glBindTexture (GL_TEXTURE_2D, tex[(size_t) unit].id); glGenerateMipmap (GL_TEXTURE_2D);
+    const int ew = tex[(size_t) unit].w, eh = tex[(size_t) unit].h;
+    resize (4, ew, eh); glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    auto& E = progs["edges"]; glUseProgram (E.id); glUniform1i (E ("uCur"), 5); aim (tex[4].id, ew, eh); glDrawArrays (GL_TRIANGLES, 0, 3);
+    auto& P = progs["resolve"]; glUseProgram (P.id);
     glActiveTexture (GL_TEXTURE6); glBindTexture (GL_TEXTURE_2D, H.t[0]);
-    glUniform1i (P ("uCur"), 5); glUniform1i (P ("uHist"), 6); glUniform2f (P ("uOut"), (float) w, (float) h);
+    glUniform1i (P ("uCur"), 4); glUniform1i (P ("uHist"), 6); glUniform2f (P ("uOut"), (float) w, (float) h);
     glUniform2f (P ("uJit"), temporal ? jit[0] : 0.f, temporal ? jit[1] : 0.f); glUniform1f (P ("uFresh"), fresh ? 1.f : 0.f);
     aim (H.t[1], w, h); glDrawArrays (GL_TRIANGLES, 0, 3); std::swap (H.t[0], H.t[1]);
     auto& B = progs["bloom"]; const int bw = std::max (8, w >> 3), bh = std::max (8, h >> 3);

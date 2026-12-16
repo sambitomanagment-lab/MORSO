@@ -24,6 +24,7 @@ float map(vec3 p){
 }
 float tintAt(vec3 p){ p=turn(p); return clamp(field(normalize(p))*.7,0.,1.); }
 void main(){
+  gEx=1.9;                                          // nel vetro la faccia interna si legge liscia: niente rumore tra gli aculei
   vec2 u=screen()/fit()*1.16,t; vec3 ro=vec3(0,0,5.4), rd=normalize(vec3(u*.95,-3.1)), c=backdrop(u);
   if(ball(ro,rd,1.9,t)) c=object(ro,rd,c,t.x,t.y,1.);
   o=vec4(c,1);

@@ -3,7 +3,7 @@ vec3 normalAt(vec3 p,float e){
   vec2 k=vec2(1,-1);
   return normalize(k.xyy*map(p+k.xyy*e)+k.yyx*map(p+k.yyx*e)+k.yxy*map(p+k.yxy*e)+k.xxx*map(p+k.xxx*e));
 }
-float gRough, gIn=1e3, gSelf=1.;   // spessore massimo del vetro, forza delle auto-riflessioni
+float gRough, gIn=1e3, gSelf=1., gEx=0.;   // gEx: il vetro esce da una sfera liscia di questo raggio   // spessore massimo del vetro, forza delle auto-riflessioni
 // Normale mediata sull'area del pixel; la curvatura sfoca i riflessi che altrimenti sfarfallano
 vec3 normalFp(vec3 p,float fp){
   float e=max(.003,fp*.8); vec2 k=vec2(1,-1);
@@ -21,8 +21,9 @@ vec3 shade(vec3 p,vec3 rd,float tint,float fp){
   else refl=env(r,rough);
   if(uMat==2){                                          // vetro: entra, attraversa, esce con dispersione
     float f=.04+.96*pow(1.-clamp(dot(-rd,n),0.,1.),5.); vec3 d=refract(rd,n,1./1.42), q=p-n*.02; float t=.02;
-    for(int i=0;i<20;i++){ float h=-map(q+d*t); if(h<.003||t>gIn) break; t+=max(h*1.2,.02); }
-    vec3 m=-normalFp(q+d*t,fp*2.5), c; float rr=.03+fr+gRough; 
+    if(gEx<=0.) for(int i=0;i<20;i++){ float h=-map(q+d*t); if(h<.003||t>gIn) break; t+=max(h*1.2,.02); }
+    if(gEx<=0.&&t<gIn) for(int i=0;i<3;i++) t-=map(q+d*t)*1.3;      // uscita esatta: senza, i riflessi interni ondeggiano
+    vec3 m=-normalFp(q+d*t,fp*2.5), c; float rr=.02+fr+gRough; if(gEx>0.){ float B=dot(q,d); t=-B+sqrt(max(B*B-dot(q,q)+gEx*gEx,0.)); m=-normalize(q+d*t); rr=.03+fr*.6; t=min(t*.6,1.1); } 
     vec3 a=refract(d,m,1.405),g=refract(d,m,1.42),v=refract(d,m,1.437), tr=reflect(d,m);
     c.r=env(dot(a,a)>0.?a:tr,rr).r; c.g=env(dot(g,g)>0.?g:tr,rr).g; c.b=env(dot(v,v)>0.?v:tr,rr).b;
     vec3 gel=mix(uC[2],uC[1],tint), abs_=exp(-t*(1.-gel/max(max(gel.r,gel.g),max(gel.b,.01)))*1.1);
