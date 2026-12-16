@@ -7,14 +7,14 @@ window.vivo=(cv,p,g={})=>{
   if(fermo)return null;const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)return null;
   let R;try{R=new Renderer(gl,SH,core)}catch(e){return null}
   const S={layout:0,bg:0,mir:0,g:{gain:.5,move:.5,glow:.3,light:.5,lens:0,...g},p:[Object.fromEntries(K.map((k,i)=>[k,p[i]]))]},D=new PanelDyn(2);
-  const touch=matchMedia('(pointer:coarse)').matches,LV=[[1080,.6],[900,.55],[760,.5],[640,.45],[520,.43],[420,.43]];
-  let lv=touch?2:1,vis=false,last=0,t=1.1,win=[],hold=20,n=0,dead=false,req=0;
-  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const k=Math.min(Math.min(devicePixelRatio||1,2.5),LV[lv][0]/Math.min(w,h)),W=Math.round(w*k/2)*2,H=Math.round(h*k/2)*2;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;hold=12;win=[]}};
+  const touch=matchMedia('(pointer:coarse)').matches,LV=[[2000,.6],[1600,.6],[1300,.6],[1080,.6],[900,.55],[760,.5],[640,.45],[520,.43],[420,.43]];
+  let lv=touch?5:3,su=!touch,vis=false,last=0,t=1.1,win=[],hold=20,n=0,dead=false,req=0;
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const k=Math.min(Math.min(devicePixelRatio||1,2.5),LV[lv][0]/Math.min(w,h)),W=Math.round(w*k/2)*2,H=Math.round(h*k/2)*2;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;hold=12;win=[];if(n)try{R.render(S,[D],W,H,LV[lv][1],t)}catch(e){}}};
   const giro=now=>{req=0;if(!vis||document.hidden||dead)return;req=requestAnimationFrame(giro);const ms=now-last;last=now;if(ms>300)hold=10;
     if(!R.ready(S.p[0].mod))return;const dt=Math.min(.05,Math.max(0,ms/1000))||1/60;t+=dt;D.step(quadro(t),S.p[0],dt);
     try{R.render(S,[D],cv.width,cv.height,LV[lv][1],t)}catch(e){dead=true;cv.classList.remove('viva');return}
-    if(++n===6)cv.classList.add('viva');if(hold-->0)return;win.push(ms);if(win.length<40)return;const a=win.reduce((x,y)=>x+y)/40;win=[];
-    if(a>21){if(lv<LV.length-1){lv++;fit()}else if(a>70){dead=true;cv.classList.remove('viva')}}};
+    if(++n===6)cv.classList.add('viva');if(hold-->0)return;win.push(ms);if(win.length<(su?20:40))return;const a=win.reduce((x,y)=>x+y)/win.length;win=[];
+    if(su&&a<18.5&&lv>0&&cv.width<cv.clientWidth*Math.min(devicePixelRatio||1,2.5)-2){lv--;fit()}else if(a>21){su=false;if(lv<LV.length-1){lv++;fit()}else if(a>70){dead=true;cv.classList.remove('viva')}}};
   const via=()=>{if(!req&&vis&&!dead){last=performance.now();req=requestAnimationFrame(giro)}};
   new ResizeObserver(fit).observe(cv);fit();new IntersectionObserver(e=>{vis=e[0].isIntersecting;via()}).observe(cv);document.addEventListener('visibilitychange',via);
   for(let k=0;k<70;k++)D.step(quadro(k/60),S.p[0],1/60);

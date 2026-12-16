@@ -67,9 +67,9 @@ NFAQ=(2,3,4,1,6,5)
 fq=[(I[f'faq.{i}q'],I[f'faq.{i}a']) for i in NFAQ]
 app={"@context":"https://schema.org","@type":"SoftwareApplication","name":"Morso","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 11, Windows 10","softwareVersion":"0.9.0 beta 5","description":I['m.desc'],"image":DOM+"/assets/img/og.jpg","offers":{"@type":"Offer","price":"2.99","priceCurrency":"EUR","url":"https://payhip.com/b/Oy2tQ"},"publisher":ORG}
 def motivo(i,img):return f'<div class="motivo">{img}{t(f"why.{i}t","h3")}{t(f"why.{i}","p")}</div>'
-home=testa('',I['m.title'],I['m.desc'],'/','og.jpg',[app,faqld(fq)],meta='m.',extra=f'\n<link rel="preload" as="image" href="{IMG}hero_m.webp" media="(max-width:959px)"><link rel="preload" as="image" href="{IMG}hero_d.webp" media="(min-width:960px)">')+f'''<main id="contenuto">
+home=testa('',I['m.title'],I['m.desc'],'/','og.jpg',[app,faqld(fq)],meta='m.',extra=f'\n<link rel="preload" as="image" href="{IMG}hero_m3.webp" media="(max-width:959px)"><link rel="preload" as="image" href="{IMG}hero_d2.webp" imagesrcset="{IMG}hero_d2.webp 2400w, {IMG}hero_d4.webp 4000w" imagesizes="158vw" media="(min-width:960px)">')+f'''<main id="contenuto">
 <div class="apre">
-<div class="scena" aria-hidden="true"><picture><source media="(min-width:960px)" srcset="{IMG}hero_d.webp"><img src="{IMG}hero_m.webp" alt="" width="860" height="1700" fetchpriority="high"></picture><canvas id="vetro"></canvas></div>
+<div class="scena" aria-hidden="true"><picture><source media="(min-width:960px)" srcset="{IMG}hero_d2.webp 2400w, {IMG}hero_d4.webp 4000w" sizes="158vw"><img src="{IMG}hero_m3.webp" alt="" width="1290" height="2550" fetchpriority="high"></picture><canvas id="vetro"></canvas></div>
 <div class="dentro">{t('h.title','h1')}
 <div class="sotto">{t('h.sub','p')}<div class="gruppo">{compra()}<a class="b piano" href="prova/#guida" data-t="cta.try">{I['cta.try']}</a></div>{t('h.price','small')}</div></div>
 </div>
@@ -108,7 +108,7 @@ prova=testa('../',I['m.ptitle'],I['m.pdesc'],'/prova/','og.jpg',[{"@context":"ht
 # ---- link in bio
 (O/'link').mkdir(exist_ok=True)
 lk=testa('../',I['m.ltitle'],I['m.ldesc'],'/link/','og.jpg',[],meta='m.l',extra='\n<meta name="robots" content="noindex">')
-lk=re.sub(r'<header class="testa">.*?</header>\n','<header class="testa" hidden><button class="apri"></button></header>\n',lk,flags=re.S)+f'''<main id="contenuto" class="bio"><img src="../{IMG}hero_m.webp" width="860" height="1700" alt=""><div>{t('h.title','h1')}
+lk=re.sub(r'<header class="testa">.*?</header>\n','<header class="testa" hidden><button class="apri"></button></header>\n',lk,flags=re.S)+f'''<main id="contenuto" class="bio"><picture><source media="(min-aspect-ratio:11/10)" srcset="../{IMG}hero_d2.webp 2400w, ../{IMG}hero_d4.webp 4000w" sizes="max(100vw, 137vh)"><img src="../{IMG}hero_m3.webp" width="1290" height="2550" alt=""></picture><div>{t('h.title','h1')}
 <a class="b" href="../prova/#guida" data-t="cta.try">{I['cta.try']}</a>{compra()}<a class="b piano" href="../guide/" data-t="l.guides">{I['l.guides']}</a>
 <div class="lingua" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true" aria-label="Italiano">IT</button><button type="button" data-l="en" aria-pressed="false" aria-label="English">EN</button></div></div></main>
 '''+piede('../',foot=False)
