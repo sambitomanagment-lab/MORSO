@@ -21,6 +21,7 @@ unsigned int Renderer::compile (unsigned int type, const juce::String& src, juce
 
 juce::String Renderer::build (const juce::String& id)
 {
+    if (abort) return "interrotto";
     const bool bake = id.startsWith ("bake:");
     juce::String err, body = Core::text (id.fromLastOccurrenceOf (":", false, false) + ".glsl");
     auto src = juce::String (prelude);
