@@ -3,7 +3,7 @@
 #include <array>
 #include "BinaryData.h"
 
-#define MORSO_VERSION "0.9.0 beta 1"
+#define MORSO_VERSION "0.9.0 beta 2"
 
 // Tutto cio' che il plugin e l'anteprima web hanno in comune arriva da core.json e shaders/.
 struct PanelParams { int mod = 0, src = 0, pal = 0, mat = 0; float intensity = .8f, flu = .35f, vel = .5f, zoom = .5f; };

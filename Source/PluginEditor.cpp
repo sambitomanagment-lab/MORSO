@@ -312,14 +312,16 @@ void MorsoEditor::Btn::paintButton (Graphics& g, bool over, bool)
 MorsoEditor::MorsoEditor (MorsoProcessor& p) : AudioProcessorEditor (p), stage (p), proc (p), controls (p, stage)
 {
     setLookAndFeel (&look);
-    for (auto* c : std::initializer_list<Component*> { &stage, &controls, &rec, &full, &report }) addAndMakeVisible (c);
+    for (auto* c : std::initializer_list<Component*> { &stage, &controls, &rec, &full, &report, &size }) addAndMakeVisible (c);
     stage.onPick = [this] (int i) { controls.setPanel (i); };
     stage.onExportDone = [this] (bool ok, File f, String why) { status = ok ? "Video salvato: " + f.getFileName() : why; statusUntil = Time::getMillisecondCounter() + 12000; if (ok) { proc.clearRec(); f.revealToUser(); } };
     rec.dot = true; rec.onClick = [this] { recClicked(); };
+    size.bg = col::face; size.fg = col::ink; size.setTooltip ("Grandezza della finestra"); size.onClick = [this] { chooseSize(); };
     report.bg = col::face; report.fg = col::ink; report.setButtonText ("Segnala"); report.setTooltip ("Copia i dati tecnici da incollare nel messaggio");
-    report.onClick = [this] { SystemClipboard::copyTextToClipboard (stage.diagnostics()); status = "Dati copiati: incollali nel messaggio"; statusUntil = Time::getMillisecondCounter() + 8000; repaint (head); };
+    report.onClick = [this] { SystemClipboard::copyTextToClipboard (stage.diagnostics()); status = "Dati copiati: incollali nel messaggio"; statusUntil = Time::getMillisecondCounter() + 8000; repaintHead(); };
     full.bg = col::face; full.fg = col::ink; full.setButtonText ("Solo video"); full.onClick = [this] { onlyStage = ! onlyStage; full.setButtonText (onlyStage ? "Mostra comandi" : "Solo video"); resized(); repaint(); };
-    setResizable (true, true); setResizeLimits (860, 560, 3840, 2160); setSize (1280, 860);
+    setResizable (true, true); setResizeLimits (W * 6 / 10, H * 6 / 10, W * 3 / 2, H * 3 / 2); getConstrainer()->setFixedAspectRatio ((double) W / H);
+    const double was = jlimit (.6, 1.5, (double) proc.apvts.state.getProperty ("scala", 1.0)); setSize (roundToInt (W * was), roundToInt (H * was));
     startTimerHz (30); timerCallback();
 }
 MorsoEditor::~MorsoEditor() { stopTimer(); setLookAndFeel (nullptr); }
@@ -343,7 +345,7 @@ void MorsoEditor::exportTo (const File& f)
 
 void MorsoEditor::timerCallback()
 {
-    const float h = stage.exporting() ? 0.f : stage.hit.load(); pulse += (h - pulse) * (h > pulse ? .8f : .22f); controls.animate(); repaint (head.expanded (20, 9));
+    const float h = stage.exporting() ? 0.f : stage.hit.load(); pulse += (h - pulse) * (h > pulse ? .8f : .22f); controls.animate(); repaintHead();
     using R = MorsoProcessor::Rec; const auto st = proc.rec.load();
     String t = "Rec", s; bool hot = false;
     if (stage.exporting()) { t = "Annulla"; s = "Creo il video, " + String (roundToInt (stage.progress() * 100)) + "%. Tieni aperta la finestra."; hot = true; }
@@ -354,7 +356,7 @@ void MorsoEditor::timerCallback()
     else if (auto e = stage.error(); e.isNotEmpty()) s = "Scheda video non compatibile: " + e.upToFirstOccurrenceOf ("\n", false, false);
     rec.bg = hot ? col::red : col::face; rec.fg = hot ? Colours::white : col::ink;
     if (rec.getButtonText() != t) { rec.setButtonText (t); } rec.repaint();
-    if (s != status) { if (Time::getMillisecondCounter() >= statusUntil) status = s; repaint (head); if (s.isNotEmpty()) status = s; }
+    if (s != status) { if (Time::getMillisecondCounter() >= statusUntil) status = s; repaintHead(); if (s.isNotEmpty()) status = s; }
     controls.sync(); if (fmt != proc.choice ("fmt")) resized();
 }
 
@@ -369,21 +371,39 @@ void MorsoEditor::paintLogo (Graphics& g)
 
 void MorsoEditor::paint (Graphics& g)
 {
-    g.fillAll (col::bg); paintLogo (g);
+    g.fillAll (col::bg); g.addTransform (AffineTransform::scale (k)); paintLogo (g);
     g.setColour (status.isEmpty() ? col::soft : col::ink); g.setFont (font (15.5f));
-    const int x = head.getX() + 280; g.drawFittedText (status, x, head.getY(), jmax (10, report.getX() - x - 16), head.getHeight(), Justification::centredRight, 1, .7f);
-    g.setColour (col::line); g.drawHorizontalLine (head.getBottom() + 9, 0, (float) (onlyStage ? getWidth() : well.getRight() + 1)); if (! onlyStage) g.drawVerticalLine (well.getRight() + 1, 0, (float) getHeight());
+    g.drawFittedText (status, statusArea, Justification::centredRight, 2, .7f);
+    g.setColour (col::line); g.drawHorizontalLine (head.getBottom() + 9, 0, (float) (onlyStage ? W : well.getRight() + 1)); if (! onlyStage) g.drawVerticalLine (well.getRight() + 1, 0, (float) H);
 }
 
+// Il disegno vive sempre in una tavola di W x H: la finestra la ingrandisce o rimpicciolisce tutta insieme.
+// Solo il video resta in pixel veri, cosi' e' nitido a ogni misura.
 void MorsoEditor::resized()
 {
-    auto a = getLocalBounds(); const float k = (float) a.getHeight() / (float) Controls::H;
+    k = (float) getWidth() / (float) W; const auto zoom = AffineTransform::scale (k);
+    Rectangle<int> a (0, 0, W, H);
     controls.setVisible (! onlyStage);
-    if (! onlyStage) { auto c = a.removeFromRight (roundToInt (Controls::W * k)); controls.setBounds (0, 0, Controls::W, Controls::H); controls.setTransform (AffineTransform::scale (k).translated ((float) c.getX(), 0)); }
-    if (! onlyStage) a.removeFromRight (14);
+    if (! onlyStage)
+    {
+        const float c = (float) H / (float) Controls::H; auto r = a.removeFromRight (roundToInt ((float) Controls::W * c));
+        controls.setBounds (0, 0, Controls::W, Controls::H); controls.setTransform (AffineTransform::scale (c).translated ((float) r.getX(), 0).followedBy (zoom));
+        a.removeFromRight (14);
+    }
     head = a.removeFromTop (64).reduced (20, 9); well = a.withTrimmedTop (1); auto bar = head;
-    rec.setBounds (bar.removeFromRight (150)); bar.removeFromRight (8); full.setBounds (bar.removeFromRight (140)); bar.removeFromRight (8); report.setBounds (bar.removeFromRight (96));
+    auto put = [&] (Btn& b, int w) { b.setBounds (bar.removeFromRight (w)); b.setTransform (zoom); bar.removeFromRight (8); };
+    put (rec, 124); put (full, 124); put (report, 88); put (size, 68);
+    statusArea = bar.withTrimmedLeft (272); size.setButtonText (String (roundToInt (k * 100)) + "%");
     fmt = proc.choice ("fmt"); auto f = Core::json()["formats"][fmt]; const float asp = (float) f[1] / (float) f[2];
-    auto in = well.reduced (1); const int w = jmin (in.getWidth(), roundToInt ((float) in.getHeight() * asp)); stage.setBounds (in.withSizeKeepingCentre (w, roundToInt ((float) w / asp)));
+    auto in = well.reduced (1).toFloat() * k; const float w = jmin (in.getWidth(), in.getHeight() * asp);
+    stage.setBounds (in.withSizeKeepingCentre (w, w / asp).toNearestInt());
+    proc.apvts.state.setProperty ("scala", k, nullptr);
     repaint();
+}
+
+void MorsoEditor::chooseSize()
+{
+    PopupMenu m; const int now = roundToInt (k * 100);
+    for (int p : { 75, 100, 125, 150 }) m.addItem (p, String (p) + "%", true, p == now);
+    m.showMenuAsync (PopupMenu::Options().withTargetComponent (size), [e = Component::SafePointer<MorsoEditor> (this)] (int p) { if (e != nullptr && p > 0) e->setSize (W * p / 100, H * p / 100); });
 }

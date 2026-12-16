@@ -121,8 +121,11 @@ private:
     void timerCallback() override;
     void paintLogo (juce::Graphics&);
     void recClicked();
+    void chooseSize();
+    void repaintHead() { repaint ((head.expanded (20, 9).toFloat() * k).getSmallestIntegerContainer()); }
+    static constexpr int W = 1280, H = 860; float k = 1;
     MorsoProcessor& proc; Look look; Controls controls;
-    struct Btn : juce::Button { Btn() : Button ({}) {} void paintButton (juce::Graphics&, bool, bool) override; juce::Colour bg, fg; bool dot = false; } rec, full, report;
+    struct Btn : juce::Button { Btn() : Button ({}) {} void paintButton (juce::Graphics&, bool, bool) override; juce::Colour bg, fg; bool dot = false; } rec, full, report, size;
     std::unique_ptr<juce::FileChooser> chooser; juce::TooltipWindow tips { this };
-    juce::Rectangle<int> well, head; float pulse = 0; bool onlyStage = false; int fmt = -1; juce::uint32 statusUntil = 0;
+    juce::Rectangle<int> well, head, statusArea; float pulse = 0; bool onlyStage = false; int fmt = -1; juce::uint32 statusUntil = 0;
 };

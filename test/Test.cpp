@@ -13,7 +13,7 @@ struct App : juce::JUCEApplication, juce::Timer
         p = std::make_unique<MorsoProcessor>(); p->setPlayConfigDetails (2, 2, sr, 512); p->prepareToPlay (sr, 512);
         p->applyPreset (args[2].getIntValue()); p->set ("fps", 0); p->set ("rq", args.size() > 5 ? 1.f : 0.f); if (args.size() > 3) p->set ("fmt", (float) args[3].getIntValue());
         juce::MemoryBlock st; p->getStateInformation (st); p->set ("layout", 0); p->setStateInformation (st.getData(), (int) st.getSize());
-        e.reset (static_cast<MorsoEditor*> (p->createEditor())); e->addToDesktop (0); e->setTopLeftPosition (0, 0); e->setVisible (true);
+        e.reset (static_cast<MorsoEditor*> (p->createEditor())); e->addToDesktop (0); e->setTopLeftPosition (0, 0); e->setVisible (true); if (auto z = juce::SystemStats::getEnvironmentVariable ("ZOOM", {}).getIntValue()) e->setSize (1280 * z / 100, 860 * z / 100);
         args2 = args.size() > 4 && args[4] == "long"; if (args.size() > 4 && ! args2) secs = args[4].getDoubleValue(); p->startRec(); startTimer (20);
     }
     void timerCallback() override
