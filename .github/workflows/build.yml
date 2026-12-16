@@ -17,11 +17,24 @@ jobs:
       - name: Verifica architetture
         run: |
           for b in VST3/MORSO.vst3 AU/MORSO.component Standalone/MORSO.app; do lipo -archs "build/Morso_artefacts/Release/$b/Contents/MacOS/MORSO" | grep x86_64 | grep arm64; done
+      - name: Prova grafica
+        continue-on-error: true
+        run: |
+          cmake -B prova -G Ninja -DCMAKE_BUILD_TYPE=Release -DMORSO_TESTS=ON -DFETCHCONTENT_SOURCE_DIR_JUCE="$PWD/build/_deps/juce-src" || (brew install ninja && cmake -B prova -G Ninja -DCMAKE_BUILD_TYPE=Release -DMORSO_TESTS=ON -DFETCHCONTENT_SOURCE_DIR_JUCE="$PWD/build/_deps/juce-src")
+          cmake --build prova --target MorsoTest > b.log 2>&1 || { tail -20 b.log; exit 1; }
+          python3 -c "
+          import wave,math,struct
+          w=wave.open('in.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(44100)
+          for i in range(44100*12):
+              t=i/44100;b=t%.43;v=int(20000*math.sin(300*b)*math.exp(-8*b)+4000*math.sin(690*t));w.writeframesraw(struct.pack('<hh',v,v))"
+          perl -e 'alarm 420; exec @ARGV' prova/MorsoTest_artefacts/Release/MorsoTest.app/Contents/MacOS/MorsoTest "$PWD/in.wav" "$PWD/out.mov" 6 2 1 > t.log 2>&1 || true
+          echo "::notice title=Prova grafica::$(tr '\n' ';' < t.log | cut -c1-1500)"
+          grep -q 'err\[\]' t.log && grep -q 'export 1' t.log
       - name: Installer
         run: bash installer/mac.sh
       - name: Installa e prova
         run: |
-          sudo installer -pkg dist/MORSO-0.9.0-beta2-Mac.pkg -target /
+          sudo installer -pkg dist/MORSO-0.9.0-beta3-Mac.pkg -target /
           killall -9 AudioComponentRegistrar || true
           auval -v aufx Mor1 Mrso
           curl -sL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip && unzip -q pv.zip
@@ -46,7 +59,7 @@ jobs:
       - name: Installa e prova
         shell: pwsh
         run: |
-          $p = Start-Process -Wait -PassThru dist\MORSO-0.9.0-beta2-Windows.exe "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"; if ($p.ExitCode) { exit 1 }
+          $p = Start-Process -Wait -PassThru dist\MORSO-0.9.0-beta3-Windows.exe "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"; if ($p.ExitCode) { exit 1 }
           Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pv.zip; Expand-Archive pv.zip pv
           $p = Start-Process -Wait -PassThru -NoNewWindow pv\pluginval.exe "--strictness-level 8 --skip-gui-tests --validate `"$env:CommonProgramFiles\VST3\MORSO.vst3`""; exit $p.ExitCode
       - shell: bash

@@ -12,7 +12,7 @@ vec3 tx(int i,vec2 p){ p=mir(p); return i==0?textureLod(uTex0,p,0.).rgb:i==1?tex
 vec3 bl(int i,vec2 p){ p=mir(p); return i==0?textureLod(uBlo0,p,0.).rgb:i==1?textureLod(uBlo1,p,0.).rgb:i==2?textureLod(uBlo2,p,0.).rgb:textureLod(uBlo3,p,0.).rgb; }
 vec3 tone(vec3 c){ c=max(c,0.)*.92; c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14); return pow(clamp(c,0.,1.),vec3(1./2.2)); }
 vec3 pan(int i,vec2 p){
-  vec2 d=p-.5; float r=dot(d,d); vec2 c=d*r*uLens*.03;        // dispersione solo ai bordi, come un obiettivo
+  vec2 d=p-.5; float r=dot(d,d); vec2 c=d*r*uLens*.011;        // dispersione solo ai bordi, come un obiettivo
   vec3 s=tx(i,p); if(dot(c,c)>4e-7) s=vec3(tx(i,p+c).r,s.g,tx(i,p-c).b);      // solo dove si vede
   vec3 g=bl(i,p);
   return (s+g*uGlow)*(1.-uLens*.55*r*1.4);

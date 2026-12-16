@@ -75,7 +75,7 @@ class Renderer{
     this.pr={};gl.bindVertexArray(gl.createVertexArray());this.fb=gl.createFramebuffer();this.jit=[0,0];
     this.tex=[0,1,2,3,4].map(()=>({t:gl.createTexture(),w:0,h:0}));this.sim=new Map();this.hist=new Map();this.fr=0;this.slot=0;this.taa=true}
   sh(type,src){const gl=this.gl,s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
-  source(id){const S=this.SH,bk=id.startsWith('bake:'),b=S[bk?id.slice(5):id];if(/^(composite|sim|resolve|bloom)/.test(id))return b;
+  source(id){const S=this.SH,bk=id.startsWith('bake:'),b=S[bk?id.slice(5):id];if(/^(composite|sim|resolve|bloom|edges|copy)/.test(id))return b;
     return S.common+(/float map\(/.test(b)?S.march:'')+(/relief\(/.test(b)?S.field:'')+(bk?b.replace('void main()','void unused()')+S.bake:b)}
   // avvia la compilazione senza aspettarla: cosi' non blocca l'animazione
   warm(id){if(this.pr[id])return this.pr[id];const gl=this.gl,p=gl.createProgram(),f=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(f,this.pre+this.source(id));gl.compileShader(f);
@@ -92,8 +92,9 @@ class Renderer{
   resolve(d,T,w,h){const gl=this.gl;let H=this.hist.get(d),fresh=0;
     if(!H||H.w!==w||H.h!==h){if(H)H.t.forEach(t=>gl.deleteTexture(t));fresh=1;H={w,h,t:[0,1,2].map(n=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,this.hdr?gl.RGBA16F:gl.RGBA8,n>1?Math.max(8,w>>3):w,n>1?Math.max(8,h>>3):h,0,gl.RGBA,this.hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
         const P=(a,b)=>gl.texParameteri(gl.TEXTURE_2D,a,b);P(gl.TEXTURE_MIN_FILTER,gl.LINEAR);P(gl.TEXTURE_MAG_FILTER,gl.LINEAR);P(gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);P(gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t})};this.hist.set(d,H)}
-    const P=this.prog('resolve');gl.useProgram(P.p);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,T.t);gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,H.t[0]);
-    gl.uniform1i(P.u('uCur'),5);gl.uniform1i(P.u('uHist'),6);gl.uniform2f(P.u('uOut'),w,h);gl.uniform2f(P.u('uJit'),...this.jit);gl.uniform1f(P.u('uFresh'),fresh||!this.taa?1:0);
+    gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,T.t);gl.generateMipmap(gl.TEXTURE_2D);const ed=this.size(4,T.w,T.h);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);const G=this.prog('edges');gl.useProgram(G.p);gl.uniform1i(G.u('uCur'),5);this.to(ed.t,T.w,T.h);gl.drawArrays(gl.TRIANGLES,0,3);
+    const P=this.prog('resolve');gl.useProgram(P.p);gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,H.t[0]);
+    gl.uniform1i(P.u('uCur'),4);gl.uniform1i(P.u('uHist'),6);gl.uniform2f(P.u('uOut'),w,h);gl.uniform2f(P.u('uJit'),...this.jit);gl.uniform1f(P.u('uFresh'),fresh||!this.taa?1:0);
     this.to(H.t[1],w,h);gl.drawArrays(gl.TRIANGLES,0,3);[H.t[0],H.t[1]]=[H.t[1],H.t[0]];
     const B=this.prog('bloom'),bw=Math.max(8,w>>3),bh=Math.max(8,h>>3);gl.useProgram(B.p);gl.uniform1i(B.u('uCur'),5);gl.uniform2f(B.u('uOut'),bw,bh);this.to(H.t[2],bw,bh);gl.drawArrays(gl.TRIANGLES,0,3);return H.t}
   // fa avanzare il fluido di un pannello (chiave = oggetto PanelDyn)
@@ -120,19 +121,35 @@ class Renderer{
     if(sim){gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,sim);gl.uniform1i(P.u('uSimB'),6)}
     this.to(T.t,w,h);
     set(P);
-    gl.uniform3fv(P.u('uC[0]'),this.core.palettes[p.pal].slice(1).flatMap(c=>lin(hex(c))));gl.drawArrays(gl.TRIANGLES,0,3)}
+    gl.uniform3fv(P.u('uC[0]'),this.core.palettes[p.pal].slice(1).flatMap(c=>lin(hex(c))));if(this.sc){gl.enable(gl.SCISSOR_TEST);gl.scissor(...this.sc)}gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.SCISSOR_TEST)}
+  halton(n){const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r-.5};return[hal(n,2),hal(n,3)]}
+  draw(S,d,i,T,w,h){const mv=S.g.move;this.module(S.p[i],d,T,w,h,1+mv*.14*d.spr,(S.g.light-.5)*4+d.t*.1*S.g.light+.35*mv*d.spr)}
+  pose(S,d,r,i,t,one,Q){const mv=S.g.move;if(one)Q.push(0,0,0,0);else{const s=i%2?-1:1;Q.push(mv*(.16*Math.sin(t*.5+i*2.1)+.12*d.spr*Math.sin(i*3.7)),mv*(.2*Math.sin(t*.41+i*1.7+1)+.16*s*d.spr),mv*(.28*d.spr-.12),0);r[1]+=mv*.03*Math.sin(t*.6+i*2.6)}}
   render(S,dyn,W,H,q,time,target=null){
-    const gl=this.gl,R=layoutRects(S.layout,W,H),ms=Math.min(W,H),mv=S.g.move,one=R.length===1,Q=[],res=[];const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r-.5},fi=1+this.fr++%16;this.jit=this.taa?[hal(fi,2),hal(fi,3)]:[0,0];
-    R.forEach((r,i)=>{const d=dyn[i],w=Math.max(16,Math.round(r[2]*ms*q)),h=Math.max(16,Math.round(r[3]*ms*q)),T=this.size(i+this.slot,w,h),t=time;
-      this.module(S.p[i],d,T,w,h,1+mv*.14*d.spr,(S.g.light-.5)*4+d.t*.1*S.g.light+.35*mv*d.spr);
-      const ft=this.resolve(d,T,Math.max(16,Math.round(r[2]*ms)),Math.max(16,Math.round(r[3]*ms)));res.push(ft);
-      if(one)Q.push(0,0,0,0);else{const s=i%2?-1:1;Q.push(mv*(.16*Math.sin(t*.5+i*2.1)+.12*d.spr*Math.sin(i*3.7)),mv*(.2*Math.sin(t*.41+i*1.7+1)+.16*s*d.spr),mv*(.28*d.spr-.12),0);r[1]+=mv*.03*Math.sin(t*.6+i*2.6)}});
+    const R=layoutRects(S.layout,W,H),ms=Math.min(W,H),one=R.length===1,Q=[],res=[];this.jit=this.taa?this.halton(1+this.fr++%16):[0,0];
+    R.forEach((r,i)=>{const d=dyn[i],w=Math.max(16,Math.round(r[2]*ms*q)),h=Math.max(16,Math.round(r[3]*ms*q)),T=this.size(i+this.slot,w,h);
+      this.draw(S,d,i,T,w,h);res.push(this.resolve(d,T,Math.max(16,Math.round(r[2]*ms)),Math.max(16,Math.round(r[3]*ms))));this.pose(S,d,r,i,time,one,Q)});
+    this.comp(S,R,Q,res,W,H,time,target);return R}
+  comp(S,R,Q,res,W,H,time,target){const gl=this.gl,one=R.length===1;
     gl.bindFramebuffer(gl.FRAMEBUFFER,target);gl.viewport(0,0,W,H);const P=this.prog('composite');gl.useProgram(P.p);
     const pal=this.core.palettes[S.p[0].pal].slice(1).map(hex),bg=[[0,0,0],pal[1].map((x,k)=>x*.28+pal[0][k]*.5),[.96,.96,.95],[0,.69,.25]][S.bg];
     for(let i=0;i<4;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,res[Math.min(i,res.length-1)][0]);gl.activeTexture(gl.TEXTURE8+i);gl.bindTexture(gl.TEXTURE_2D,res[Math.min(i,res.length-1)][2]);gl.uniform1i(P.u('uBlo'+i),8+i);gl.uniform1i(P.u('uTex'+i),i)}
     gl.uniform2f(P.u('uRes'),W,H);gl.uniform4fv(P.u('uP[0]'),R.flat());gl.uniform4fv(P.u('uQ[0]'),Q);gl.uniform1i(P.u('uN'),R.length);gl.uniform1i(P.u('uMir'),S.mir||0);gl.uniform3fv(P.u('uBg'),bg);
     gl.uniform1f(P.u('uGlow'),S.g.glow*2);gl.uniform1f(P.u('uLens'),S.g.lens);gl.uniform1f(P.u('uTime'),time%100);gl.uniform1f(P.u('uRound'),one?0:.03);
-    gl.drawArrays(gl.TRIANGLES,0,3);return R}
+    gl.drawArrays(gl.TRIANGLES,0,3)}
+  // Un fotogramma vero alla risoluzione chiesta, qualunque sia lo schermo: N campioni per pixel, calcolati a riquadri
+  async still(S,dyn,W,H,N,time,tick){const gl=this.gl,R=layoutRects(S.layout,W,H),ms=Math.min(W,H),one=R.length===1,Q=[],res=[],own=[];
+    const mk=(w,h)=>{const t=gl.createTexture();own.push(t);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,this.hdr?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,this.hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t};
+    try{const sum=mk(W,H),D=R.map(r=>[Math.round(r[2]*ms),Math.round(r[3]*ms)]);D.forEach(([w,h],i)=>{const T=this.size(i,w,h);res.push([T.t,0,mk(Math.max(8,w>>3),Math.max(8,h>>3))])});
+      R.forEach((r,i)=>this.pose(S,dyn[i],r,i,time,one,Q));const G=768,tot=N*D.reduce((a,[w,h])=>a+Math.ceil(w/G)*Math.ceil(h/G),0);let k=0;
+      for(let n=0;n<N;n++){
+        for(let i=0;i<R.length;i++){const[w,h]=D[i];for(let y=0;y<h;y+=G)for(let x=0;x<w;x+=G){this.jit=this.halton(1+n);this.sc=[x,y,Math.min(G,w-x),Math.min(G,h-y)];this.draw(S,dyn[i],i,this.tex[i],w,h);this.sc=null;gl.flush();await tick(++k/tot)}
+          gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,this.tex[i].t);gl.generateMipmap(gl.TEXTURE_2D);const B=this.prog('bloom'),bw=Math.max(8,w>>3),bh=Math.max(8,h>>3);gl.useProgram(B.p);gl.uniform1i(B.u('uCur'),5);gl.uniform2f(B.u('uOut'),bw,bh);this.to(res[i][2],bw,bh);gl.drawArrays(gl.TRIANGLES,0,3)}
+        this.to(sum,W,H);gl.enable(gl.BLEND);gl.blendColor(0,0,0,1/(n+1));gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);this.comp(S,R,Q,res,W,H,time,this.fb);gl.disable(gl.BLEND)}
+      const c=gl.canvas,w0=c.width,h0=c.height;c.width=W;c.height=H;this.SH.copy='out vec4 o;uniform sampler2D uA;void main(){o=vec4(texelFetch(uA,ivec2(gl_FragCoord.xy),0).rgb,1);}';const C=this.prog('copy');gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.useProgram(C.p);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,sum);gl.uniform1i(C.u('uA'),5);gl.drawArrays(gl.TRIANGLES,0,3);
+      if(gl.getError()||c.width!==W||gl.drawingBufferWidth!==W){c.width=w0;c.height=h0;throw Error('memoria')}
+      const b=await new Promise(ok=>c.toBlob(ok,'image/png'));c.width=w0;c.height=h0;if(!b)throw Error('memoria');return b}
+    finally{own.forEach(t=>gl.deleteTexture(t));this.sc=null;gl.disable(gl.BLEND)}}
 }
 // Brano demo originale, sintetizzato: 140 BPM mezzo tempo, 8 battute, loop
 function demoTrack(sr){

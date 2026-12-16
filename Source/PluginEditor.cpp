@@ -1,63 +1,132 @@
 #include "PluginEditor.h"
 using namespace juce;
 
-// Tutto nero; l'accento segue la tavolozza del pannello scelto.
-namespace col { const Colour bg (0xff000000), face (0xff0d0d0f), line (0xff232327), ink (0xfff3f3f5), soft (0xff94949e), red (0xffff1230); }
-static Colour accent (Colours::white);
-static Colour onAccent() { return accent.getPerceivedBrightness() > .62f ? Colours::black : Colours::white; }
+namespace col { const Colour bg (0xff0b0b0b), white (0xffffffff), soft (0xffb4b4b4), idle (0xff9c9c9c), dark (0xff232323), red (0xffff3b2b); }
 static Typeface::Ptr loadFace (const char* file) { int n = 0; auto* d = Core::data (file, n); return d != nullptr ? Typeface::createSystemTypefaceFor (d, (size_t) n) : nullptr; }
-struct UiFace : DeletedAtShutdown
+struct Faces : DeletedAtShutdown
 {
-    Typeface::Ptr face = loadFace ("ui.ttf");
-    ~UiFace() override { clearSingletonInstance(); }
-    JUCE_DECLARE_SINGLETON_INLINE (UiFace, false)
+    Typeface::Ptr text = loadFace ("text.ttf"), bold = loadFace ("bold.ttf"), logo = loadFace ("logo.ttf");
+    ~Faces() override { clearSingletonInstance(); }
+    JUCE_DECLARE_SINGLETON_INLINE (Faces, false)
 };
-static Font font (float h) { return Font (FontOptions (UiFace::getInstance()->face).withHeight (h)); }
+// altezza in "px" come nella demo: JUCE misura la riga intera, il carattere ne occupa circa tre quarti
+static Font plain (float px) { return Font (FontOptions (Faces::getInstance()->text).withPointHeight (px)); }
+static Font bold (float px) { return Font (FontOptions (Faces::getInstance()->bold).withPointHeight (px)); }
+static float wide (const Font& f, const String& s) { return GlyphArrangement::getStringWidth (f, s); }
+static Image picture (const char* file) { int n = 0; auto* d = Core::data (file, n); return d != nullptr ? ImageFileFormat::loadFrom (d, (size_t) n) : Image(); }
+static String mmss (double s) { const int t = jmax (0, (int) s); return String (t / 60) + ":" + String (t % 60).paddedLeft ('0', 2); }
+static float aspect (int fmt) { auto f = Core::json()["formats"][fmt]; return (float) f[1] / (float) f[2]; }
 
 //==============================================================================
 Stage::Stage (MorsoProcessor& p) : proc (p), win (Analyzer::N)
 {
     for (int i = 0; i < 4; ++i) dyn[(size_t) i] = PanelDyn (i);
-    setOpaque (true); setTitle ("Anteprima video");
+    setOpaque (true); setTitle ("Video e striscia del brano"); setRepaintsOnMouseActivity (false);
+    const float c = (float) proc.apvts.state.getProperty ("taglio", -1.f); freeCut = c >= 0; cut = c >= 0 ? c : autoCut (proc.scene()); shownCut = cut;
     gl.setOpenGLVersionRequired (OpenGLContext::openGL3_2);
     gl.setRenderer (this); gl.setComponentPaintingEnabled (false); gl.setContinuousRepainting (true); gl.setSwapInterval (1);
-    gl.attachTo (*this);
+    gl.attachTo (*this); startTimerHz (30);
 }
-Stage::~Stage() { gl.detach(); }
+Stage::~Stage() { stopTimer(); gl.detach(); }
 
+bool Stage::whole() const { using R = MorsoProcessor::Rec; return held || proc.rec == R::armed || proc.rec == R::running || proc.reviewing || busy; }
+
+// Da dove esce la scia: bordo del video per le forme a tutto campo, centro per quelle isolate, dentro i riquadri se sono piu' di uno
+float Stage::autoCut (const Scene& s) const
+{
+    if (s.layout > 0)
+    {
+        const float a = aspect (proc.choice ("fmt")), w = a, h = 1, m = jmin (w, h); float x = 1;
+        for (auto& r : Renderer::layoutRects (s.layout, w, h)) x = jmin (x, (1 + r[0] / (w / m)) / 2);
+        return x;
+    }
+    const int m = s.p[0].mod; return m == 0 || m == 1 || m == 2 || m == 6 || m == 8 ? .5f : 0.f;
+}
+
+Rectangle<float> Stage::video() const
+{
+    const float a = aspect (proc.choice ("fmt"));
+    if (onlyVideo) { const float h = (float) getHeight() / units(), w = jmin ((float) W, h * a); return Rectangle<float> (w, w / a).withCentre ({ W / 2.f, h / 2 }); }
+    return { W - band * a, 0, band * a, band };
+}
+
+void Stage::timerCallback()
+{
+    if (pressing && ! held && Time::getMillisecondCounter() - pressAt > 170) held = true;
+    if (! freeCut && ! drag) cut = autoCut (proc.scene());
+}
+void Stage::mouseMove (const MouseEvent& e)
+{
+    const auto p = e.position / units(); const auto v = video(); const bool near = ! onlyVideo && ! whole() && p.y < band && std::abs (p.x - (v.getX() + cut * v.getWidth())) < 22;
+    over = near; setMouseCursor (near ? MouseCursor::LeftRightResizeCursor : p.y > stripY && ! onlyVideo ? MouseCursor::PointingHandCursor : MouseCursor::NormalCursor);
+    setTooltip (onlyVideo ? String ("Clic per tornare ai comandi") : String());
+}
 void Stage::mouseDown (const MouseEvent& e)
 {
-    const float w = (float) getWidth(), h = (float) getHeight(), ms = jmin (w, h), x = (2 * e.position.x - w) / ms, y = -(2 * e.position.y - h) / ms;
-    auto R = Renderer::layoutRects (proc.scene().layout, w, h);
-    for (size_t i = 0; i < R.size(); ++i) if (std::abs (x - R[i][0]) < R[i][2] && std::abs (y - R[i][1]) < R[i][3]) { if (onPick) onPick ((int) i); return; }
+    if (onlyVideo) { if (onLeave) onLeave(); return; }
+    const auto p = e.position / units(); mouseMove (e);
+    if (p.y >= stripY) { recall (p.x / W); return; }
+    if (over) { drag = true; dragFrom = cut; return; }
+    pressing = true; pressAt = Time::getMillisecondCounter();
+}
+void Stage::mouseDrag (const MouseEvent& e)
+{
+    if (drag) { freeCut = true; cut = jlimit (0.f, .97f, dragFrom + (float) e.getDistanceFromDragStartX() / units() / video().getWidth()); }
+    else if (! pressing && e.position.y / units() >= stripY) recall (e.position.x / units() / W);
+}
+void Stage::mouseUp (const MouseEvent& e)
+{
+    if (drag) { drag = false; proc.apvts.state.setProperty ("taglio", freeCut ? cut.load() : -1.f, nullptr); }
+    if (pressing && ! held)
+    {
+        const auto v = video(); const auto p = e.position / units(); const float ms = jmin (v.getWidth(), v.getHeight()), x = 2 * (p.x - v.getCentreX()) / ms, y = -2 * (p.y - v.getCentreY()) / ms;
+        auto R = Renderer::layoutRects (proc.scene().layout, v.getWidth(), v.getHeight());
+        for (size_t i = 0; i < R.size(); ++i) if (std::abs (x - R[i][0]) < R[i][2] && std::abs (y - R[i][1]) < R[i][3]) { if (onPick) onPick ((int) i); break; }
+    }
+    pressing = false; held = false;
+}
+void Stage::mouseDoubleClick (const MouseEvent& e) { mouseMove (e); if (over) { freeCut = false; cut = autoCut (proc.scene()); proc.apvts.state.setProperty ("taglio", -1.f, nullptr); } }
+
+void Stage::recall (float x)
+{
+    if (proc.rec == MorsoProcessor::Rec::running || proc.rec == MorsoProcessor::Rec::armed || proc.reviewing) return;
+    Look l; { const ScopedLock sl (shareLock); l = looks[(size_t) jlimit (0, 31, (int) (x * 32))]; }
+    if (l.valid) { freeCut = l.free; cut = l.cut; proc.applyScene (l.s); }
 }
 
 void Stage::newOpenGLContextCreated()
 {
     {
         auto str = [] (unsigned int n) { auto* p = juce::gl::glGetString (n); return p != nullptr ? String::fromUTF8 ((const char*) p) : String(); };
-        const ScopedLock l (errLock); gpu = str (juce::gl::GL_RENDERER) + ", " + str (juce::gl::GL_VERSION);
+        const ScopedLock l (shareLock); gpu = str (juce::gl::GL_RENDERER) + ", " + str (juce::gl::GL_VERSION);
     }
-    auto e = ren.init(); ready = e.isEmpty(); last = Time::getMillisecondCounterHiRes();
-    if (! ready) { const ScopedLock l (errLock); err = e; DBG (e); }
+    auto e = ren.init(); if (e.isEmpty()) e = quads.init();
+    ready = e.isEmpty(); last = Time::getMillisecondCounterHiRes();
+    if (ready) { trail.init(); strip.init(); art.init(); cropC.size (240, 396); }
+    else { const ScopedLock l (shareLock); err = e; DBG (e); }
 }
+
 String Stage::diagnostics() const
 {
-    const ScopedLock l (errLock);
+    const ScopedLock l (shareLock);
     String s; s << "MORSO " MORSO_VERSION << newLine << "DAW: " << PluginHostType().getHostDescription() << " (" << AudioProcessor::getWrapperTypeDescription (proc.wrapperType) << ")" << newLine
       << "Sistema: " << SystemStats::getOperatingSystemName() << ", " << SystemStats::getCpuModel() << ", " << SystemStats::getMemorySizeInMegabytes() / 1024 << " GB" << newLine
       << "Grafica: " << gpu << newLine << "Fluidita: " << roundToInt (liveFps.load()) << " fps, qualita " << roundToInt (liveQ.load() * 100) << "%, " << getWidth() << "x" << getHeight() << newLine
-      << "Audio: " << proc.getSampleRate() << " Hz, blocco " << proc.getBlockSize() << newLine << "Scena: ";
+      << "Audio: " << proc.getSampleRate() << " Hz, blocco " << proc.getBlockSize() << ", tempo DAW " << (proc.hostTime.load() < 0 ? String ("assente") : String (proc.hostTime.load(), 1)) << newLine << "Scena: ";
     const auto c = proc.scene(); for (int i = 0; i <= c.layout; ++i) { auto& p = c.p[(size_t) i]; s << (i ? " | " : "") << Core::names ("modules", 1)[p.mod] << "/" << Core::names ("materials")[p.mat] << "/" << Core::names ("palettes")[p.pal]; }
     if (err.isNotEmpty()) s << newLine << "Errore: " << err;
     return s;
 }
 
-void Stage::openGLContextClosing() { if (busy) finishExport (false, "Esportazione interrotta"); ren.release(); ready = false; }
+void Stage::openGLContextClosing()
+{
+    if (busy) finishExport (false, "Esportazione interrotta");
+    ren.release(); quads.release(); trail.c.release(); vid.release(); cropC.release(); strip.release(); art.release(); if (label.tex != 0) juce::gl::glDeleteTextures (1, &label.tex); label = {}; ready = false;
+}
 
 void Stage::renderOpenGL()
 {
-    if (! ready) { OpenGLHelpers::clear (Colours::black); return; }
+    if (! ready) { OpenGLHelpers::clear (col::bg); return; }
     if (busy) { stepExport(); return; }
     const double now = Time::getMillisecondCounterHiRes(), ms = now - last; last = now;
     const float dt = (float) jlimit (0.0, .05, ms / 1000);
@@ -66,36 +135,122 @@ void Stage::renderOpenGL()
     if (frameNo - lastStep > 60)
     {
         if (avg > 21 && quality > .45f) { ceiling = quality - .1f; quality = jmax (.45f, quality - .1f); lastStep = frameNo; }
-        else if (avg < 17.5 && quality < ceiling && frameNo - lastStep > 600) { quality = jmin (ceiling, quality + .1f); lastStep = frameNo; }
+        else if (avg < 17.5 && quality < ceiling && frameNo - lastStep > 120) { quality = jmin (ceiling, quality + .1f); lastStep = frameNo; }
     }
     if (an == nullptr || ! approximatelyEqual (anRate, proc.analysisRate())) { anRate = proc.analysisRate(); an = std::make_unique<Analyzer> (anRate); }
-    const auto s = proc.scene();
+    const auto s = proc.shown();
     proc.latest (win.data()); an->process (win.data(), smoothDt, s.gain);
-    hit = an->hit; meter[0] = an->b[3]; for (size_t i = 0; i < 3; ++i) meter[i + 1] = an->b[i];
     for (size_t i = 0; i < 4; ++i) dyn[i].step (*an, s.p[i], smoothDt);
-    if (frameNo % 6 == 0) drawThumb (s, smoothDt * 6);      // le miniature non rubano tempo al video
-    const double sc = gl.getRenderingScale();
-    ren.render (s, dyn, 0, jmax (16, roundToInt (getWidth() * sc)), jmax (16, roundToInt (getHeight() * sc)), quality, now / 1000, gl.getFrameBufferID());
+    float peak = 0; for (auto v : win) peak = jmax (peak, std::abs (v));
+    mute = peak < .0015f ? mute + ms : 0; const bool silent = mute > 700;
+    const double px = gl.getRenderingScale() * units(); const auto v = video();
+    vid.size (jmax (16, roundToInt (v.getWidth() * px)), jmax (16, roundToInt (v.getHeight() * px)));
+    ren.render (s, dyn, 0, vid.w, vid.h, quality, now / 1000, vid.fb);
+    if (wantStill.exchange (false)) makeStill (s);
+    if (wantCover.exchange (false)) makeCover();
+    compose (s, ms, silent, vid.tex);
 }
 
-void Stage::drawThumb (const Scene& s, float dt)
+// Attorno al video: scia, striscia, taglio. Il video arriva gia' finito.
+void Stage::compose (const Scene& s, double ms, bool silent, unsigned int videoTex)
 {
-    // una miniatura per fotogramma: tutte le forme ballano mentre si sceglie
-    const int n = Core::names ("modules").size();
-    if (thumbDyn.empty()) for (int i = 0; i < n; ++i) thumbDyn.emplace_back (i);
-    const auto& cur = s.p[(size_t) uiPanel.load()]; PanelParams p = cur; p.intensity = .75f; p.flu = .2f; p.vel = .5f; p.zoom = .53f;
-    for (int i = 0; i < n; ++i) { p.mod = i; thumbDyn[(size_t) i].step (*an, p, dt); }
-    { const ScopedLock l (thumbLock); if (thumbIdx >= 0) return; }
-    p.mod = thumbNext; Scene t; t.p[0] = p; t.move = .3f; t.glow = .35f; t.lens = 0;
-    Renderer::Dyns d; d[0] = thumbDyn[(size_t) thumbNext];
-    ren.temporal = false;
-    auto* px = ren.renderToPixels (t, d, 8 + thumbNext * 4, thumbSize, thumbSize, 1); thumbDyn[(size_t) thumbNext].steps.clear(); ren.temporal = true;
-    Image im (Image::RGB, thumbSize, thumbSize, false, SoftwareImageType());
+    const double rs = gl.getRenderingScale(); const int fw = jmax (16, roundToInt (getWidth() * rs)), fh = jmax (16, roundToInt (getHeight() * rs)); const float px = (float) fw / (float) W; const auto target = gl.getFrameBufferID();
+    auto U = [px] (float x, float y, float w, float h) { return Rectangle<float> (x * px, y * px, w * px, h * px); };
+    const auto v = video(); const float c = cut, u = jlimit (0.f, 1.f - 3.f / (float) jmax (4, vid.w), c);
+    using R = MorsoProcessor::Rec; const auto st = proc.rec.load(); const bool running = st == R::running;
+
+    if (! busy)
     {
-        Image::BitmapData b (im, Image::BitmapData::writeOnly);
-        for (int y = 0; y < thumbSize; ++y) for (int x = 0; x < thumbSize; ++x) { auto* q = px + ((thumbSize - 1 - y) * thumbSize + x) * 4; b.setPixelColour (x, y, Colour (q[0], q[1], q[2])); }
+        if (! silent && vid.w > 4) trail.step (quads, vid, u, ms);
+        if (wantWipe.exchange (false)) { strip.wipe(); art.wipe(); own = 0; takeA = takeB = -1; const ScopedLock l (shareLock); for (auto& k : looks) k.valid = false; }
+        const double host = proc.hostTime; if (host < 0 && ! silent) own += ms / 1000;
+        const double t = host < 0 ? own : host; clock = t;
+        if (! silent && ! proc.reviewing && (host < 0 || proc.hostPlaying) && vid.w > 4)
+        {
+            auto wrote = [&] (int i) { const ScopedLock l (shareLock); looks[(size_t) i] = { s, c, freeCut, true }; };
+            auto grew = [&] { const ScopedLock l (shareLock); std::array<Look, 32> n; for (size_t i = 0; i < 16; ++i) n[i] = looks[i * 2]; looks = n; };
+            strip.step (quads, t, running, wrote, vid, u, grew); art.step (quads, t, running, [] (int) {}, vid, u, [] {});
+        }
+        span = strip.span; written = std::any_of (strip.done.begin(), strip.done.end(), [] (char d) { return d != 0; });
+        if (const int m = wantMark.exchange (0)) { if (m == 1) { takeA = -1; takeB = -1; } if (m == 3) takeA = takeB = -1; }
+        if (running) { if (takeA < 0) takeA = t; if (t < takeA) takeA = 0; takeB = jmax (takeB, t); }
+        // trama dei valori: un pezzo di scia, aggiornato solo quando cambia la materia
+        const int key = s.p[0].mod * 1000 + s.p[0].mat * 100 + s.p[0].pal; const double now = Time::getMillisecondCounterHiRes();
+        if (key != cropKey && ! silent) { cropKey = key; cropAt = now + 2500; }
+        if (cropAt > 0 && now > cropAt) { cropAt = 0; quads.into (cropC.fb, cropC.w, cropC.h); trail.show (quads, { 0, 0, (float) cropC.w, (float) cropC.h }, 300); auto im = cropC.read(); const ScopedLock l (shareLock); crop = im; }
+        // al primo avvio il taglio si presenta da solo
+        if (intro < 0) { auto f = File::getSpecialLocation (File::userApplicationDataDirectory).getChildFile ("Morso").getChildFile ("taglio"); if (f.existsAsFile() || freeCut) intro = 0; else { f.create(); intro = now + 1200; } }
+        const float goal = whole() ? 0.f : c; const double up = intro > 0 ? (now - intro) / 3600 : -1;
+        if (drag) { shownCut = c; intro = 0; }
+        else if (up >= 1 || (up > 0 && whole())) intro = 0;
+        else if (up > 0) shownCut = c + ((c < .35f ? .62f : .12f) - c) * (float) (.5 - .5 * std::cos (jmin (1.0, up * 1.15) * MathConstants<double>::twoPi));
+        else shownCut += (goal - shownCut) * (float) (1 - std::exp (-jmin (ms, 50.0) * .011));
     }
-    const ScopedLock l (thumbLock); thumbImg = im; thumbIdx = thumbNext; thumbNext = (thumbNext + 1) % n;
+
+    quads.into (target, fw, fh); quads.fill ({ 0, 0, (float) fw, (float) fh }, col::bg);
+    const auto vr = U (v.getX(), v.getY(), v.getWidth(), v.getHeight());
+    quads.image (videoTex, vr);
+    if (onlyVideo) { juce::gl::glDisable (juce::gl::GL_BLEND); juce::gl::glUseProgram (0); juce::gl::glBindVertexArray (0); return; }
+    const float x = v.getX() + (busy ? 0.f : shownCut) * v.getWidth();
+    if (x > 1) trail.show (quads, U (0, 0, x, band), x);
+    if (s.layout > 0 && ! whole())
+    {
+        auto r = Renderer::layoutRects (s.layout, v.getWidth(), v.getHeight())[(size_t) jlimit (0, s.layout, uiPanel.load())]; const float m = jmin (v.getWidth(), v.getHeight()) / 2;
+        quads.frame (U (v.getCentreX() + (r[0] - r[2]) * m - 5, v.getCentreY() - (r[1] + r[3]) * m - 5, r[2] * 2 * m + 10, r[3] * 2 * m + 10), 2 * px, col::white);
+    }
+    if (! whole())
+    {
+        const bool talk = silent || over || drag || intro > 0; const float lx = jlimit (12.f, W - 12.f, x);
+        if (talk) quads.fill (U (lx - 1, 0, 2, band), col::white);
+        makeLabel (silent ? "Nessun suono in ingresso" : intro > 0 ? "Taglio: trascinalo" : "Taglio");
+        const float lw = (float) label.w / 2, bx = jlimit (6.f, W - lw - 6, lx - lw / 2);
+        if (talk) quads.image (label.tex, U (bx, band - 64, lw, 30), 0, .5f, 1, 0);
+        quads.image (label.tex, U (lx - 10, band - 26, 20, 26), 0, 1, 40.f / (float) label.w, 68.f / 120.f);
+    }
+    quads.image (strip.c.tex, U (0, stripY, W, stripH));
+    const double sp = strip.span; auto X = [&] (double t) { return (float) jlimit (0.0, 1.0, t / sp) * W; };
+    if (takeA >= 0 && (running || st == R::ready)) quads.frame (U (X (takeA), stripY - 4, jmax (6.f, X (takeB) - X (takeA)), stripH + 8 - .5f), 3 * px, running ? col::red : col::white);
+    if (! busy) quads.fill (U (X (clock) - 1.5f, stripY - 4, 3, stripH + 8), col::white);
+    juce::gl::glDisable (juce::gl::GL_BLEND); juce::gl::glUseProgram (0); juce::gl::glBindVertexArray (0);
+}
+
+// Etichetta sopra e freccetta sotto, in un'immagine a doppia definizione
+void Stage::makeLabel (const String& t)
+{
+    if (t == label.text) return; label.text = t;
+    const auto f = bold (15); const int w = jmax (40, roundToInt (wide (f, t)) + 20) * 2, h = 120; Image im (Image::ARGB, w, h, true, SoftwareImageType());
+    {
+        Graphics g (im); g.addTransform (AffineTransform::scale (2)); g.setColour (col::white); g.fillRect (0, 0, w / 2, 30); g.setColour (col::bg); g.setFont (f); g.drawText (t, 0, 0, w / 2, 30, Justification::centred);
+        Path p; p.startNewSubPath (10, 34); p.lineTo (20, 45); p.lineTo (20, 60); p.lineTo (0, 60); p.lineTo (0, 45); p.closeSubPath(); g.setColour (col::white); g.fillPath (p);
+    }
+    std::vector<uint8> px ((size_t) (w * h * 4)); { Image::BitmapData d (im, Image::BitmapData::readOnly); for (int y = 0; y < h; ++y) for (int x = 0; x < w; ++x) { auto* q = (const PixelARGB*) d.getPixelPointer (x, y); auto* o = &px[(size_t) (y * w + x) * 4]; o[0] = q->getRed(); o[1] = q->getGreen(); o[2] = q->getBlue(); o[3] = q->getAlpha(); } }
+    using namespace juce::gl; if (label.tex == 0) glGenTextures (1, &label.tex); label.w = w; label.h = h; glBindTexture (GL_TEXTURE_2D, label.tex); glPixelStorei (GL_UNPACK_ALIGNMENT, 1); glTexImage2D (GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
+    for (auto p : { GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER }) glTexParameteri (GL_TEXTURE_2D, p, GL_LINEAR); for (auto p : { GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T }) glTexParameteri (GL_TEXTURE_2D, p, GL_CLAMP_TO_EDGE);
+}
+
+// Il fotogramma di adesso in HD o 4K vero: otto campioni per pixel, come il render Cinema
+void Stage::makeStill (const Scene& s)
+{
+    const int w = stillW, h = stillH; std::vector<uint32> sum ((size_t) w * (size_t) h * 4); ren.temporal = false; auto d = dyn; const double t = Time::getMillisecondCounterHiRes() / 1000;
+    static constexpr float jit[8][2] { { -.0625f, -.4375f }, { .0625f, .3125f }, { .3125f, -.1875f }, { -.4375f, .0625f }, { -.1875f, -.3125f }, { .4375f, .1875f }, { -.3125f, .4375f }, { .1875f, -.0625f } };
+    for (auto& j : jit) { ren.jitter[0] = j[0]; ren.jitter[1] = j[1]; auto* p = ren.renderToPixels (s, d, 0, w, h, t); for (size_t i = 0; i < sum.size(); ++i) sum[i] += p[i]; }
+    ren.jitter[0] = ren.jitter[1] = 0; ren.temporal = true;
+    std::vector<uint8> px (sum.size()); for (size_t i = 0; i < px.size(); ++i) px[i] = (uint8) ((sum[i] + 4) / 8);
+    auto im = Canvas::toImage (px.data(), w, h); last = Time::getMillisecondCounterHiRes();
+    MessageManager::callAsync ([p = Component::SafePointer<Stage> (this), im] { if (p != nullptr && p->onStill) p->onStill (im); });
+}
+
+// La copertina prende solo le caselle scritte e riempie un quadrato
+void Stage::makeCover()
+{
+    std::vector<int> ok; for (int i = 0; i < art.n(); ++i) if (art.done[(size_t) i]) ok.push_back (i);
+    const int r = (int) std::sqrt ((double) ok.size()); Image im;
+    if (r > 0)
+    {
+        auto all = art.c.read(); im = Image (Image::RGB, 1600, 1600, true, SoftwareImageType()); Graphics g (im); g.setImageResamplingQuality (Graphics::highResamplingQuality); const float a = 1600.f / (float) r;
+        for (int k = 0; k < r * r; ++k) { auto c = art.cell (ok[(size_t) k * ok.size() / (size_t) (r * r)]).toNearestInt(); g.drawImage (all.getClippedImage (c), Rectangle<float> ((float) (k % r) * a, (float) (k / r) * a, a, a).getSmallestIntegerContainer().toFloat()); }
+    }
+    MessageManager::callAsync ([p = Component::SafePointer<Stage> (this), im] { if (p != nullptr && p->onStill) p->onStill (im); });
 }
 
 void Stage::startExport (const File& f, int w, int h, int fps, int sub)
@@ -160,9 +315,7 @@ void Stage::stepExport()
         if (j.frame >= j.frames) { const bool ok = j.mov->finish(); finishExport (ok, ok ? String() : String ("Errore in scrittura")); return; }
     }
     while (Time::getMillisecondCounterHiRes() < until);
-    // mostra il fotogramma appena esportato, senza toccare il fluido e la storia del video
-    const double sc = gl.getRenderingScale(); const int w = jmax (16, roundToInt (getWidth() * sc)), h = jmax (16, roundToInt (getHeight() * sc));
-    ren.blitLast (w, h, gl.getFrameBufferID());
+    compose (proc.scene(), 0, true, ren.lastTexture());   // il fotogramma appena esportato, al posto del video dal vivo
 }
 
 void Stage::finishExport (bool ok, const String& why)
@@ -174,236 +327,212 @@ void Stage::finishExport (bool ok, const String& why)
 }
 
 //==============================================================================
-Look::Look()
+Slices::Slices (const String& n, StringArray i, const char* image, bool a) : name (n), items (std::move (i)), img (picture (image)), accordion (a) { setTitle (n); }
+Rectangle<float> Slices::slice (int i) const
 {
-    logo = loadFace ("logo.ttf");
-    setColour (TooltipWindow::backgroundColourId, col::face); setColour (TooltipWindow::textColourId, Colours::white); setColour (TooltipWindow::outlineColourId, col::line);
+    const int n = items.size(); const float w = (float) getWidth(), top = 26, h = (float) getHeight() - top;
+    if (! accordion || hover < 0) return { w * (float) i / (float) n, top, w / (float) n, h };
+    float sum = 0, x = 0, me = 0; for (int k = 0; k < n; ++k) { const int d = std::abs (k - hover); const float g = d == 0 ? 4.f : d == 1 ? 2.2f : d == 2 ? 1.4f : 1.f; if (k < i) x += g; if (k == i) me = g; sum += g; }
+    return { w * x / sum, top, w * me / sum, h };
+}
+void Slices::paint (Graphics& g)
+{
+    const int n = items.size(), sh = hover >= 0 ? hover : sel; const auto t = title.isEmpty() ? name : title;
+    g.setFont (plain (16)); g.setColour (col::soft); g.drawText (t, 3, 0, getWidth(), 20, Justification::centredLeft); const float x = wide (plain (16), t) + 11;
+    g.setFont (bold (16)); g.setColour (col::white); g.drawText (sh >= 0 ? items[sh] : "Tua", Rectangle<float> (x, 0, (float) getWidth() - x, 20), Justification::centredLeft);
+    auto one = [&] (int i, Rectangle<float> r) { const int a = img.getWidth() * i / n, b = img.getWidth() * (i + 1) / n; g.drawImage (img.getClippedImage ({ a, 0, b - a, img.getHeight() }), r); };
+    g.setImageResamplingQuality (Graphics::highResamplingQuality);
+    for (int i = 0; i < n; ++i) { auto r = slice (i); const float l = std::round (r.getX()), e = std::round (r.getRight()); one (i, { jmax (3.f, l), r.getY() + 3, jmin ((float) getWidth() - 3, e) - jmax (3.f, l), r.getHeight() - 6 }); }
+    if (sel >= 0) { auto r = slice (sel); r = { jmax (3.f, std::round (r.getX())), r.getY() - 3, 0, r.getHeight() - 6 }; r.setRight (jmin ((float) getWidth() - 3, std::round (slice (sel).getRight()))); g.setColour (col::white); g.fillRect (r.expanded (3)); one (sel, r); }
 }
 
-Rectangle<float> Picker::cell (int i) const
+Rectangle<float> Words::word (int i) const { float x = 3; const auto f = bold (h); for (int k = 0; k < i; ++k) x += wide (f, items[k]) + h * .78f; return { x, 22, wide (f, items[i]) + h * .5f, 44 }; }
+void Words::paint (Graphics& g)
 {
-    const float gap = style == segments ? 1.f : style == tiles ? 6.f : 5.f, in = style == segments ? 1.f : style == chips ? 0.f : 4.f;
-    auto a = getLocalBounds().toFloat().reduced (in); const int rows = (items.size() + columns - 1) / columns;
-    const float w = (a.getWidth() - gap * (float) (columns - 1)) / (float) columns, h = (a.getHeight() - gap * (float) (rows - 1)) / (float) rows;
-    return { a.getX() + (float) (i % columns) * (w + gap), a.getY() + (float) (i / columns) * (h + gap), w, h };
+    g.setFont (plain (16)); g.setColour (col::soft); g.drawText (name, 3, 0, getWidth(), 20, Justification::centredLeft); g.setFont (bold (h));
+    for (int i = 0; i < items.size(); ++i) { auto r = word (i); g.setColour (i == sel ? col::white : col::idle); g.drawText (items[i], r.withWidth (r.getWidth() + 10), Justification::centredLeft); if (i == sel) g.fillRect (r.getX(), 58.f, wide (bold (h), items[i]), 3.f); }
 }
 
-void Picker::paint (Graphics& g)
+Image CutValue::texture;
+void CutValue::paint (Graphics& g)
 {
-    if (style == segments) g.fillAll (col::line);
-    for (int i = 0; i < items.size(); ++i)
-    {
-        auto c = cell (i); const bool on = i == sel;
-        if (style == segments || style == chips)
-        {
-            g.setColour (on ? accent : col::face); g.fillRect (c);
-            if (style == chips && ! on) { g.setColour (col::line); g.drawRect (c, 1.f); }
-            if (showMeters && i < 4) { g.setColour (on ? onAccent() : accent); g.fillRect (c.getX(), c.getBottom() - 3, c.getWidth() * jmin (1.f, meters[(size_t) i]), 3.f); }
-            g.setColour (on ? onAccent() : col::ink); g.setFont (font (style == chips ? 14.f : 14.5f)); g.drawFittedText (items[i], c.toNearestInt().reduced (4, 0), Justification::centred, 1, .7f);
-            continue;
-        }
-        auto box = style == tiles ? c.withTrimmedBottom (19) : c;
-        if (on) { g.setColour (style == tiles ? accent : Colours::white); g.fillRect (box.expanded (3.5f)); if (style == swatches) { g.setColour (col::bg); g.fillRect (box.expanded (1.5f)); } }
-        if (style == tiles)
-        {
-            g.setColour (col::face); g.fillRect (box);
-            if (i < images.size() && images[i].isValid()) g.drawImage (images[i], box, RectanglePlacement::fillDestination);
-            g.setColour (on ? Colours::white : col::soft); g.setFont (font (13.f)); g.drawFittedText (items[i], c.removeFromBottom (15).toNearestInt(), Justification::centred, 1, .7f);
-        }
-        else
-        {
-            g.setGradientFill (ColourGradient (Core::colour (i, 1), box.getTopLeft(), Core::colour (i, 2), box.getBottomRight(), false)); g.fillRect (box); Path a, b; const float k = box.getHeight() * .75f;
-            a.addTriangle (box.getTopLeft(), box.getTopLeft().translated (k, 0), box.getTopLeft().translated (0, k)); b.addTriangle (box.getBottomRight(), box.getBottomRight().translated (-k, 0), box.getBottomRight().translated (0, -k));
-            g.setColour (Core::colour (i, 0)); g.fillPath (a); g.setColour (Core::colour (i, 3)); g.fillPath (b); g.setColour (col::line); g.drawRect (box, 1.f);
-        }
-    }
+    const float w = (float) getWidth(), v = (float) valueToProportionOfLength (getValue()), x = jlimit (0.f, w - 3, w * v), y = 26, h = 36;
+    g.setFont (plain (16)); g.setColour (col::soft); g.drawText (label, 0, 0, getWidth(), 20, Justification::centredLeft); const float a = wide (plain (16), label) + 8; g.setFont (bold (16)); g.setColour (col::white); g.drawText (String (roundToInt (getValue() * 100)), Rectangle<float> (a, 0, 60, 20), Justification::centredLeft);
+    g.setColour (col::dark); g.fillRect (0.f, y, w, h); g.setColour (Colour (isMouseOverOrDragging() ? 0xff3a3a3a : 0xff0b0b0b)); if (isMouseOverOrDragging()) { g.fillRect (0.f, y, w, h); g.setColour (col::bg); } g.fillRect (0.f, y, x, h);
+    if (texture.isValid()) { Graphics::ScopedSaveState s (g); g.reduceClipRegion (Rectangle<float> (0, y, x, h).getSmallestIntegerContainer()); const int r = texture.getHeight() / 9; g.drawImage (texture.getClippedImage ({ 0, (index % 9) * r, texture.getWidth(), r }), { 0, y, w, h }); }
+    g.setColour (col::white); g.fillRect (0.f, y + h - 5, x, 5.f); g.fillRect (x, y, 3.f, h);
 }
-void Picker::mouseDown (const MouseEvent& e) { for (int i = 0; i < items.size(); ++i) if (cell (i).expanded (2).contains (e.position)) { sel = i; repaint(); if (onChange) onChange (i); return; } }
-void Picker::mouseMove (const MouseEvent& e) { if (style == swatches) for (int i = 0; i < items.size(); ++i) if (cell (i).contains (e.position)) setTooltip (items[i]); }
 
-void Fader::paint (Graphics& g)
+void Press::paintButton (Graphics& g, bool overIt, bool)
 {
-    auto b = getLocalBounds().toFloat(); const float x = b.getWidth() * (float) valueToProportionOfLength (getValue()), y = b.getBottom() - 11;
-    g.setFont (font (14.5f)); auto t = b.withHeight (18); g.setColour (isMouseOverOrDragging() ? Colours::white : col::ink);
-    g.drawText (label, t, Justification::centredLeft); g.drawText (String (roundToInt (getValue() * 100)), t, Justification::centredRight);
-    g.setColour (col::line); g.fillRect (0.f, y, b.getWidth(), 4.f);
-    g.setColour (accent.withAlpha (.25f)); g.fillRect (0.f, y - 2, x, 8.f); g.setColour (accent); g.fillRect (0.f, y, x, 4.f);
-    g.setColour (Colours::white); g.fillRect (jlimit (0.f, b.getWidth() - 4, x - 2), y - 6, 4.f, 16.f);
+    auto b = getLocalBounds().toFloat();
+    if (! link) { g.setColour (overIt ? bg.interpolatedWith (bg.getBrightness() > .6f ? Colours::black : Colours::white, .14f) : bg); g.fillRect (b); }
+    g.setColour (fg.withMultipliedAlpha (link && ! overIt ? .9f : 1.f)); g.setFont (bold (size));
+    if (small.isNotEmpty()) { auto t = b.withSizeKeepingCentre (b.getWidth(), size * 1.2f + 26); g.drawText (getButtonText(), t.removeFromTop (size * 1.2f), Justification::centred); g.setFont (plain (15)); g.drawFittedText (small, t.toNearestInt(), Justification::centred, 1, .7f); }
+    else g.drawFittedText (getButtonText(), b.toNearestInt().reduced (link ? 0 : 6, 0), Justification::centred, 1, .7f);
+    if (link) { const float w = wide (bold (size), getButtonText()); g.fillRect (b.getCentreX() - w / 2, b.getCentreY() + size * .62f, w, 1.5f); }
 }
 
 //==============================================================================
 static StringArray presetNames() { StringArray s; for (auto& p : *Core::json()["presets"].getArray()) s.add (p["name"].toString()); return s; }
+static bool same (const Scene& a, const Scene& b) { return std::memcmp (&a, &b, sizeof (Scene)) == 0; }
 
 Controls::Controls (MorsoProcessor& p, Stage& s) : proc (p), stage (s),
-    presets (Picker::chips, presetNames(), 5), layouts (Picker::segments, Core::names ("layouts"), 4), tabs (Picker::segments, { "1" }, 1),
-    mods (Picker::tiles, Core::names ("modules", 1), 5), srcs (Picker::segments, Core::names ("sources"), 4), pals (Picker::swatches, Core::names ("palettes"), Core::names ("palettes").size()),
-    fmts (Picker::segments, Core::names ("formats"), 4), bgs (Picker::segments, Core::names ("backgrounds"), 4), mirs (Picker::segments, Core::names ("mirrors"), 3),
-    res (Picker::segments, { "HD", "4K" }, 2), fps (Picker::segments, { "30", "60", "120" }, 3), mats (Picker::segments, Core::names ("materials"), 6), rq (Picker::segments, { "Veloce", "Cinema" }, 2)
+    forms ("Forma", Core::names ("modules", 1), "forma.jpg", false), mats ("Materiale", Core::names ("materials"), "mat.jpg", false), lights ("Luce", Core::names ("palettes"), "luce.jpg", true), scenes ("Scena pronta", presetNames(), "scene.jpg", false),
+    srcs ("Ascolta", Core::names ("sources")), layouts ("Riquadri", Core::names ("layouts"), 17), mirs ("Specchio", { "No", "Asse", "Croce" }, 17), bgs ("Dietro ai riquadri", Core::names ("backgrounds"), 17),
+    fmts ("Formato", Core::names ("formats")), res ("Risoluzione", { "HD", "4K" }), fps ("Fotogrammi al secondo", { "30", "60", "120" }), rq (String::fromUTF8 ("Qualit\xc3\xa0"), { "Veloce", "Cinema" })
 {
-    for (auto* c : { &presets, &layouts, &tabs, &mods, &srcs, &pals, &fmts, &bgs, &mirs, &res, &fps, &mats, &rq }) addAndMakeVisible (c);
-    srcs.showMeters = true; mods.images.insertMultiple (0, Image(), Core::names ("modules").size());
-    bgs.setTooltip ("Dietro ai pannelli"); mirs.setTooltip ("Specchio");
-    presets.onChange = [this] (int i) { proc.applyPreset (i); setPanel (0); };
-    tabs.onChange = [this] (int i) { setPanel (i); };
-    auto bind = [this] (Picker& k, const char* q) { k.onChange = [this, q] (int i) { proc.set (q, (float) i); sync(); }; };
-    bind (layouts, "layout"); bind (fmts, "fmt"); bind (bgs, "bg"); bind (mirs, "mir"); bind (res, "res"); bind (fps, "fps"); bind (rq, "rq"); fps.setTooltip ("Fotogrammi al secondo"); rq.setTooltip ("Cinema: motion blur e bordi perfetti, 8 volte piu lento");
-    auto bindP = [this] (Picker& k, const char* q) { k.onChange = [this, q] (int i) { proc.set (id (q), (float) i); }; };
-    bindP (mods, "mod"); bindP (srcs, "src"); bindP (pals, "pal"); bindP (mats, "mat");
-    for (auto& e : *Core::json()["panel"].getArray()) { auto* f = pf.add (new Fader (e[1].toString())); addAndMakeVisible (f); }
-    for (auto& e : *Core::json()["global"].getArray()) { auto* f = gf.add (new Fader (e[1].toString())); addAndMakeVisible (f); ga.push_back (std::make_unique<Att> (proc.apvts, e[0].toString(), *f)); }
-    setPanel (0); setSize (W, H);
+    auto add = [this] (int t, Component& c) { if ((int) tabs.size() <= t) tabs.resize ((size_t) t + 1); tabs[(size_t) t].push_back (&c); addChildComponent (c); };
+    for (auto* c : std::initializer_list<Component*> { &forms, &mats, &lights, &srcs }) add (0, *c);
+    for (auto* c : std::initializer_list<Component*> { &scenes, &layouts, &mirs, &bgs }) add (1, *c);
+    for (auto* c : std::initializer_list<Component*> { &fmts, &res, &fps, &rq, &still, &cover, &only, &report }) add (2, *c);
+    for (auto* c : { &rec, &again, &size }) addAndMakeVisible (c); for (auto* c : { &review, &redo, &save, &close }) addChildComponent (c);
+    int n = 0; for (auto& e : *Core::json()["panel"].getArray()) add (0, *pv.add (new CutValue (e[1].toString(), n++, (double) e[2])));
+    for (auto& e : *Core::json()["global"].getArray()) { auto* v = gv.add (new CutValue (e[1].toString(), n++, (double) e[2])); add (1, *v); ga.push_back (std::make_unique<Att> (proc.apvts, e[0].toString(), *v)); }
+    auto bindP = [this] (auto& c, const char* q) { c.onChange = [this, q] (int i) { proc.set (id (q), (float) i); sync(); }; }; bindP (forms, "mod"); bindP (mats, "mat"); bindP (lights, "pal"); bindP (srcs, "src");
+    auto bind = [this] (Words& c, const char* q) { c.onChange = [this, q] (int i) { proc.set (q, (float) i); sync(); }; }; bind (layouts, "layout"); bind (mirs, "mir"); bind (bgs, "bg"); bind (fmts, "fmt"); bind (res, "res"); bind (fps, "fps"); bind (rq, "rq");
+    scenes.onChange = [this] (int i) { proc.applyPreset (i); preset = i; presetScene = proc.scene(); setPanel (0); };
+    rec.bg = review.bg = col::white; rec.fg = review.fg = col::bg; again.link = size.link = true;
+    again.setTooltip ("Cancella la striscia e la scrive di nuovo"); size.setTooltip ("Grandezza della finestra"); report.setTooltip ("Copia i dati tecnici da incollare nel messaggio"); cover.setTooltip ("Il brano ascoltato finora, impaginato in un quadrato"); still.setTooltip ("Salva l'immagine di adesso, in HD o 4K");
+    setPanel (0); showTab (0); setSize (W, H);
 }
+
+void Controls::showTab (int t) { tab = t; for (size_t i = 0; i < tabs.size(); ++i) for (auto* c : tabs[i]) c->setVisible ((int) i == t); repaint(); }
 
 void Controls::setPanel (int i)
 {
-    panel = jlimit (0, 3, i); stage.uiPanel = panel; pa.clear();
-    for (int k = 0; k < pf.size(); ++k) pa.push_back (std::make_unique<Att> (proc.apvts, id (Core::json()["panel"][k][0].toString().toRawUTF8()), *pf[k]));
+    panel = jlimit (0, proc.choice ("layout"), i); stage.uiPanel = panel; pa.clear();
+    for (int k = 0; k < pv.size(); ++k) pa.push_back (std::make_unique<Att> (proc.apvts, id (Core::json()["panel"][k][0].toString().toRawUTF8()), *pv[k]));
     sync();
 }
 
 void Controls::sync()
 {
-    const int n = proc.choice ("layout") + 1;
-    if (panel >= n) { setPanel (n - 1); return; }
-    StringArray t; for (int i = 0; i < n; ++i) t.add (n == 1 ? "Pannello unico" : n == 2 ? "Pannello " + String (i + 1) : String (i + 1));
-    if (tabs.sel != panel || tabs.getProperties()["n"] != var (n)) { tabs.getProperties().set ("n", n); tabs.setItems (t, n); tabs.select (panel); }
-    layouts.select (n - 1); fmts.select (proc.choice ("fmt")); bgs.select (proc.choice ("bg")); mirs.select (proc.choice ("mir")); res.select (proc.choice ("res")); fps.select (proc.choice ("fps")); rq.select (proc.choice ("rq")); mats.select (proc.choice (id ("mat")));
-    mods.select (proc.choice (id ("mod"))); srcs.select (proc.choice (id ("src"))); pals.select (proc.choice (id ("pal")));
-    const int pl = proc.choice (id ("pal")); const auto a = pl == 0 || pl >= 7 ? Colours::white : Core::colour (pl, 2);
-    if (a != accent) { accent = a; getTopLevelComponent()->repaint(); }
+    const int n = proc.choice ("layout"); if (panel > n) { setPanel (n); return; }
+    if (preset >= 0 && ! same (proc.scene(), presetScene)) preset = -1;
+    forms.select (proc.choice (id ("mod")), n > 0 ? "Riquadro " + String (panel + 1) + ": forma" : String()); mats.select (proc.choice (id ("mat"))); lights.select (proc.choice (id ("pal"))); srcs.select (proc.choice (id ("src")));
+    scenes.select (preset); layouts.select (n); mirs.select (proc.choice ("mir")); bgs.select (proc.choice ("bg")); fmts.select (proc.choice ("fmt")); res.select (proc.choice ("res")); fps.select (proc.choice ("fps")); rq.select (proc.choice ("rq"));
+    Image t; if (stage.takeTexture (t)) { CutValue::texture = t; for (auto* v : pv) v->repaint(); for (auto* v : gv) v->repaint(); }
 }
 
-void Controls::animate()
-{
-    for (int i = 0; i < 4; ++i) srcs.meters[(size_t) i] = stage.meter[i]; srcs.repaint();
-    int i = 0; Image im; if (stage.takeThumb (i, im)) { mods.images.set (i, im); mods.repaint(); }
-}
+static const char* tabNames[] { "Materia", "Scena", "Video" };
+Rectangle<float> Controls::tabArea (int i) const { float x = 240; for (int k = 0; k < i; ++k) x += wide (bold (18), tabNames[k]) + 24; return { x, 194, wide (bold (18), tabNames[i]), 44 }; }
+void Controls::mouseDown (const MouseEvent& e) { for (int i = 0; i < 3; ++i) if (tabArea (i).expanded (12, 0).contains (e.position)) showTab (i); }
 
 void Controls::paint (Graphics& g)
 {
-    g.setColour (accent); g.fillRect (5, rule, getWidth() - 23, 2);
-    g.setColour (col::ink); g.setFont (font (15.5f)); for (auto& h : heads) g.drawText (h.first, h.second, Justification::centredLeft);
+    GlyphArrangement ga; ga.addLineOfText (Font (FontOptions (Faces::getInstance()->logo).withHeight (40.f)), "MORSO", 0, 0); Path p; ga.createPath (p); auto b = p.getBounds(); g.setColour (col::white);
+    g.fillPath (p, p.getTransformToScaleToFit ({ 24, 204, b.getWidth() * 22 / b.getHeight(), 22 }, true, Justification::left));
+    g.setFont (bold (18)); for (int i = 0; i < 3; ++i) { auto r = tabArea (i); g.setColour (i == tab ? col::white : col::idle); g.drawText (tabNames[i], r.withWidth (r.getWidth() + 10), Justification::centredLeft); if (i == tab) g.fillRect (r.getX(), r.getBottom() - 3, r.getWidth(), 3.f); }
+    g.setFont (plain (16)); g.setColour (col::white); g.drawFittedText (status, 480, 194, 540, 44, Justification::centredRight, 2, .7f);
+    g.setColour (col::soft); g.drawText (time, 1036, 194, 54, 44, Justification::centredRight);
 }
 
 void Controls::resized()
 {
-    auto a = getLocalBounds().withTrimmedLeft (5).withTrimmedRight (18).withTrimmedTop (12); heads.clear();
-    auto head = [this] (Rectangle<int>& r, const char* t) { heads.push_back ({ t, r.removeFromTop (24) }); };
-    auto gap = [&a] (int n) { a.removeFromTop (n); };
-    head (a, "Scene"); presets.setBounds (a.removeFromTop (74)); gap (10);
-    head (a, "Pannelli"); layouts.setBounds (a.removeFromTop (36)); gap (14); rule = a.getY(); gap (12);
-    tabs.setBounds (a.removeFromTop (36)); gap (6); mods.setBounds (a.removeFromTop (208).expanded (4, 0)); gap (6);
-    mats.setBounds (a.removeFromTop (36)); gap (6); srcs.setBounds (a.removeFromTop (36)); gap (6); pals.setBounds (a.removeFromTop (42).expanded (4, 0)); gap (8);
-    auto grid = [&a] (OwnedArray<Fader>& f) { for (int i = 0; i < f.size(); i += 2) { auto r = a.removeFromTop (38); a.removeFromTop (3); const int w = (r.getWidth() - 18) / 2; f[i]->setBounds (r.removeFromLeft (w)); r.removeFromLeft (18); if (i + 1 < f.size()) f[i + 1]->setBounds (r); } };
-    grid (pf); gap (8); head (a, "Scena intera"); grid (gf); gap (5);
-    auto r = a.removeFromTop (36); mirs.setBounds (r.removeFromLeft (170)); r.removeFromLeft (8); bgs.setBounds (r); gap (8);
-    head (a, "Video"); r = a.removeFromTop (36); fmts.setBounds (r.removeFromLeft (142)); r.removeFromLeft (6); res.setBounds (r.removeFromLeft (54)); r.removeFromLeft (6); fps.setBounds (r.removeFromLeft (78)); r.removeFromLeft (6); rq.setBounds (r);
+    auto row = [] (int y, int h, std::initializer_list<std::pair<Component*, int>> l, int gap) { int x = 24; for (auto& [c, w] : l) { c->setBounds (x - 3, y, w + 6, h); x += w + gap; } };
+    const int a = 14, b = 121;
+    row (a, 100, { { &forms, 370 }, { &mats, 210 }, { &lights, 388 } }, 24);
+    srcs.setBounds (21, b, 256, 68); for (int i = 0; i < pv.size(); ++i) pv[i]->setBounds (24 + 268 + i * 191, b, 173, 64);
+    { int x = 24 + 360 + 24; scenes.setBounds (21, a, 366, 100); for (auto* w : { &layouts, &mirs, &bgs }) { const int n = roundToInt (w->width()) + 10; w->setBounds (x, a, n, 68); x += n + 14; } }
+    for (int i = 0; i < gv.size(); ++i) gv[i]->setBounds (24 + i * 207, b, 188, 64);
+    row (a, 68, { { &fmts, 250 }, { &res, 150 }, { &fps, 240 }, { &rq, 200 } }, 30);
+    { int x = 24; for (auto* c : { &still, &cover, &only, &report }) { const int w = roundToInt (wide (bold (16), c->getButtonText())) + 34; c->setBounds (x, b + 4, w, 44); x += w + 12; } }
+    rec.setBounds (1064, 18, 192, 152); { int y = 18; for (auto* c : { &review, &redo, &save, &close }) { c->setBounds (1064, y, 192, 35); y += 39; } }
+    again.setBounds (1102, 194, 68, 44); size.setBounds (1186, 194, 50, 44);
 }
 
 //==============================================================================
-void MorsoEditor::Btn::paintButton (Graphics& g, bool over, bool)
+MorsoEditor::MorsoEditor (MorsoProcessor& p) : AudioProcessorEditor (p), stage (p), controls (p, stage), proc (p)
 {
-    auto b = getLocalBounds().toFloat(); g.setColour (over ? bg.interpolatedWith (Colours::white, .12f) : bg); g.fillRect (b); g.setColour (col::line); g.drawRect (b, 1.f); g.setFont (font (16));
-    if (dot) { g.setColour (bg == col::red ? Colours::white : col::red); auto d = Rectangle<float> (18, b.getCentreY() - 6, 12, 12); if (bg == col::red) g.fillRect (d); else g.fillEllipse (d); b.removeFromLeft (26); }
-    g.setColour (fg);
-    g.drawText (getButtonText(), b, Justification::centred);
-}
-
-MorsoEditor::MorsoEditor (MorsoProcessor& p) : AudioProcessorEditor (p), stage (p), proc (p), controls (p, stage)
-{
-    setLookAndFeel (&look);
-    for (auto* c : std::initializer_list<Component*> { &stage, &controls, &rec, &full, &report, &size }) addAndMakeVisible (c);
+    look.setColour (TooltipWindow::backgroundColourId, col::dark); look.setColour (TooltipWindow::textColourId, Colours::white); look.setColour (TooltipWindow::outlineColourId, col::dark); look.setDefaultSansSerifTypeface (Faces::getInstance()->text); setLookAndFeel (&look);
+    addAndMakeVisible (stage); addAndMakeVisible (controls);
     stage.onPick = [this] (int i) { controls.setPanel (i); };
-    stage.onExportDone = [this] (bool ok, File f, String why) { status = ok ? "Video salvato: " + f.getFileName() : why; statusUntil = Time::getMillisecondCounter() + 12000; if (ok) { proc.clearRec(); f.revealToUser(); } };
-    rec.dot = true; rec.onClick = [this] { recClicked(); };
-    size.bg = col::face; size.fg = col::ink; size.setTooltip ("Grandezza della finestra"); size.onClick = [this] { chooseSize(); };
-    report.bg = col::face; report.fg = col::ink; report.setButtonText ("Segnala"); report.setTooltip ("Copia i dati tecnici da incollare nel messaggio");
-    report.onClick = [this] { SystemClipboard::copyTextToClipboard (stage.diagnostics()); status = "Dati copiati: incollali nel messaggio"; statusUntil = Time::getMillisecondCounter() + 8000; repaintHead(); };
-    full.bg = col::face; full.fg = col::ink; full.setButtonText ("Solo video"); full.onClick = [this] { onlyStage = ! onlyStage; full.setButtonText (onlyStage ? "Mostra comandi" : "Solo video"); resized(); repaint(); };
+    stage.onLeave = [this] { stage.onlyVideo = false; resized(); };
+    stage.onStill = [this] (Image im) { if (im.isValid()) savePng (im); else say ("Ascolta un po' di brano, poi la copertina si riempie"); };
+    stage.onExportDone = [this] (bool ok, File f, String why) { say (ok ? "Video salvato: " + f.getFileName() : why, 12000); if (ok) f.revealToUser(); };
+    auto& c = controls;
+    c.rec.onClick = [this] { recClicked(); };
+    c.review.onClick = [this] { if (proc.reviewing) proc.stopReview(); else { proc.startReview(); reviewAt = Time::getMillisecondCounter(); } timerCallback(); };
+    c.redo.onClick = [this] { stage.markTake (true); proc.startRec(); timerCallback(); };
+    c.close.onClick = [this] { proc.clearRec(); stage.clearTake(); timerCallback(); };
+    c.save.onClick = [this]
+    {
+        proc.stopReview(); chooser = std::make_unique<FileChooser> ("Salva il video", File::getSpecialLocation (File::userDesktopDirectory).getNonexistentChildFile ("Morso", ".mov"), "*.mov");
+        chooser->launchAsync (FileBrowserComponent::saveMode | FileBrowserComponent::canSelectFiles | FileBrowserComponent::warnAboutOverwriting, [this] (const FileChooser& fc) { if (auto f = fc.getResult(); f != File()) exportTo (f.withFileExtension ("mov")); });
+    };
+    c.still.onClick = [this] { auto f = Core::json()["formats"][proc.choice ("fmt")]; const int m = proc.choice ("res") == 1 ? 2 : 1; stillName = "Morso fotogramma"; say ("Calcolo il fotogramma"); stage.askStill ((int) f[1] * m, (int) f[2] * m); };
+    c.cover.onClick = [this] { stillName = "Morso copertina"; stage.askCover(); };
+    c.only.onClick = [this] { stage.onlyVideo = true; resized(); };
+    c.report.onClick = [this] { SystemClipboard::copyTextToClipboard (stage.diagnostics()); say ("Dati copiati: incollali nel messaggio"); };
+    c.again.onClick = [this] { stage.rewrite(); say ("La striscia riparte da qui", 4000); };
+    c.size.onClick = [this] { chooseSize(); };
+    const double was = jlimit (.6, 1.5, (double) proc.apvts.state.getProperty ("scala", 1.0));   // va letto prima: i limiti ridimensionano subito
     setResizable (true, true); setResizeLimits (W * 6 / 10, H * 6 / 10, W * 3 / 2, H * 3 / 2); getConstrainer()->setFixedAspectRatio ((double) W / H);
-    const double was = jlimit (.6, 1.5, (double) proc.apvts.state.getProperty ("scala", 1.0)); setSize (roundToInt (W * was), roundToInt (H * was));
+    setSize (roundToInt (W * was), roundToInt (H * was));
     startTimerHz (30); timerCallback();
 }
-MorsoEditor::~MorsoEditor() { stopTimer(); setLookAndFeel (nullptr); }
+MorsoEditor::~MorsoEditor() { stopTimer(); proc.stopReview(); setLookAndFeel (nullptr); }
+
+void MorsoEditor::savePng (const Image& im)
+{
+    note = {}; chooser = std::make_unique<FileChooser> ("Salva l'immagine", File::getSpecialLocation (File::userDesktopDirectory).getNonexistentChildFile (stillName, ".png"), "*.png");
+    chooser->launchAsync (FileBrowserComponent::saveMode | FileBrowserComponent::canSelectFiles | FileBrowserComponent::warnAboutOverwriting, [this, im] (const FileChooser& fc)
+    {
+        auto f = fc.getResult(); if (f == File()) return; f = f.withFileExtension ("png"); f.deleteFile(); bool ok = false;
+        { FileOutputStream o (f); PNGImageFormat png; ok = o.openedOk() && png.writeImageToStream (im, o); }
+        say (ok ? "Immagine salvata: " + f.getFileName() : String ("Non posso scrivere in quella cartella")); if (ok) f.revealToUser();
+    });
+}
 
 void MorsoEditor::recClicked()
 {
     using R = MorsoProcessor::Rec;
-    if (stage.exporting()) { stage.cancelExport(); return; }
-    if (proc.rec == R::armed || proc.rec == R::running) { proc.stopRec(); return; }
-    if (proc.rec != R::ready) { proc.startRec(); return; }
-    chooser = std::make_unique<FileChooser> ("Salva il video", File::getSpecialLocation (File::userDesktopDirectory).getNonexistentChildFile ("Morso", ".mov"), "*.mov");
-    chooser->launchAsync (FileBrowserComponent::saveMode | FileBrowserComponent::canSelectFiles | FileBrowserComponent::warnAboutOverwriting,
-        [this] (const FileChooser& c) { auto f = c.getResult(); if (f != File()) exportTo (f.withFileExtension ("mov")); else { proc.clearRec(); status = "Registrazione scartata"; statusUntil = Time::getMillisecondCounter() + 5000; } });
+    if (stage.exporting()) stage.cancelExport();
+    else if (proc.rec == R::armed || proc.rec == R::running) proc.stopRec();
+    else { stage.markTake (true); proc.startRec(); }
+    timerCallback();
 }
 
 void MorsoEditor::exportTo (const File& f)
 {
-    auto k = Core::json()["formats"][proc.choice ("fmt")]; const int m = proc.choice ("res") == 1 ? 2 : 1;
-    stage.startExport (f, (int) k[1] * m, (int) k[2] * m, 30 << proc.choice ("fps"), proc.choice ("rq") == 1 ? 8 : 1);
+    auto a = Core::json()["formats"][proc.choice ("fmt")]; const int m = proc.choice ("res") == 1 ? 2 : 1;
+    stage.startExport (f, (int) a[1] * m, (int) a[2] * m, 30 << proc.choice ("fps"), proc.choice ("rq") == 1 ? 8 : 1);
 }
 
 void MorsoEditor::timerCallback()
 {
-    const float h = stage.exporting() ? 0.f : stage.hit.load(); pulse += (h - pulse) * (h > pulse ? .8f : .22f); controls.animate(); repaintHead();
-    using R = MorsoProcessor::Rec; const auto st = proc.rec.load();
-    String t = "Rec", s; bool hot = false;
-    if (stage.exporting()) { t = "Annulla"; s = "Creo il video, " + String (roundToInt (stage.progress() * 100)) + "%. Tieni aperta la finestra."; hot = true; }
-    else if (st == R::armed) { t = "Stop"; s = "Pronto: premi Play nella DAW"; hot = true; }
-    else if (st == R::running) { const int sec = (int) (proc.recSamples / proc.recRate); t = "Stop"; s = "Registro " + String (sec / 60) + ":" + String (sec % 60).paddedLeft ('0', 2); hot = true; }
-    else if (st == R::ready) { t = "Crea video"; s = "Registrazione pronta"; }
-    else if (Time::getMillisecondCounter() < statusUntil) s = status;
-    else if (auto e = stage.error(); e.isNotEmpty()) s = "Scheda video non compatibile: " + e.upToFirstOccurrenceOf ("\n", false, false);
-    rec.bg = hot ? col::red : col::face; rec.fg = hot ? Colours::white : col::ink;
-    if (rec.getButtonText() != t) { rec.setButtonText (t); } rec.repaint();
-    if (s != status) { if (Time::getMillisecondCounter() >= statusUntil) status = s; repaintHead(); if (s.isNotEmpty()) status = s; }
-    controls.sync(); if (fmt != proc.choice ("fmt")) resized();
+    using R = MorsoProcessor::Rec; const auto st = proc.rec.load(); auto& c = controls; const bool ex = stage.exporting(), rv = proc.reviewing, take = st == R::ready && ! ex;
+    String t = "Registra", s = Core::names ("formats")[proc.choice ("fmt")] + ", " + (proc.choice ("res") ? "4K, " : "HD, ") + String (30 << proc.choice ("fps")), m; bool hot = false;
+    if (ex) { t = "Annulla"; s = String (roundToInt (stage.progress() * 100)) + "%"; m = "Creo il video. Tieni aperta la finestra."; hot = true; }
+    else if (st == R::armed) { t = "Pronto"; s = "premi Play nella DAW"; hot = true; }
+    else if (st == R::running) { t = "Ferma"; s = mmss (proc.recSamples / proc.recRate); hot = true; }
+    if (rv)
+    {
+        if (proc.reviewPos == 0 && Time::getMillisecondCounter() - reviewAt > 1000) m = "Premi Play nella DAW per rivedere la ripresa";
+        else m = "Rivedi: " + mmss ((double) proc.reviewPos / proc.recRate);
+    }
+    if (m.isEmpty() && Time::getMillisecondCounter() < noteUntil) m = note;
+    if (m.isEmpty()) if (auto e = stage.error(); e.isNotEmpty()) m = "Scheda video non compatibile: " + e.upToFirstOccurrenceOf ("\n", false, false);
+    for (auto* b : { &c.review, &c.redo, &c.save, &c.close }) b->setVisible (take); c.rec.setVisible (! take);
+    const auto rt = rv ? String ("Ferma") : "Rivedi " + mmss (proc.recSamples / proc.recRate); if (c.review.getButtonText() != rt) c.review.setButtonText (rt);
+    const auto bg = hot ? col::red : col::white; if (c.rec.getButtonText() != t || c.rec.small != s || c.rec.bg != bg) { c.rec.setButtonText (t); c.rec.small = s; c.rec.bg = bg; c.rec.repaint(); }
+    const auto tm = mmss (stage.clock); if (tm != c.time || m != c.status) { c.time = tm; c.status = m; c.repaint (0, 190, Controls::W, 60); }
+    c.again.setVisible (stage.written); c.sync();
 }
 
-void MorsoEditor::paintLogo (Graphics& g)
-{
-    // si allarga a ogni cassa
-    const float s = 40.f; GlyphArrangement ga; ga.addLineOfText (Font (FontOptions (look.logo).withHeight (s)), "MORSO", 0, 0); Path p; ga.createPath (p);
-    auto b = p.getBounds(); const float y = (float) head.getCentreY() - b.getCentreY();
-    auto draw = [&] (Colour c, float dx) { g.setColour (c); g.fillPath (p, AffineTransform::translation (-b.getX(), 0).scaled (1 + .28f * pulse, 1).translated ((float) head.getX() + dx, y)); };
-    draw (Colours::white, 0);
-}
-
-void MorsoEditor::paint (Graphics& g)
-{
-    g.fillAll (col::bg); g.addTransform (AffineTransform::scale (k)); paintLogo (g);
-    g.setColour (status.isEmpty() ? col::soft : col::ink); g.setFont (font (15.5f));
-    g.drawFittedText (status, statusArea, Justification::centredRight, 2, .7f);
-    g.setColour (col::line); g.drawHorizontalLine (head.getBottom() + 9, 0, (float) (onlyStage ? W : well.getRight() + 1)); if (! onlyStage) g.drawVerticalLine (well.getRight() + 1, 0, (float) H);
-}
-
-// Il disegno vive sempre in una tavola di W x H: la finestra la ingrandisce o rimpicciolisce tutta insieme.
-// Solo il video resta in pixel veri, cosi' e' nitido a ogni misura.
+// La tavola e' sempre 1280 x 860: la finestra la ingrandisce tutta insieme. Il palco resta in pixel veri.
 void MorsoEditor::resized()
 {
-    k = (float) getWidth() / (float) W; const auto zoom = AffineTransform::scale (k);
-    Rectangle<int> a (0, 0, W, H);
-    controls.setVisible (! onlyStage);
-    if (! onlyStage)
-    {
-        const float c = (float) H / (float) Controls::H; auto r = a.removeFromRight (roundToInt ((float) Controls::W * c));
-        controls.setBounds (0, 0, Controls::W, Controls::H); controls.setTransform (AffineTransform::scale (c).translated ((float) r.getX(), 0).followedBy (zoom));
-        a.removeFromRight (14);
-    }
-    head = a.removeFromTop (64).reduced (20, 9); well = a.withTrimmedTop (1); auto bar = head;
-    auto put = [&] (Btn& b, int w) { b.setBounds (bar.removeFromRight (w)); b.setTransform (zoom); bar.removeFromRight (8); };
-    put (rec, 124); put (full, 124); put (report, 88); put (size, 68);
-    statusArea = bar.withTrimmedLeft (272); size.setButtonText (String (roundToInt (k * 100)) + "%");
-    fmt = proc.choice ("fmt"); auto f = Core::json()["formats"][fmt]; const float asp = (float) f[1] / (float) f[2];
-    auto in = well.reduced (1).toFloat() * k; const float w = jmin (in.getWidth(), in.getHeight() * asp);
-    stage.setBounds (in.withSizeKeepingCentre (w, w / asp).toNearestInt());
-    proc.apvts.state.setProperty ("scala", k, nullptr);
-    repaint();
+    k = (float) getWidth() / (float) W; const bool only = stage.onlyVideo; controls.setVisible (! only);
+    const int h = only ? getHeight() : roundToInt ((float) Stage::H * k); stage.setBounds (0, 0, getWidth(), h);
+    controls.setBounds (0, 0, Controls::W, Controls::H); controls.setTransform (AffineTransform::scale (k).translated (0, (float) h));
+    controls.size.setButtonText (String (roundToInt (k * 100)) + "%"); proc.apvts.state.setProperty ("scala", k, nullptr);
 }
 
 void MorsoEditor::chooseSize()
 {
     PopupMenu m; const int now = roundToInt (k * 100);
     for (int p : { 75, 100, 125, 150 }) m.addItem (p, String (p) + "%", true, p == now);
-    m.showMenuAsync (PopupMenu::Options().withTargetComponent (size), [e = Component::SafePointer<MorsoEditor> (this)] (int p) { if (e != nullptr && p > 0) e->setSize (W * p / 100, H * p / 100); });
+    m.showMenuAsync (PopupMenu::Options().withTargetComponent (controls.size), [e = Component::SafePointer<MorsoEditor> (this)] (int p) { if (e != nullptr && p > 0) e->setSize (W * p / 100, H * p / 100); });
 }

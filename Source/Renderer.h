@@ -21,6 +21,7 @@ public:
     void blitLast (int w, int h, unsigned int target);   // ricopia l'ultimo renderToPixels
     float jitter[2] { 0, 0 };       // usato solo se temporal e' falso
     bool temporal = true;           // ricostruzione temporale: dal vivo e nell'export veloce
+    unsigned int lastTexture() const { return out.id; }   // l'ultimo renderToPixels, per mostrarlo
     int numModules() const { return ids.size(); }
 
 private:
@@ -39,7 +40,7 @@ private:
     void module (const PanelParams&, PanelDyn&, int slot, int unit, int w, int h, float zoom, float light);
 
     std::map<juce::String, Prog> progs;
-    std::array<Tex, 4> tex;
+    std::array<Tex, 5> tex;   // 4 pannelli + passaggio che ripulisce i bordi
     std::map<int, Sim> sims;
     std::map<int, Hist> hists;
     std::map<int, int> frames; float jit[2] { 0, 0 };
