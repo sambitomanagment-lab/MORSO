@@ -15,6 +15,6 @@ void main(){
   float t=traceField(ro,rd,(1.15-ro.y)/min(rd.y,-.05),13.,.42); vec3 p=ro+rd*t;
   vec3 n=fieldNormalFp(p.xz,.014,px()*t/max(-rd.y,.25)); float y=p.y;
   float ao=fieldAO(p.xz,y,.13,.9)*mix(.3,1.,smoothstep(-.05,.3,y));
-  vec3 c=surface(n,rd,env(reflect(rd,n),(uMat==5?.38:.03)+gRough),ao,uMat==3?y*1.8+.4*n.x:.1+1.1*y,smoothstep(-2.,2.,p.x+.7*p.z));
+  vec3 c=surface(n,rd,envPx(rd,n,(uMat==5?.38:.03)+gRough),ao,uMat==3?y*1.8+.4*n.x:.1+1.1*y,smoothstep(-2.,2.,p.x+.7*p.z));
   o=vec4(c*mix(1.,.3,smoothstep(4.4,8.6,t)),1);
 }

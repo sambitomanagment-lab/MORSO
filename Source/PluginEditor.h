@@ -1,33 +1,49 @@
 #pragma once
 #include "PluginProcessor.h"
-#include "Renderer.h"
+#include "Imprint.h"
 #include "MovWriter.h"
 
-// Finestra OpenGL: disegna dal vivo oppure esporta il video della registrazione.
 #ifndef MORSO_VERSION
  #define MORSO_VERSION "sviluppo"
 #endif
 
-class Stage : public juce::Component, private juce::OpenGLRenderer
+// Il palco: video, scia che esce dal taglio, striscia del brano. Tutto con OpenGL, in unita' di una tavola larga 1280.
+class Stage : public juce::Component, private juce::OpenGLRenderer, private juce::Timer, public juce::SettableTooltipClient
 {
 public:
     explicit Stage (MorsoProcessor&);
     ~Stage() override;
-    void mouseDown (const juce::MouseEvent&) override;
-    std::function<void (int)> onPick;
+    static constexpr int W = 1280, band = 540, stripY = 548, stripH = 62, H = 610;
+
+    std::function<void (int)> onPick;                                    // riquadro scelto
+    std::function<void()> onLeave;                                       // clic mentre si guarda solo il video
     std::function<void (bool, juce::File, juce::String)> onExportDone;   // sul thread dei messaggi
+    std::function<void (juce::Image)> onStill;                           // fotogramma o copertina pronti
 
     void startExport (const juce::File&, int w, int h, int fps, int subframes);
     void cancelExport() { cancel = true; }
     bool exporting() const { return busy; }
     float progress() const { return prog; }
-    // per l'interfaccia: colpo, livelli e miniature vive
-    std::atomic<float> hit { 0 }, meter[4] {};
-    std::atomic<int> uiPanel { 0 };
-    bool takeThumb (int& index, juce::Image& img) { const juce::ScopedLock l (thumbLock); if (thumbIdx < 0) return false; index = thumbIdx; img = thumbImg.createCopy(); thumbIdx = -1; return true; }
-    static constexpr int thumbSize = 144;
+    void askStill (int w, int h) { stillW = w; stillH = h; wantStill = true; }
+    void askCover() { wantCover = true; }
+    void rewrite() { wantWipe = true; }
+    void markTake (bool start) { wantMark = start ? 1 : 2; }
+    void clearTake() { wantMark = 3; }
+    bool takeTexture (juce::Image& im) { const juce::ScopedLock l (shareLock); if (! crop.isValid()) return false; im = crop; crop = {}; return true; }
     juce::String diagnostics() const;
-    juce::String error() const { const juce::ScopedLock l (errLock); return err; }
+    juce::String error() const { const juce::ScopedLock l (shareLock); return err; }
+
+    std::atomic<int> uiPanel { 0 };
+    std::atomic<bool> onlyVideo { false };
+    std::atomic<double> clock { 0 };       // secondi mostrati accanto a "Riscrivi"
+    std::atomic<bool> written { false };
+
+    void mouseDown (const juce::MouseEvent&) override;
+    void mouseDrag (const juce::MouseEvent&) override;
+    void mouseUp (const juce::MouseEvent&) override;
+    void mouseMove (const juce::MouseEvent&) override;
+    void mouseExit (const juce::MouseEvent&) override { over = false; }
+    void mouseDoubleClick (const juce::MouseEvent&) override;
 
 private:
     struct Job
@@ -36,56 +52,86 @@ private:
         double monoRate = 48000; std::vector<MorsoProcessor::Snap> snaps; size_t si = 0;
         std::unique_ptr<MovWriter> mov; std::unique_ptr<Analyzer> an; std::array<PanelDyn, 4> dyn; juce::Image img; std::vector<juce::uint32> sum;
     };
+    struct Look { Scene s; float cut = 0; bool free = false; bool valid = false; };
+    struct Label { unsigned int tex = 0; int w = 0, h = 0; juce::String text; };
     void newOpenGLContextCreated() override;
     void renderOpenGL() override;
     void openGLContextClosing() override;
+    void timerCallback() override;
     void stepExport();
-    void drawThumb (const Scene&, float dt);
+    void compose (const Scene&, double ms, bool silent, unsigned int videoTex);
+    void makeStill (const Scene&);
+    void makeCover();
+    void makeLabel (const juce::String&);
     void finishExport (bool ok, const juce::String& why);
+    void recall (float x);
+    bool whole() const;
+    float autoCut (const Scene&) const;
+    juce::Rectangle<float> video() const;                 // in unita' della tavola
+    float units() const { return (float) getWidth() / (float) W; }
 
     MorsoProcessor& proc;
     juce::OpenGLContext gl;
     Renderer ren; bool ready = false;
+    Quads quads; Trail trail; Canvas vid, cropC; Mosaic strip { 32, 1, 1600, 120, .7 }, art { 8, 8, 1600, 1600, .85 }; Label label;
     std::unique_ptr<Analyzer> an; double anRate = 0; std::array<PanelDyn, 4> dyn; std::vector<float> win;
-    juce::CriticalSection thumbLock; juce::Image thumbImg; int thumbIdx = -1, thumbNext = 0; std::vector<PanelDyn> thumbDyn;
-    double last = 0, avg = 16; float quality = .8f, ceiling = 1.f, smoothDt = 1.f / 60; int frameNo = 0, lastStep = 0;
+    double last = 0, avg = 16, own = 0, mute = 0, cropAt = 0, intro = -1; float quality = .8f, ceiling = 1.4f, smoothDt = 1.f / 60, shownCut = 0; int frameNo = 0, lastStep = 0, cropKey = -1;
+    double takeA = -1, takeB = -1;
     juce::String gpu; std::atomic<float> liveFps { 0 }, liveQ { 0 };
-    juce::CriticalSection jobLock, errLock; std::unique_ptr<Job> job; juce::String err;
-    std::atomic<bool> busy { false }, cancel { false }; std::atomic<float> prog { 0 };
+    juce::CriticalSection jobLock, shareLock; std::unique_ptr<Job> job; juce::String err; juce::Image crop; std::array<Look, 32> looks;
+    std::atomic<bool> busy { false }, cancel { false }, wantStill { false }, wantCover { false }, wantWipe { false }, held { false }, over { false }, drag { false }, freeCut { false }; std::atomic<int> wantMark { 0 }, stillW { 0 }, stillH { 0 };
+    std::atomic<float> prog { 0 }, cut { 0 }; std::atomic<double> span { 16 };
+    bool pressing = false; juce::uint32 pressAt = 0; float dragFrom = 0;
 };
 
-struct Look : juce::LookAndFeel_V4
-{
-    Look();
-    juce::Typeface::Ptr logo;
-};
-
-// Una scelta tra piu' voci, disegnata come segmenti, miniature o tavolozze.
-class Picker : public juce::Component, public juce::SettableTooltipClient
+// Campioni a fette: un'immagine vera tagliata in tante parti quante sono le scelte
+class Slices : public juce::Component
 {
 public:
-    enum Style { segments, chips, tiles, swatches };
-    Picker (Style s, juce::StringArray i, int cols) : style (s), items (std::move (i)), columns (cols) { setTitle ("Scelta"); }
+    Slices (const juce::String& name, juce::StringArray items, const char* image, bool accordion);
     void paint (juce::Graphics&) override;
-    void mouseDown (const juce::MouseEvent&) override;
-    void mouseMove (const juce::MouseEvent&) override;
-    void select (int i) { if (sel != i) { sel = i; repaint(); } }
-    void setItems (juce::StringArray i, int cols) { items = std::move (i); columns = cols; repaint(); }
+    void mouseDown (const juce::MouseEvent& e) override { const int i = at (e.position.x); if (i >= 0 && e.position.y > 20 && onChange) onChange (i); }
+    void mouseMove (const juce::MouseEvent& e) override { const int i = e.position.y > 20 ? at (e.position.x) : -1; if (i != hover) { hover = i; repaint(); } }
+    void mouseExit (const juce::MouseEvent&) override { hover = -1; repaint(); }
+    void select (int i, const juce::String& t = {}) { if (i != sel || t != title) { sel = i; title = t; repaint(); } }
     std::function<void (int)> onChange;
-    juce::Array<juce::Image> images;
-    int sel = -1; std::array<float, 4> meters {}; bool showMeters = false;
 private:
-    juce::Rectangle<float> cell (int) const;
-    Style style; juce::StringArray items; int columns;
+    juce::Rectangle<float> slice (int) const;
+    int at (float x) const { for (int i = 0; i < items.size(); ++i) { auto r = slice (i); if (x >= r.getX() && x < r.getRight()) return i; } return -1; }
+    juce::String name, title; juce::StringArray items; juce::Image img; bool accordion; int sel = -1, hover = -1;
 };
 
-class Fader : public juce::Slider
+// Scelte scritte: la parola attiva e' bianca e sottolineata
+class Words : public juce::Component
 {
 public:
-    explicit Fader (const juce::String& n) : label (n) { setSliderStyle (LinearHorizontal); setTextBoxStyle (NoTextBox, true, 0, 0); setSliderSnapsToMousePosition (false); setTitle (n); setMouseCursor (juce::MouseCursor::LeftRightResizeCursor); }
+    Words (const juce::String& n, juce::StringArray i, float size = 18) : name (n), items (std::move (i)), h (size) { setTitle (n); }
     void paint (juce::Graphics&) override;
+    void mouseDown (const juce::MouseEvent& e) override { for (int i = 0; i < items.size(); ++i) if (word (i).contains (e.position)) { if (onChange) onChange (i); return; } }
+    void select (int i) { if (i != sel) { sel = i; repaint(); } }
+    float width() const { return word (items.size() - 1).getRight(); }
+    std::function<void (int)> onChange;
 private:
-    juce::String label;
+    juce::Rectangle<float> word (int) const;
+    juce::String name; juce::StringArray items; float h; int sel = -1;
+};
+
+// Un valore e' un pezzo di scia tagliato alla misura
+class CutValue : public juce::Slider
+{
+public:
+    CutValue (const juce::String& n, int i, double def) : label (n), index (i) { setSliderStyle (LinearHorizontal); setTextBoxStyle (NoTextBox, true, 0, 0); setSliderSnapsToMousePosition (false); setDoubleClickReturnValue (true, def); setTitle (n); setMouseCursor (juce::MouseCursor::LeftRightResizeCursor); }
+    void paint (juce::Graphics&) override;
+    static juce::Image texture;
+private:
+    juce::String label; int index;
+};
+
+struct Press : juce::Button
+{
+    Press (const juce::String& t, float s = 16) : Button (t), size (s) { setButtonText (t); }
+    void paintButton (juce::Graphics&, bool, bool) override;
+    float size; juce::Colour bg { 0xff2a2a2a }, fg { 0xffffffff }; juce::String small; bool link = false;
 };
 
 class Controls : public juce::Component
@@ -96,15 +142,18 @@ public:
     void resized() override;
     void setPanel (int);
     void sync();
-    void animate();
-    static constexpr int W = 430, H = 944;
+    static constexpr int W = 1280, H = 250;
+    Press rec { "Registra", 28 }, review { "Rivedi", 18 }, redo { "Rifai", 18 }, save { "Esporta", 18 }, close { "Chiudi", 18 }, still { "Salva un fotogramma" }, cover { "Copertina del brano" }, only { "Solo video" }, report { "Segnala" }, again { "Riscrivi" }, size { "100%" };
+    juce::String status, time;
+    void showTab (int);
 private:
     using Att = juce::AudioProcessorValueTreeState::SliderAttachment;
     juce::String id (const char* k) const { return "p" + juce::String (panel + 1) + "_" + k; }
-    MorsoProcessor& proc; Stage& stage; int panel = 0;
-    Picker presets, layouts, tabs, mods, srcs, pals, mats, fmts, bgs, mirs, res, fps, rq;
-    juce::OwnedArray<Fader> pf, gf; std::vector<std::unique_ptr<Att>> pa, ga;
-    int rule = 0; std::vector<std::pair<juce::String, juce::Rectangle<int>>> heads;
+    MorsoProcessor& proc; Stage& stage; int panel = 0, tab = 0;
+    Slices forms, mats, lights, scenes; Words srcs, layouts, mirs, bgs, fmts, res, fps, rq;
+    juce::OwnedArray<CutValue> pv, gv; std::vector<std::unique_ptr<Att>> pa, ga;
+    std::vector<std::vector<juce::Component*>> tabs; int preset = -1; Scene presetScene;
+    juce::Rectangle<float> tabArea (int) const; void mouseDown (const juce::MouseEvent&) override;
 };
 
 class MorsoEditor : public juce::AudioProcessorEditor, private juce::Timer
@@ -112,17 +161,18 @@ class MorsoEditor : public juce::AudioProcessorEditor, private juce::Timer
 public:
     explicit MorsoEditor (MorsoProcessor&);
     ~MorsoEditor() override;
-    void paint (juce::Graphics&) override;
+    void paint (juce::Graphics& g) override { g.fillAll (juce::Colour (0xff0b0b0b)); }
     void resized() override;
     void exportTo (const juce::File&);
-    Stage stage;
-    juce::String status;
+    Stage stage; Controls controls;
 private:
     void timerCallback() override;
-    void paintLogo (juce::Graphics&);
     void recClicked();
-    MorsoProcessor& proc; Look look; Controls controls;
-    struct Btn : juce::Button { Btn() : Button ({}) {} void paintButton (juce::Graphics&, bool, bool) override; juce::Colour bg, fg; bool dot = false; } rec, full, report;
+    void chooseSize();
+    void say (const juce::String& t, int ms = 8000) { note = t; noteUntil = juce::Time::getMillisecondCounter() + (juce::uint32) ms; }
+    void savePng (const juce::Image&);
+    static constexpr int W = 1280, H = 860; float k = 1;
+    MorsoProcessor& proc; juce::LookAndFeel_V4 look;
     std::unique_ptr<juce::FileChooser> chooser; juce::TooltipWindow tips { this };
-    juce::Rectangle<int> well, head; float pulse = 0; bool onlyStage = false; int fmt = -1; juce::uint32 statusUntil = 0;
+    juce::String note, stillName; juce::uint32 noteUntil = 0, reviewAt = 0; bool wasReview = false, wasRunning = false;
 };

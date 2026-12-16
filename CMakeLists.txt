@@ -29,7 +29,7 @@ juce_add_plugin(Morso
   MICROPHONE_PERMISSION_ENABLED TRUE MICROPHONE_PERMISSION_TEXT "Morso usa l'ingresso audio per muovere le forme."
   COPY_PLUGIN_AFTER_BUILD FALSE)
 
-file(GLOB MORSO_DATA CONFIGURE_DEPENDS shaders/*.glsl assets/*.ttf core.json)
+file(GLOB MORSO_DATA CONFIGURE_DEPENDS shaders/*.glsl assets/*.ttf assets/*.jpg core.json)
 juce_add_binary_data(MorsoData SOURCES ${MORSO_DATA})
 
 set(SRC Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/Renderer.cpp)

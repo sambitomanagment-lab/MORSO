@@ -19,12 +19,12 @@ float bar(float x,float w,float s){ return smoothstep(w+s,w-s,abs(x)); }
 
 // Studio: un softbox sopra, due strisce colorate ai lati, un controluce. r = ruvidita'.
 vec3 env(vec3 d,float r){
-  d.xz*=rot(uLight); float s=.09+r*.9; vec3 bg=uC[0];
-  vec3 c=bg*(.55+.45*d.y)+(uC[1]*(.5-.5*d.x)+uC[2]*(.5+.5*d.x))*.035;
+  d.xz*=rot(uLight); float s=.014+r*.9; vec3 bg=uC[0];
+  vec3 c=bg*(.55+.45*d.y)+(uC[1]*(.5-.5*d.x)+uC[2]*(.5+.5*d.x))*.016;
   float e=1./(1.+r*2.2);
-  if(d.y>.02){ vec2 q=d.xz/d.y-vec2(.25,.35); c+=uC[3]*(3.4*e)*bar(q.x,.95,s)*bar(q.y,.55,s)*(.55+.45*smoothstep(-1.,1.,q.x))*smoothstep(.02,.2,d.y); }
-  if(d.x<-.02){ vec2 q=d.yz/-d.x; c+=uC[2]*(4.2*e)*bar(q.y-.25,.3,s)*bar(q.x-.1,1.7,s*1.5)*(.6+.4*smoothstep(-1.5,1.5,q.x))*smoothstep(.02,.2,-d.x); }
-  if(d.x>.02){ vec2 q=d.yz/d.x; c+=uC[1]*(3.6*e)*bar(q.y+.15,.42,s)*bar(q.x+.15,1.3,s*1.5)*smoothstep(.02,.2,d.x); }
+  if(d.y>.02){ vec2 q=d.xz/d.y-vec2(.25,.35); c+=uC[3]*(3.4*e)*bar(q.x,.95,s)*bar(q.y,.55,s)*(.55+.45*smoothstep(-1.,1.,q.x))*smoothstep(.02,.07,d.y); }
+  if(d.x<-.02){ vec2 q=d.yz/-d.x; c+=uC[2]*(4.2*e)*bar(q.y-.25,.3,s)*bar(q.x-.1,1.7,s*1.5)*(.6+.4*smoothstep(-1.5,1.5,q.x))*smoothstep(.02,.07,-d.x); }
+  if(d.x>.02){ vec2 q=d.yz/d.x; c+=uC[1]*(3.6*e)*bar(q.y+.15,.42,s)*bar(q.x+.15,1.3,s*1.5)*smoothstep(.02,.07,d.x); }
   if(d.z<-.02){ vec2 q=d.xy/-d.z; c+=mix(uC[2],uC[3],.5)*(1.6*e)*bar(q.y-.95,.12,s)*bar(q.x,1.6,s); }
   c*=1.-.85*bar(d.y+.28,.1,.06+r*.5)*smoothstep(.3,.8,lum(bg));   // bandiera nera per il set bianco
   return c;

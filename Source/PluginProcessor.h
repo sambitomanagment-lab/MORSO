@@ -25,6 +25,7 @@ public:
     void getStateInformation (juce::MemoryBlock&) override;
     void setStateInformation (const void*, int) override;
 
+    void applyScene (const Scene&);            // scrive solo i parametri che cambiano
     Scene scene() const;                       // legge i parametri correnti, da qualsiasi thread
     void latest (float* dest) const;           // ultimi Analyzer::N campioni mono
     double analysisRate() const { return rate.load(); }
@@ -37,6 +38,12 @@ public:
     struct Snap { juce::int64 pos; Scene s; };
     std::atomic<Rec> rec { Rec::idle };
     std::atomic<juce::int64> recSamples { 0 };
+    // tempo della DAW, per la striscia del brano: -1 se non lo comunica
+    std::atomic<double> hostTime { -1 }; std::atomic<bool> hostPlaying { false };
+    // Rivedi: riascolta la ripresa con i suoi movimenti. Solo qui il suono in uscita viene sostituito, su richiesta.
+    void startReview(); void stopReview() { reviewing = false; }
+    std::atomic<bool> reviewing { false }; std::atomic<juce::int64> reviewPos { 0 };
+    Scene shown() const;                       // la scena da mostrare: quella viva o quella della ripresa
     void startRec();
     void stopRec();
     void clearRec();
@@ -60,6 +67,6 @@ private:
 
     juce::TimeSliceThread ioThread { "Morso rec" };
     std::unique_ptr<juce::AudioFormatWriter::ThreadedWriter> writer;
-    juce::SpinLock writerLock;
+    juce::SpinLock writerLock, reviewLock; juce::AudioBuffer<float> reviewBuf;
     bool armedNeedsPlay = false;
 };

@@ -7,7 +7,7 @@ void main(){
   mat2 m=rot(uT*.05); ro.xz*=m; rd.xz*=m; vec3 bg=backdrop(u*.8)+env(rd,.5)*.0, c=bg;
   if(rd.y<-.015){
     float t=traceField(ro,rd,max((.7-ro.y)/rd.y,.2),min((-.8-ro.y)/rd.y,16.),.6);
-    vec3 p=ro+rd*t, n=fieldNormalFp(p.xz,.07+.006*t,px()*t/max(-rd.y,.12)); float fr=gRough; n=normalize(mix(n,vec3(0,1,0),smoothstep(6.,15.,t)*.8));
+    vec3 p=ro+rd*t, n=fieldNormalFp(p.xz,.07+.006*t,px()*t/max(-rd.y,.12)); float fr=gRough*2.4; n=normalize(mix(n,vec3(0,1,0),smoothstep(6.,15.,t)*.8));
     vec3 r=reflect(rd,n); r.y=abs(r.y); float y=p.y, f=pow(1.-clamp(dot(-rd,n),0.,1.),5.);
     vec3 e=env(r,(uMat==5?.4:.02)+fr);
     if(uMat==2||uMat==4){ vec3 d=refract(rd,n,.75); vec2 q=p.xz+d.xz*(1.1/max(-d.y,.2));          // fondo con caustiche

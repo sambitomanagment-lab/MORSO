@@ -1,7 +1,7 @@
 [Setup]
 AppId={{6E1B1F0C-5B0B-4E0E-9A43-3D1C7A0E90B1}
 AppName=MORSO
-AppVersion=0.9.0 beta 1
+AppVersion=0.9.0 beta 3
 AppPublisher=MORSO
 DefaultDirName={autopf}\MORSO
 DisableDirPage=yes
@@ -11,7 +11,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=admin
 OutputDir=..\dist
-OutputBaseFilename=MORSO-0.9.0-beta1-Windows
+OutputBaseFilename=MORSO-0.9.0-beta3-Windows
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
