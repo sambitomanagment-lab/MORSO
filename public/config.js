@@ -9,7 +9,7 @@ window.MORSO_CONFIG = {
   // Email di contatto mostrata in fondo al sito. Vuota = non compare.
   contatto: "morso.visualizer@gmail.com",
   // Nome utente Instagram senza @, per esempio "morso.visualizer". Vuoto = non compare.
-  instagram: "",
+  instagram: "morso.vst",
   // Durata massima dei video registrati nella prova gratuita, in secondi.
   secondiProva: 10
 };
