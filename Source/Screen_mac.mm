@@ -1,12 +1,13 @@
 #define GL_SILENCE_DEPRECATION 1
+// prima JUCE: porta i suoi tipi OpenGL e non vuole trovare quelli di Apple
+#include "Screen.h"
+#include <juce_gui_extra/juce_gui_extra.h>
 #import <Cocoa/Cocoa.h>
 #import <QuartzCore/QuartzCore.h>
 #import <IOSurface/IOSurface.h>
 #import <CoreVideo/CoreVideo.h>
 #import <OpenGL/OpenGL.h>
 #import <OpenGL/CGLIOSurface.h>
-#include "Screen.h"
-#include <juce_gui_extra/juce_gui_extra.h>
 
 // nome legato alla versione: due MORSO diversi nella stessa DAW non devono scambiarsi la classe
 @interface MorsoLayerView_b4 : NSView
