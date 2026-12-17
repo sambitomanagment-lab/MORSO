@@ -289,44 +289,69 @@ void Stage::startExport (const File& f, int w, int h, int fps, int sub)
 
 void Stage::stepExport()
 {
-    const auto until = Time::getMillisecondCounterHiRes() + 60;
+    const auto until = Time::getMillisecondCounterHiRes() + 120;
     do
     {
         if (cancel) { finishExport (false, "Esportazione annullata"); return; }
         auto& j = *job;
-        if (j.frame == 0) ren.resetSim (4);
-        ren.temporal = j.sub == 1;
-        // ogni fotogramma e' la media di piu' istanti con campionamento spostato: motion blur e bordi puliti
-        j.sum.assign ((size_t) j.w * (size_t) j.h * 3, 0);         for (int k = 0; k < j.sub; ++k)
+        if (j.pool == nullptr)
         {
-            // otturatore a 180 gradi: gli istanti coprono meta' fotogramma, il resto si recupera al giro dopo
-            const double ta = ((double) j.frame + .5 * k / j.sub) / j.fps;
-            const float dt = (float) ((k == 0 ? (j.sub > 1 ? .5 + .5 / j.sub : 1.) : .5 / j.sub) / j.fps);
-            while (j.si + 1 < j.snaps.size() && (double) j.snaps[j.si + 1].pos <= ta * j.rate) ++j.si;
-            const auto& s = j.snaps[j.si].s; const int end = (int) (ta * j.monoRate);
-            for (int i = 0; i < Analyzer::N; ++i) { const int q = end - Analyzer::N + i; win[(size_t) i] = q >= 0 && q < (int) j.mono.size() ? j.mono[(size_t) q] : 0.f; }
-            j.an->process (win.data(), dt, s.gain);
-            for (size_t i = 0; i < 4; ++i) j.dyn[i].step (*j.an, s.p[i], dt);
-            static constexpr float jit[4][2] { { -.125f, -.375f }, { .375f, -.125f }, { -.375f, .125f }, { .125f, .375f } };
-            ren.jitter[0] = j.sub > 1 ? jit[k % 4][0] : 0; ren.jitter[1] = j.sub > 1 ? jit[k % 4][1] : 0;
-            auto* px = ren.renderToPixels (s, j.dyn, 4, j.w, j.h, (double) j.frame / j.fps); auto* acc = j.sum.data();
-            for (size_t i = 0, n = (size_t) j.w * (size_t) j.h; i < n; ++i, px += 4, acc += 3) { acc[0] += px[0]; acc[1] += px[1]; acc[2] += px[2]; }
+            const int n = jlimit (1, 8, SystemStats::getNumCpus() - 1);
+            j.pool = std::make_unique<ThreadPool> (ThreadPoolOptions{}.withThreadName ("Morso JPEG").withNumberOfThreads (n));
         }
-        ren.jitter[0] = ren.jitter[1] = 0; ren.temporal = true;
-        if (j.img.isNull()) j.img = Image (Image::RGB, j.w, j.h, false, SoftwareImageType());
+        if (j.frame < j.frames)
         {
-            Image::BitmapData d (j.img, Image::BitmapData::writeOnly); const auto n = (uint32) j.sub;
-            for (int y = 0; y < j.h; ++y)
+            if (j.frame == 0) { ren.resetSim (4); ren.dropPending(); }
+            ren.temporal = j.sub == 1;
+            ren.beginFrame (j.w, j.h);
+            // ogni fotogramma e' la media di piu' istanti con campionamento spostato: motion blur e bordi puliti
+            for (int k = 0; k < j.sub; ++k)
             {
-                auto* s = j.sum.data() + (size_t) (j.h - 1 - y) * (size_t) j.w * 3; auto* l = d.getLinePointer (y);
-                for (int x = 0; x < j.w; ++x, s += 3, l += d.pixelStride) ((PixelRGB*) l)->setARGB (255, (uint8) ((s[0] + n / 2) / n), (uint8) ((s[1] + n / 2) / n), (uint8) ((s[2] + n / 2) / n));
+                // otturatore a 180 gradi: gli istanti coprono meta' fotogramma, il resto si recupera al giro dopo
+                const double ta = ((double) j.frame + .5 * k / j.sub) / j.fps;
+                const float dt = (float) ((k == 0 ? (j.sub > 1 ? .5 + .5 / j.sub : 1.) : .5 / j.sub) / j.fps);
+                while (j.si + 1 < j.snaps.size() && (double) j.snaps[j.si + 1].pos <= ta * j.rate) ++j.si;
+                const auto& s = j.snaps[j.si].s; const int end = (int) (ta * j.monoRate);
+                for (int i = 0; i < Analyzer::N; ++i) { const int q = end - Analyzer::N + i; win[(size_t) i] = q >= 0 && q < (int) j.mono.size() ? j.mono[(size_t) q] : 0.f; }
+                j.an->process (win.data(), dt, s.gain);
+                for (size_t i = 0; i < 4; ++i) j.dyn[i].step (*j.an, s.p[i], dt);
+                static constexpr float jit4[4][2] { { -.125f, -.375f }, { .375f, -.125f }, { -.375f, .125f }, { .125f, .375f } };
+                static constexpr float jit2[2][2] { { -.25f, -.25f }, { .25f, .25f } };
+                const float* o = j.sub == 2 ? jit2[k] : jit4[k % 4];
+                ren.jitter[0] = j.sub > 1 ? o[0] : 0; ren.jitter[1] = j.sub > 1 ? o[1] : 0;
+                ren.addSubframe (s, j.dyn, 4, j.w, j.h, (double) j.frame / j.fps, 1.f / (float) j.sub);
             }
+            ren.jitter[0] = ren.jitter[1] = 0; ren.temporal = true;
+            ren.endFrame(); ++j.frame;
         }
-        const int a = (int) ((int64) j.frame * (int64) j.rate / j.fps), b = (int) ((int64) (j.frame + 1) * (int64) j.rate / j.fps);
-        j.mov->add (j.img, j.audio, a, b - a);
-        if (! j.mov->ok()) { finishExport (false, "Disco pieno o cartella non scrivibile"); return; }
-        prog = (float) ++j.frame / (float) j.frames;
-        if (j.frame >= j.frames) { const bool ok = j.mov->finish(); finishExport (ok, ok ? String() : String ("Errore in scrittura")); return; }
+        // i pixel letti vanno ai thread che comprimono, i JPEG pronti si scrivono in ordine
+        for (;;)
+        {
+            std::vector<uint8> buf; { const ScopedLock l (j.spareLock); if (! j.spare.empty()) { buf = std::move (j.spare.back()); j.spare.pop_back(); } }
+            if (! ren.takePixels (buf, j.frame >= j.frames)) { const ScopedLock l (j.spareLock); j.spare.push_back (std::move (buf)); break; }
+            auto e = std::make_shared<Job::Enc>(); e->px = std::move (buf); e->frame = j.read++;
+            j.queue.push_back (e);
+            j.pool->addJob ([e, w = j.w, h = j.h]
+            {
+                Image im (Image::RGB, w, h, false, SoftwareImageType());
+                {
+                    Image::BitmapData d (im, Image::BitmapData::writeOnly); const uint8* s = e->px.data();
+                    for (int y = 0; y < h; ++y) { auto* l = d.getLinePointer (y); for (int x = 0; x < w; ++x, s += 4, l += d.pixelStride) ((PixelRGB*) l)->setARGB (255, s[2], s[1], s[0]); }
+                }
+                e->jpeg = MovWriter::encode (im); e->done.signal();
+            });
+        }
+        const size_t most = (size_t) j.pool->getNumThreads() + 2;
+        while (! j.queue.empty() && (j.queue.front()->done.wait (0) || j.queue.size() > most || j.frame >= j.frames))
+        {
+            auto e = j.queue.front(); e->done.wait (-1); j.queue.pop_front();
+            const int a = (int) ((int64) e->frame * (int64) j.rate / j.fps), b = (int) ((int64) (e->frame + 1) * (int64) j.rate / j.fps);
+            j.mov->addEncoded (e->jpeg, j.audio, a, b - a); ++j.written;
+            { const ScopedLock l (j.spareLock); j.spare.push_back (std::move (e->px)); }
+            if (! j.mov->ok()) { finishExport (false, "Disco pieno o cartella non scrivibile"); return; }
+        }
+        prog = (float) j.written / (float) j.frames;
+        if (j.written >= j.frames) { const bool ok = j.mov->finish(); finishExport (ok, ok ? String() : String ("Errore in scrittura")); return; }
     }
     while (Time::getMillisecondCounterHiRes() < until);
     compose (proc.scene(), 0, true, ren.lastTexture());   // il fotogramma appena esportato, al posto del video dal vivo
@@ -335,7 +360,7 @@ void Stage::stepExport()
 void Stage::finishExport (bool ok, const String& why)
 {
     std::unique_ptr<Job> j; { const ScopedLock l (jobLock); j = std::move (job); }
-    const auto f = j->file; j.reset(); if (! ok) f.deleteFile();
+    const auto f = j->file; if (j->pool != nullptr) j->pool->removeAllJobs (true, 10000); ren.dropPending(); j.reset(); if (! ok) f.deleteFile();
     busy = false; last = Time::getMillisecondCounterHiRes();
     MessageManager::callAsync ([p = Component::SafePointer<Stage> (this), ok, f, why] { if (p != nullptr && p->onExportDone) p->onExportDone (ok, f, why); });
 }
@@ -529,8 +554,10 @@ void MorsoEditor::recClicked()
 
 void MorsoEditor::exportTo (const File& f)
 {
-    auto a = Core::json()["formats"][proc.choice ("fmt")]; const int m = proc.choice ("res") == 1 ? 2 : 1;
-    stage.startExport (f, (int) a[1] * m, (int) a[2] * m, 30 << proc.choice ("fps"), proc.choice ("rq") == 1 ? 8 : 1);
+    auto a = Core::json()["formats"][proc.choice ("fmt")]; const int m = proc.choice ("res") == 1 ? 2 : 1, fc = proc.choice ("fps");
+    // Cinema: a 30 fps otto istanti per fotogramma; sopra, gli istanti per secondo restano tanti e in 4K i pixel piccoli bastano in due
+    const int sub = proc.choice ("rq") != 1 ? 1 : fc == 0 ? 8 : m == 2 && fc == 2 ? 2 : 4;
+    stage.startExport (f, (int) a[1] * m, (int) a[2] * m, 30 << proc.choice ("fps"), sub);
 }
 
 void MorsoEditor::timerCallback()

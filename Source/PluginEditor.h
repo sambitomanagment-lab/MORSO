@@ -2,6 +2,7 @@
 #include "PluginProcessor.h"
 #include "Imprint.h"
 #include "MovWriter.h"
+#include <deque>
 #include "Screen.h"
 
 #ifndef MORSO_VERSION
@@ -52,7 +53,11 @@ private:
     {
         juce::File file; int w, h, fps, sub = 1, frame = 0, frames = 0; double rate = 48000; juce::AudioBuffer<float> audio; std::vector<float> mono;
         double monoRate = 48000; std::vector<MorsoProcessor::Snap> snaps; size_t si = 0;
-        std::unique_ptr<MovWriter> mov; std::unique_ptr<Analyzer> an; std::array<PanelDyn, 4> dyn; juce::Image img; std::vector<juce::uint32> sum;
+        std::unique_ptr<MovWriter> mov; std::unique_ptr<Analyzer> an; std::array<PanelDyn, 4> dyn;
+        // i JPEG si comprimono in parallelo e si scrivono in ordine
+        struct Enc { juce::WaitableEvent done { true }; juce::MemoryBlock jpeg; std::vector<juce::uint8> px; int frame = 0; };
+        int read = 0, written = 0; std::deque<std::shared_ptr<Enc>> queue; std::vector<std::vector<juce::uint8>> spare; juce::CriticalSection spareLock;
+        std::unique_ptr<juce::ThreadPool> pool;
     };
     struct Look { Scene s; bool valid = false; };
     struct Label { unsigned int tex = 0; int w = 0, h = 0; juce::String text; };

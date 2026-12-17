@@ -1,4 +1,4 @@
-MORSO 0.9.0 beta 6
+MORSO 0.9.0 beta 7
 
 Trasforma l'audio in liquidi 3D. Si mette come effetto su un canale o sul master: il suono non cambia.
 
@@ -14,6 +14,13 @@ Windows (10 o 11, 64 bit)
 2. Installa e riavvia la DAW.
 
 Se non compare, fai cercare di nuovo i plugin alla DAW.
+
+NOVITA DELLA BETA 7
+
+- Esportazione molto piu' veloce, soprattutto in 4K e a 60 o 120 fps.
+- Il video si comprime su tutti i core del computer mentre la scheda video disegna il fotogramma dopo.
+- In Cinema a 60 e 120 fps ogni fotogramma usa meno istanti, ma la scia per secondo resta la stessa. A 30 fps non cambia nulla.
+- Con Cinema spento il video esce identico alla beta 6, solo prima.
 
 NOVITA DELLA BETA 6
 

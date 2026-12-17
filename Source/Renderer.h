@@ -22,6 +22,12 @@ public:
     void blitLast (int w, int h, unsigned int target);   // ricopia l'ultimo renderToPixels
     float jitter[2] { 0, 0 };       // usato solo se temporal e' falso
     bool temporal = true;           // ricostruzione temporale: dal vivo e nell'export veloce
+    // export: la media dei sottofotogrammi si fa sulla GPU e la lettura non ferma il disegno
+    void beginFrame (int w, int h);
+    void addSubframe (const Scene&, Dyns&, int simSlot, int w, int h, double time, float weight);
+    void endFrame();                                            // chiude a 8 bit, capovolto, e avvia la lettura
+    bool takePixels (std::vector<juce::uint8>& dst, bool drain); // BGRA dall'alto in basso, appena pronto
+    void dropPending() { pboHead = pboUsed = 0; }
     unsigned int lastTexture() const { return out.id; }   // l'ultimo renderToPixels, per mostrarlo
     int numModules() const { return ids.size(); }
 
@@ -50,4 +56,6 @@ private:
     unsigned int vao = 0, vs = 0, fb = 0, outFb = 0;
     juce::StringArray ids, simIds;
     std::vector<juce::uint8> pixels;
+    Tex acc, pack; unsigned int accFb = 0, packFb = 0, pbo[3] { 0, 0, 0 }, copyProg = 0; int pboHead = 0, pboUsed = 0, copyT = -1, copyF = -1, copyA = -1;
+    void copyPass (unsigned int src, int w, int h, bool flip, float alphaOne);
 };

@@ -11,7 +11,7 @@ struct App : juce::JUCEApplication, juce::Timer
 {
     const juce::String getApplicationName() override { return "MorsoTest"; }
     const juce::String getApplicationVersion() override { return "1"; }
-    Head head; std::unique_ptr<MorsoProcessor> p; std::unique_ptr<MorsoEditor> e; juce::AudioBuffer<float> a; int pos = 0, phase = 0, tick = 0; double sr = 44100; juce::File out; float maxDiff = 0; bool inside = false, args2 = false, asked = false; double secs = 5;
+    Head head; std::unique_ptr<MorsoProcessor> p; std::unique_ptr<MorsoEditor> e; juce::AudioBuffer<float> a; int pos = 0, phase = 0, tick = 0; double sr = 44100; juce::File out; float maxDiff = 0; bool inside = false, args2 = false, asked = false; double secs = 5, t0ex = 0;
     void initialise (const juce::String&) override
     {
         auto args = getCommandLineParameterArray(); juce::AudioFormatManager fm; fm.registerBasicFormats();
@@ -48,7 +48,7 @@ struct App : juce::JUCEApplication, juce::Timer
         if (phase == 0)
         {
             for (int b = 0; b < 2; ++b) { juce::AudioBuffer<float> x (2, 512); juce::MidiBuffer m; for (int c = 0; c < 2; ++c) x.copyFrom (c, 0, a, c, pos, 512); head.t = pos / sr; p->processBlock (x, m); for (int c = 0; c < 2; ++c) for (int i = 0; i < 512; ++i) maxDiff = std::max (maxDiff, std::abs (x.getSample (c, i) - a.getSample (c, pos + i))); pos += 512; }
-            if (pos > 132300) p->set ("p1_pal", 2);                       // automazione a 3 secondi
+            if (pos > 132300 && ! getenv ("NOAUTO")) p->set ("p1_pal", 2);                       // automazione a 3 secondi
             if (args2 && pos > a.getNumSamples() - 2048) pos = 0;   // "tieni": solo finestra, per le schermate
             if (! args2 && pos > sr * secs) { p->stopRec(); phase = 1; std::cout << e->stage.diagnostics() << "\naudio diff " << maxDiff << " rec " << p->recSamples << " snaps " << p->snaps.size() << " err[" << e->stage.error() << "]\n"; }
         }
@@ -59,7 +59,7 @@ struct App : juce::JUCEApplication, juce::Timer
             e->stage.onStill = [this, keep] (juce::Image im) { keep ("fotogramma.png") (im); e->stage.onStill = keep ("copertina.png"); e->stage.askCover(); }; e->stage.askStill (1920, 1080);
             MorsoProcessor q; juce::XmlElement x ("Morso"); auto* c = x.createNewChildElement ("PARAM"); c->setAttribute ("id", "p1_pal"); c->setAttribute ("value", 7); juce::MemoryBlock m; juce::AudioProcessor::copyXmlToBinary (x, m); q.setStateInformation (m.getData(), (int) m.getSize()); std::cout << "beta 2 Bianco -> " << Core::names ("palettes")[q.choice ("p1_pal")] << "\n";
         }
-        else if (phase == 1 && ++tick > 260) { auto prev = e->stage.onExportDone; e->stage.onExportDone = [this] (bool ok, juce::File f, juce::String w) { std::cout << "export " << ok << " " << f.getSize() << " " << w << "\n"; phase = 3; tick = 0; }; e->exportTo (out); phase = 2; }
+        else if (phase == 1 && ++tick > 260) { auto prev = e->stage.onExportDone; e->stage.onExportDone = [this] (bool ok, juce::File f, juce::String w) { std::cout << "tempo " << (juce::Time::getMillisecondCounterHiRes() - t0ex) / 1000 << " s\n" << "export " << ok << " " << f.getSize() << " " << w << "\n"; phase = 3; tick = 0; }; t0ex = juce::Time::getMillisecondCounterHiRes(); e->exportTo (out); phase = 2; }
         else if (phase == 3 && ++tick > 100) quit();
     }
     void shutdown() override { stopTimer(); e.reset(); p.reset(); }

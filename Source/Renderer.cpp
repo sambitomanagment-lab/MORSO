@@ -51,6 +51,14 @@ juce::String Renderer::init()
     vs = compile (GL_VERTEX_SHADER, juce::String (prelude)
         + "void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}", err);
     if (err.isNotEmpty()) return err;
+    {
+        auto fs = compile (GL_FRAGMENT_SHADER, juce::String (prelude) + "uniform sampler2D uT;uniform int uF;uniform float uA;out vec4 o;"
+            "void main(){ivec2 s=textureSize(uT,0);ivec2 p=ivec2(gl_FragCoord.xy);if(uF==1)p.y=s.y-1-p.y;vec4 c=texelFetch(uT,p,0);o=vec4(c.rgb,mix(c.a,1.,uA));}", err);
+        if (err.isNotEmpty()) return "copy: " + err;
+        copyProg = glCreateProgram(); glAttachShader (copyProg, vs); glAttachShader (copyProg, fs); glBindFragDataLocation (copyProg, 0, "o"); glLinkProgram (copyProg); glDeleteShader (fs);
+        copyT = glGetUniformLocation (copyProg, "uT"); copyF = glGetUniformLocation (copyProg, "uF"); copyA = glGetUniformLocation (copyProg, "uA");
+        glGenFramebuffers (1, &accFb); glGenFramebuffers (1, &packFb); glGenTextures (1, &acc.id); glGenTextures (1, &pack.id); glGenBuffers (3, pbo);
+    }
     ids = Core::names ("modules");
     for (auto& id : ids) if (err = build (id); err.isNotEmpty()) return err;
     simIds = Core::names ("sim");
@@ -75,6 +83,8 @@ void Renderer::release()
     hists.clear(); frames.clear();
     for (auto& t : tex) { glDeleteTextures (1, &t.id); t = {}; }
     glDeleteTextures (1, &out.id); out = {};
+    glDeleteProgram (copyProg); copyProg = 0; glDeleteFramebuffers (1, &accFb); glDeleteFramebuffers (1, &packFb); accFb = packFb = 0;
+    glDeleteTextures (1, &acc.id); glDeleteTextures (1, &pack.id); acc = {}; pack = {}; glDeleteBuffers (3, pbo); pbo[0] = pbo[1] = pbo[2] = 0; pboHead = pboUsed = 0;
     glDeleteShader (vs); glDeleteFramebuffers (1, &fb); glDeleteFramebuffers (1, &outFb); glDeleteVertexArrays (1, &vao);
 }
 
@@ -306,6 +316,66 @@ const juce::uint8* Renderer::renderToPixels (const Scene& S, Dyns& dyn, int simS
     glPixelStorei (GL_PACK_ALIGNMENT, 1);
     glReadPixels (0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
     return pixels.data();
+}
+
+static void sizeTarget (unsigned int fbo, unsigned int id, int w, int h, GLenum fmt, GLenum type)
+{
+    glActiveTexture (GL_TEXTURE0); glBindTexture (GL_TEXTURE_2D, id);
+    glTexImage2D (GL_TEXTURE_2D, 0, (GLint) (fmt == GL_HALF_FLOAT ? GL_RGBA16F : GL_RGBA8), w, h, 0, GL_RGBA, type, nullptr);
+    glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glBindFramebuffer (GL_FRAMEBUFFER, fbo); glFramebufferTexture2D (GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, id, 0);
+}
+
+void Renderer::copyPass (unsigned int src, int w, int h, bool flip, float alphaOne)
+{
+    glViewport (0, 0, w, h); glUseProgram (copyProg); glBindVertexArray (vao);
+    glActiveTexture (GL_TEXTURE0); glBindTexture (GL_TEXTURE_2D, src); glUniform1i (copyT, 0); glUniform1i (copyF, flip ? 1 : 0); glUniform1f (copyA, alphaOne);
+    glDrawArrays (GL_TRIANGLES, 0, 3);
+    glBindTexture (GL_TEXTURE_2D, 0); glUseProgram (0); glBindVertexArray (0);
+}
+
+void Renderer::beginFrame (int w, int h)
+{
+    if (acc.w != w || acc.h != h) { acc.w = w; acc.h = h; sizeTarget (accFb, acc.id, w, h, GL_HALF_FLOAT, GL_HALF_FLOAT); }
+    glBindFramebuffer (GL_FRAMEBUFFER, accFb); glViewport (0, 0, w, h); glClearColor (0, 0, 0, 0); glClear (GL_COLOR_BUFFER_BIT);
+}
+
+// ogni sottofotogramma passa dagli 8 bit come prima, poi si somma col suo peso: stesso risultato della media sul processore
+void Renderer::addSubframe (const Scene& S, Dyns& dyn, int simSlot, int w, int h, double time, float weight)
+{
+    if (out.w != w || out.h != h) { out.w = w; out.h = h; sizeTarget (outFb, out.id, w, h, GL_UNSIGNED_BYTE, GL_UNSIGNED_BYTE); glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); }
+    render (S, dyn, simSlot, w, h, 1.f, time, outFb);
+    glBindFramebuffer (GL_FRAMEBUFFER, accFb);
+    glEnable (GL_BLEND); glBlendEquation (GL_FUNC_ADD); glBlendColor (0, 0, 0, weight); glBlendFunc (GL_CONSTANT_ALPHA, GL_ONE);
+    copyPass (out.id, w, h, false, 0.f);
+    glDisable (GL_BLEND);
+}
+
+void Renderer::endFrame()
+{
+    const int w = acc.w, h = acc.h; const auto bytes = (GLsizeiptr) w * h * 4;
+    if (pack.w != w || pack.h != h)
+    {
+        pack.w = w; pack.h = h; sizeTarget (packFb, pack.id, w, h, GL_UNSIGNED_BYTE, GL_UNSIGNED_BYTE); pboHead = pboUsed = 0;
+        for (auto b : pbo) { glBindBuffer (GL_PIXEL_PACK_BUFFER, b); glBufferData (GL_PIXEL_PACK_BUFFER, bytes, nullptr, GL_STREAM_READ); }
+        glBindBuffer (GL_PIXEL_PACK_BUFFER, 0);
+    }
+    glBindFramebuffer (GL_FRAMEBUFFER, packFb); copyPass (acc.id, w, h, true, 1.f);
+    if (pboUsed == 3) return;   // non succede: chi chiama legge prima di riempire
+    glBindBuffer (GL_PIXEL_PACK_BUFFER, pbo[(pboHead + pboUsed) % 3]); glPixelStorei (GL_PACK_ALIGNMENT, 4);
+    glReadPixels (0, 0, w, h, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, nullptr);
+    glBindBuffer (GL_PIXEL_PACK_BUFFER, 0); ++pboUsed;
+}
+
+bool Renderer::takePixels (std::vector<juce::uint8>& dst, bool drain)
+{
+    if (pboUsed == 0 || (pboUsed < 2 && ! drain)) return false;
+    const auto bytes = (size_t) pack.w * (size_t) pack.h * 4; dst.resize (bytes);
+    glBindBuffer (GL_PIXEL_PACK_BUFFER, pbo[pboHead]);
+    if (auto* p = glMapBufferRange (GL_PIXEL_PACK_BUFFER, 0, (GLsizeiptr) bytes, GL_MAP_READ_BIT)) { std::memcpy (dst.data(), p, bytes); glUnmapBuffer (GL_PIXEL_PACK_BUFFER); }
+    else std::fill (dst.begin(), dst.end(), (juce::uint8) 0);
+    glBindBuffer (GL_PIXEL_PACK_BUFFER, 0); pboHead = (pboHead + 1) % 3; --pboUsed;
+    return true;
 }
 
 void Renderer::blitLast (int w, int h, unsigned int target)

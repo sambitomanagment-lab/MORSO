@@ -17,11 +17,18 @@ public:
     }
     bool ok() const { return out.openedOk() && good; }
 
-    void add (const juce::Image& img, const juce::AudioBuffer<float>& a, int start, int n)
+    static juce::MemoryBlock encode (const juce::Image& img)   // si puo' chiamare da piu' thread insieme
     {
         juce::MemoryOutputStream m; juce::JPEGImageFormat j; j.setQuality (.95f); j.writeImageToStream (img, m);
-        vOff.push_back (out.getPosition()); vSize.push_back ((juce::uint32) m.getDataSize());
-        good = good && out.write (m.getData(), m.getDataSize());
+        return m.getMemoryBlock();
+    }
+
+    void add (const juce::Image& img, const juce::AudioBuffer<float>& a, int start, int n) { addEncoded (encode (img), a, start, n); }
+
+    void addEncoded (const juce::MemoryBlock& jpeg, const juce::AudioBuffer<float>& a, int start, int n)
+    {
+        vOff.push_back (out.getPosition()); vSize.push_back ((juce::uint32) jpeg.getSize());
+        good = good && out.write (jpeg.getData(), jpeg.getSize());
         pcm.clear();
         for (int i = 0; i < n; ++i) for (int c = 0; c < 2; ++c)
         {
