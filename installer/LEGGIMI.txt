@@ -18,7 +18,7 @@ Se non compare, fai cercare di nuovo i plugin alla DAW.
 NOVITA DELLA BETA 6
 
 - Molto piu' reattivo: ora si muove anche con rullanti e hi-hat, non solo con la cassa.
-- Intensita': stessa corsa, effetto circa doppio. In alto il colpo esplode, e fra un colpo e l'altro la forma torna giu'.
+- Intensita': stessa corsa, effetto circa doppio. In alto il colpo esplode, fra un colpo e l'altro la forma torna giu', e le forme isolate sterzano a ogni colpo.
 - Densita': in basso scattante e molleggiata, in alto densa e lenta.
 - I progetti gia' salvati si aprono uguali, ma si muovono di piu'. Se e' troppo, abbassa Intensita'.
 

@@ -1,4 +1,4 @@
-vec3 turn(vec3 p){ p.yz*=rot(.95+.28*sin(uT*.31)); p.xz*=rot(uT*.2); return p; }
+vec3 turn(vec3 p){ p.yz*=rot(.95+.28*sin(uT*.31)); p.xz*=rot(uT*.2+uGira); return p; }
 float map(vec3 p){
   p=turn(p); float a=atan(p.z,p.x), s=.75*sspec(.04+.3*abs(sin(a*.5+uT*.1)));
   p.y+=.16*sin(a*2.+uT*.9)*(1.+uB.y);

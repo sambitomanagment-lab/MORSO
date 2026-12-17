@@ -1,6 +1,6 @@
 // Ferrofluido: una massa liscia dove i magneti, muovendosi, tirano su foreste di aculei
 const float N=420., PHI=1.61803399;
-vec3 turn(vec3 p){ p.xz*=rot(uT*.16); p.yz*=rot(.35*sin(uT*.21)); return p; }
+vec3 turn(vec3 p){ p.xz*=rot(uT*.16+uGira); p.yz*=rot(.35*sin(uT*.21)); return p; }
 float field(vec3 n){
   vec3 a=normalize(vec3(sin(uT*.47),.8*sin(uT*.39+1.),cos(uT*.47))), b=normalize(vec3(cos(uT*.33+2.),.9*cos(uT*.41),sin(uT*.36+2.))), c=normalize(vec3(sin(uT*.29+4.),-.7+.5*sin(uT*.5),cos(uT*.31+4.)));
   return (.25+1.1*uB.x+.7*max(uSpr,0.))*smoothstep(.25,.98,dot(n,a))+(.2+1.1*uB.y)*smoothstep(.35,.98,dot(n,b))+(.15+1.2*uB.z+.4*uHit)*smoothstep(.45,.98,dot(n,c));

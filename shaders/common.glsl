@@ -1,6 +1,6 @@
 out vec4 o;
 uniform vec2 uRes, uJit;
-uniform float uT, uHit, uSpr, uZoom, uLight;   // uSpr: molla con inerzia, oscilla dopo il colpo
+uniform float uT, uHit, uSpr, uZoom, uLight, uGira;   // uSpr: molla con inerzia, oscilla dopo il colpo. uGira: sterzata accumulata dai colpi (radianti)
 uniform vec4 uB;            // bassi, medi, alti, livello
 uniform float uSpec[32];
 uniform vec3 uC[4];         // fondo, gelatina B, gelatina A, luce principale (lineari)

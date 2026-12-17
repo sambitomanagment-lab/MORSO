@@ -1,4 +1,4 @@
-vec3 turn(vec3 p){ p.xz*=rot(uT*.17); p.xy*=rot(.3*sin(uT*.23)); return p; }
+vec3 turn(vec3 p){ p.xz*=rot(uT*.17+uGira); p.xy*=rot(.3*sin(uT*.23)); return p; }
 float map(vec3 p){
   p=turn(p); float l=length(p); vec3 n=p/max(l,1e-3); float t=uT;
   float h=(.16*uB.x+.3*uSpr)*(1.5*n.y*n.y-.5)*1.4;                       // modo 2: si schiaccia e si allunga

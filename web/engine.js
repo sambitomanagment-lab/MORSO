@@ -30,13 +30,13 @@ class Analyzer{
 const NB=12, SIMDT=1/60;
 // Corpo fluido di un pannello: inviluppi, molla con inerzia, gocce con massa, impatti
 class PanelDyn{
-  constructor(i){this.t=i*11.3+4;this.b=[0,0,0,0];this.hit=0;this.raw=0;this.spec=new Float32Array(32);this.spr=0;this.sx=0;this.sv=0;this.sj=0;this.b0=[0,0,0,0];this.s0=new Float32Array(32);this.h0=0;this.bj=new Float32Array(NB*3);this.m=[0,0,0,0];this.ms=new Float32Array(32);this.imp=[9,0,9,0];this.cool=0;this.acc=0;this.steps=[];this.drop=null;this.n=0;
+  constructor(i){this.t=i*11.3+4;this.b=[0,0,0,0];this.hit=0;this.raw=0;this.spec=new Float32Array(32);this.spr=0;this.sx=0;this.sv=0;this.sj=0;this.gira=0;this.gv=0;this.gj=0;this.b0=[0,0,0,0];this.s0=new Float32Array(32);this.h0=0;this.bj=new Float32Array(NB*3);this.m=[0,0,0,0];this.ms=new Float32Array(32);this.imp=[9,0,9,0];this.cool=0;this.acc=0;this.steps=[];this.drop=null;this.n=0;
     this.bl=new Float32Array(NB*4);this.bv=new Float32Array(NB*3);this.dir=Array.from({length:NB},(_,k)=>{const y=1-2*(k+.5)/NB,r=Math.sqrt(1-y*y),a=k*2.399963;return[Math.cos(a)*r,y,Math.sin(a)*r]});
     for(let k=0;k<NB;k++){for(let j=0;j<3;j++)this.bl[k*4+j]=this.dir[k][j]*.7;this.bl[k*4+3]=.3}}
   step(A,p,dt){
     // Intensita': quanto resta del fondo (A), quanto esplode il colpo (P), quanta spinta (J). Densita': da scattante a viscoso, rapporto 30-50 a 1
     const q=p.int,d=p.flu,at=1-Math.exp(-dt/(.007*Math.pow(28,d))),rl=1-Math.exp(-dt/(.045*Math.pow(30,d))),sl=1-Math.exp(-dt/.45),A0=1.05*q,P=4.2*Math.pow(q,2.4),J=.35+2.6*q*q;
-    const f=(c,x)=>c+(x-c)*(x>c?at:rl),soft=x=>x<.8?x:.8+.75*(1-Math.exp((.8-x)/.75)),r2=1-Math.exp(-dt/(.022+.02*d)),go=(x,m)=>soft(x*A0*(1-.35*q)+Math.max(0,x-m*.92)*P);
+    const f=(c,x)=>c+(x-c)*(x>c?at:rl),soft=x=>x<.8?x:.8+.75*(1-Math.exp((.8-x)/.75)),r2=1-Math.exp(-dt/(.022+.02*d)),go=(x,m)=>soft(x*A0*(1-.5*q)+Math.max(0,x-m*.92)*P);
     const R=[[0,31],[0,8],[9,21],[21,31]][p.src];
     for(let i=0;i<32;i++){const x=R[0]+(R[1]-R[0])*i/31,k=Math.min(30,x|0),u=x-k,v=A.spec[k]*(1-u)+A.spec[k+1]*u;this.s0[i]=f(this.s0[i],go(v,this.ms[i]));this.spec[i]+=(this.s0[i]-this.spec[i])*r2;this.ms[i]+=(v-this.ms[i])*sl}
     const s=p.src,tr=j=>clamp((A.b[j]-this.m[j]*1.12-.03)*2.6);
@@ -46,11 +46,11 @@ class PanelDyn{
     this.h0=f(this.h0,Math.min(1.5,now*(.2+1.5*q)));this.hit+=(this.h0-this.hit)*r2;
     const w=26-20*d,z=.07+.4*d;this.cool-=dt;this.imp[0]+=dt;this.imp[2]+=dt;this.kick=0;
     if(now>.2&&now>this.raw+.04&&this.cool<=0&&q>0){const k=now*J;this.kick=Math.min(1.2,now);this.cool=.07+.12*d;this.imp[2]=this.imp[0];this.imp[3]=this.imp[1];this.imp[0]=0;this.imp[1]=Math.min(2,k);
-      this.sj+=k*w*(.5-.14*d);for(let i=0;i<NB;i++)for(let j=0;j<3;j++)this.bj[i*3+j]+=(this.dir[i][j]*.5+this.bl[i*4+j]*.5)*k*(3.4-2*d)*(.55+.9*((i*7)%5)/4);
+      this.sj+=k*w*(.5-.14*d);this.gj+=now*q*q*(4.2-2.2*d);for(let i=0;i<NB;i++)for(let j=0;j<3;j++)this.bj[i*3+j]+=(this.dir[i][j]*.5+this.bl[i*4+j]*.5)*k*(3.4-2*d)*(.55+.9*((i*7)%5)/4);
       this.n++;this.drop=[.5+.17*Math.sin(this.n*2.4),.5+.17*Math.cos(this.n*1.7),.085+.025*Math.min(2,k),.05*Math.min(2,k)]}
-    this.raw=now;const sp=(.1+1.5*p.vel)*(.45+.6*this.b[3]+2.2*q*q*this.hit*(1-.6*d));this.t+=dt*sp;
-    const n=Math.max(1,Math.ceil(dt*240-1e-6)),h=dt/n,t=this.t,dm=Math.exp(-h*(1.2+4*d)),pull=30-24*d,rj=1-Math.exp(-h/.026);
-    for(let c0=0;c0<n;c0++){const dj=this.sj*rj;this.sj-=dj;for(let i=0;i<NB*3;i++){const u=this.bj[i]*rj;this.bj[i]-=u;this.bv[i]+=u}this.sv+=dj+h*((.25*Math.min(1.5,this.b[0])-this.sx)*w*w-2*z*w*this.sv);this.sx+=h*this.sv;this.spr=1.1*Math.tanh(this.sx/1.1);
+    this.raw=now;const sp=(.1+1.5*p.vel)*(.45+.6*this.b[3]+4.2*q*q*this.hit*(1-.6*d));this.t+=dt*sp;
+    const n=Math.max(1,Math.ceil(dt*240-1e-6)),h=dt/n,t=this.t,dm=Math.exp(-h*(1.2+4*d)),pull=30-24*d,rj=1-Math.exp(-h/.026),dg0=Math.exp(-h*(6-2.5*d));
+    for(let c0=0;c0<n;c0++){const dj=this.sj*rj,dg=this.gj*rj;this.sj-=dj;this.gj-=dg;this.gv=(this.gv+dg)*dg0;this.gira+=h*this.gv;for(let i=0;i<NB*3;i++){const u=this.bj[i]*rj;this.bj[i]-=u;this.bv[i]+=u}this.sv+=dj+h*((.25*Math.min(1.5,this.b[0])-this.sx)*w*w-2*z*w*this.sv);this.sx+=h*this.sv;this.spr=this.sx>0?1.1*Math.tanh(this.sx/1.1):1.5*Math.tanh(this.sx/1.1);
       for(let i=0;i<NB;i++){const a=i*4,v=i*3,g=this.dir[i],x=this.bl[a],y=this.bl[a+1],zz=this.bl[a+2],e=Math.min(1.5,this.spec[(i*31/NB)|0]),o=.42+.5*e,sw=Math.min(2.5,sp);
         const c=[g[0]*o+.34*Math.sin(t*.9+i*1.7),g[1]*o+.3*Math.sin(t*.7+i*2.3),g[2]*o+.34*Math.cos(t*.8+i*1.3)];
         this.bv[v]=(this.bv[v]+h*((c[0]-x)*pull+zz*1.6*sw))*dm;this.bv[v+1]=(this.bv[v+1]+h*(c[1]-y)*pull)*dm;this.bv[v+2]=(this.bv[v+2]+h*((c[2]-zz)*pull-x*1.6*sw))*dm;
@@ -63,7 +63,7 @@ class PanelDyn{
   }
 }
 // a Intensita' alta le forme isolate si allargano: l'inquadratura arretra quel tanto che basta
-const fit=p=>[0,2,6].includes(p.mod)?1-.13*clamp((p.int-.7)/.3):1;
+const fit=p=>1-([.13,.07,.13,0,0,0,.13][p.mod]||0)*clamp((p.int-.7)/.3);
 function layoutRects(n,w,h){
   const ms=Math.min(w,h),X=w/ms,Y=h/ms;if(n===0)return[[0,0,X,Y]];
   const m=.055,g=.035,ax=X-m,ay=Y-m,wide=w>=h;
@@ -117,7 +117,7 @@ class Renderer{
     d.steps.length=0;return s.b[0]}
   module(p,d,T,w,h,zoom,light){const gl=this.gl,id=this.core.modules[p.mod][0],sim=this.core.sim.includes(id)&&this.hdr?this.fluid(d):null;if(!sim)d.steps.length=0;
     const field=/relief\(/.test(this.SH[id]),set=P=>{
-      gl.uniform2f(P.u('uRes'),w,h);gl.uniform2f(P.u('uJit'),...this.jit);gl.uniform1f(P.u('uT'),d.t);gl.uniform1f(P.u('uHit'),d.hit);gl.uniform1f(P.u('uSpr'),d.spr);gl.uniform1f(P.u('uZoom'),zoom*Math.pow(2,(p.zoom-.5)*2)*fit(p));
+      gl.uniform2f(P.u('uRes'),w,h);gl.uniform2f(P.u('uJit'),...this.jit);gl.uniform1f(P.u('uT'),d.t);gl.uniform1f(P.u('uHit'),d.hit);gl.uniform1f(P.u('uSpr'),d.spr);gl.uniform1f(P.u('uGira'),d.gira);gl.uniform1f(P.u('uZoom'),zoom*Math.pow(2,(p.zoom-.5)*2)*fit(p));
       gl.uniform1f(P.u('uLight'),light);gl.uniform1i(P.u('uMat'),p.mat);gl.uniform4fv(P.u('uB'),d.b);gl.uniform1fv(P.u('uSpec[0]'),sp);gl.uniform4fv(P.u('uBl[0]'),d.bl);gl.uniform4fv(P.u('uImp'),d.imp)},sp=blurSpec(d.spec);
     if(field){if(!this.hm){this.hm=gl.createTexture();gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,this.hm);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,384,384,0,gl.RGBA,gl.HALF_FLOAT,null);
         const Z=(a,b)=>gl.texParameteri(gl.TEXTURE_2D,a,b);Z(gl.TEXTURE_MIN_FILTER,gl.LINEAR);Z(gl.TEXTURE_MAG_FILTER,gl.LINEAR);Z(gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);Z(gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}

@@ -181,9 +181,9 @@ unsigned int Renderer::fluid (PanelDyn& d, int slot)
 void Renderer::setUniforms (Prog& P, const PanelParams& p, const PanelDyn& d, int w, int h, float zoom, float light)
 {
     glUniform2f (P ("uRes"), (float) w, (float) h); glUniform2f (P ("uJit"), jit[0], jit[1]);
-    glUniform1f (P ("uT"), d.t); glUniform1f (P ("uHit"), d.hit); glUniform1f (P ("uSpr"), d.spr);
+    glUniform1f (P ("uT"), d.t); glUniform1f (P ("uHit"), d.hit); glUniform1f (P ("uSpr"), d.spr); glUniform1f (P ("uGira"), d.gira);
     // a Intensita' alta le forme isolate si allargano: l'inquadratura arretra quel tanto che basta
-    const float fit = p.mod == 0 || p.mod == 2 || p.mod == 6 ? 1 - .13f * juce::jlimit (0.f, 1.f, (p.intensity - .7f) / .3f) : 1.f;
+    const float fit = 1 - (p.mod == 1 ? .07f : p.mod == 0 || p.mod == 2 || p.mod == 6 ? .13f : 0.f) * juce::jlimit (0.f, 1.f, (p.intensity - .7f) / .3f);
     glUniform1f (P ("uZoom"), zoom * std::pow (2.f, (p.zoom - .5f) * 2.f) * fit); glUniform1f (P ("uLight"), light); glUniform1i (P ("uMat"), p.mat);
     glUniform4fv (P ("uB"), 1, d.b.data()); 
     float sp[32];      // sfumato tra bande vicine, cosi' le superfici non hanno gradini
