@@ -89,9 +89,10 @@ struct PanelDyn
     static constexpr float simDt = 1.f / 60;
     struct SimStep { float E[12], G[9], drop[4], bass, visc; };
 
-    float t, hit = 0, raw = 0, spr = 0, sv = 0, cool = 0, acc = 0; int n = 0;
+    float t, hit = 0, raw = 0, spr = 0, sx = 0, sv = 0, sj = 0, h0 = 0, cool = 0, acc = 0; int n = 0;
     std::array<float, 4> b {}, imp { 9, 0, 9, 0 }, drop { .5f, .5f, .05f, 0 };
-    std::array<float, 32> spec {};
+    std::array<float, 32> spec {}, ms {}, s0 {};
+    std::array<float, 4> m4 {}, b0 {}; std::array<float, NB * 3> bj {};
     std::array<float, NB * 4> bl {}; std::array<float, NB * 3> bv {}, dir {};
     std::vector<SimStep> steps;
 
@@ -110,40 +111,54 @@ struct PanelDyn
     void step (const Analyzer& A, const PanelParams& p, float dt)
     {
         using std::sin; using std::cos; using std::exp;
-        const float F = p.flu * p.flu, at = 1 - exp (-dt / (.012f + .12f * F)), rl = 1 - exp (-dt / (.1f + .9f * F)), I = p.intensity * 1.3f;
+        // Intensita': quanto resta del fondo (A0), quanto esplode il colpo (P), quanta spinta (J).
+        // Densita': da scattante a viscoso, con un rapporto di 30-50 a 1.
+        const float q = p.intensity, d = p.flu, at = 1 - exp (-dt / (.007f * std::pow (28.f, d))), rl = 1 - exp (-dt / (.045f * std::pow (30.f, d))), sl = 1 - exp (-dt / .45f);
+        const float A0 = 1.05f * q, P = 4.2f * std::pow (q, 2.4f), J = .35f + 2.6f * q * q;
         auto f = [=] (float c, float x) { return c + (x - c) * (x > c ? at : rl); };
+        auto go = [=] (float x, float slow) { const float v = x * A0 * (1 - .35f * q) + std::max (0.f, x - slow * .92f) * P; return v < .8f ? v : .8f + .75f * (1 - exp ((.8f - v) / .75f)); };
+        const float r2 = 1 - exp (-dt / (.022f + .02f * d));   // secondo stadio: nessun salto fra un fotogramma e l'altro
         static constexpr float R[4][2] { { 0, 31 }, { 0, 8 }, { 9, 21 }, { 21, 31 } };
-        for (int i = 0; i < 32; ++i)
+        for (size_t i = 0; i < 32; ++i)
         {
             const float x = R[p.src][0] + (R[p.src][1] - R[p.src][0]) * (float) i / 31.f; const int k = std::min (30, (int) x); const float u = x - (float) k;
-            spec[(size_t) i] = f (spec[(size_t) i], (A.spec[(size_t) k] * (1 - u) + A.spec[(size_t) k + 1] * u) * I);
+            const float v = A.spec[(size_t) k] * (1 - u) + A.spec[(size_t) k + 1] * u; s0[i] = f (s0[i], go (v, ms[i])); spec[i] += (s0[i] - spec[i]) * r2; ms[i] += (v - ms[i]) * sl;
         }
-        static constexpr float w4[4] { 1, .8f, .8f, .95f }; const float old = b[0];
-        for (size_t i = 0; i < 4; ++i) b[i] = f (b[i], (p.src == 0 ? A.b[i] : A.b[(size_t) p.src - 1] * w4[i]) * I);
-        const float now = (p.src < 2 ? A.hit : juce::jlimit (0.f, 1.f, (A.b[(size_t) p.src - 1] - old / std::max (I, .01f)) * 1.5f)) * I;
-        hit = f (hit, now);
-        cool -= dt; imp[0] += dt; imp[2] += dt;
-        if (now > .28f && now > raw + .04f && cool <= 0)
+        static constexpr float w4[4] { 1, .8f, .8f, .95f };
+        auto tr = [&] (size_t i) { return juce::jlimit (0.f, 1.f, (A.b[i] - m4[i] * 1.12f - .03f) * 2.6f); };
+        const float now = std::min (1.2f, p.src == 0 ? std::max (A.hit, std::max (.8f * tr (1), .6f * tr (2))) : p.src == 1 ? A.hit : tr ((size_t) p.src - 1));
+        for (size_t i = 0; i < 4; ++i)
         {
-            const float k = std::min (1.2f, now); cool = .14f; imp = { 0, k, imp[0], imp[1] }; sv += k * (9 - 4 * p.flu);
+            const size_t s = p.src == 0 ? i : (size_t) p.src - 1; const float g = p.src == 0 ? 1.f : w4[i];
+            b0[i] = f (b0[i], go (A.b[s] * g, m4[s] * g)); b[i] += (b0[i] - b[i]) * r2;
+        }
+        for (size_t i = 0; i < 4; ++i) m4[i] += (A.b[i] - m4[i]) * sl;
+        h0 = f (h0, std::min (1.5f, now * (.2f + 1.5f * q))); hit += (h0 - hit) * r2;
+        const float w = 26 - 20 * d, z = .07f + .4f * d;
+        cool -= dt; imp[0] += dt; imp[2] += dt;
+        if (now > .2f && now > raw + .04f && cool <= 0 && q > 0)
+        {
+            const float k = now * J, kc = std::min (2.f, k); cool = .07f + .12f * d; imp = { 0, kc, imp[0], imp[1] }; sj += k * w * (.5f - .14f * d);
             for (size_t i = 0; i < NB; ++i) for (size_t j = 0; j < 3; ++j)
-                bv[i * 3 + j] += (dir[i * 3 + j] * .5f + bl[i * 4 + j] * .5f) * k * (3.1f - 1.6f * p.flu) * (.55f + .9f * (float) ((i * 7) % 5) / 4);
-            ++n; drop = { .5f + .17f * sin ((float) n * 2.4f), .5f + .17f * cos ((float) n * 1.7f), .085f + .03f * k, .05f * k };
+                bj[i * 3 + j] += (dir[i * 3 + j] * .5f + bl[i * 4 + j] * .5f) * k * (3.4f - 2 * d) * (.55f + .9f * (float) ((i * 7) % 5) / 4);
+            ++n; drop = { .5f + .17f * sin ((float) n * 2.4f), .5f + .17f * cos ((float) n * 1.7f), .085f + .025f * kc, .05f * kc };
         }
         raw = now;
-        const float sp = (.1f + 1.5f * p.vel) * (.5f + .8f * b[3]); t += dt * sp;
-        const int m = std::max (1, (int) std::ceil (dt * 240 - 1e-4f)); const float h = dt / (float) m, w = 17 - 9 * p.flu, z = .17f + .25f * p.flu;
-        const float dm = exp (-h * (1.5f + 2.5f * p.flu)), pull = 15 - 5 * p.flu, rr = 1 - exp (-h * 14);
-        for (int q = 0; q < m; ++q)
+        const float sp = (.1f + 1.5f * p.vel) * (.45f + .6f * b[3] + 2.2f * q * q * hit * (1 - .6f * d)), sw = std::min (2.5f, sp); t += dt * sp;
+        const int m = std::max (1, (int) std::ceil (dt * 240 - 1e-4f)); const float h = dt / (float) m;
+        const float dm = exp (-h * (1.2f + 4 * d)), pull = 30 - 24 * d, rr = 1 - exp (-h * (22 - 14 * d)), rj = 1 - exp (-h / .026f);
+        for (int c = 0; c < m; ++c)
         {
-            sv += h * ((.25f * b[0] - spr) * w * w - 2 * z * w * sv); spr = juce::jlimit (-1.6f, 1.6f, spr + h * sv);
+            // la spinta del colpo si scarica in qualche fotogramma, non tutta in uno
+            const float dj = sj * rj; sj -= dj; for (size_t i = 0; i < NB * 3; ++i) { const float u = bj[i] * rj; bj[i] -= u; bv[i] += u; }
+            sv += dj + h * ((.25f * std::min (1.5f, b[0]) - sx) * w * w - 2 * z * w * sv); sx += h * sv; spr = 1.1f * std::tanh (sx / 1.1f);
             for (size_t i = 0; i < NB; ++i)
             {
-                const float g = (float) i, x = bl[i * 4], y = bl[i * 4 + 1], zz = bl[i * 4 + 2], e = spec[i * 31 / NB], o = .42f + .5f * e;
+                const float g = (float) i, x = bl[i * 4], y = bl[i * 4 + 1], zz = bl[i * 4 + 2], e = std::min (1.5f, spec[i * 31 / NB]), o = .42f + .5f * e;
                 const float cx = dir[i * 3] * o + .34f * sin (t * .9f + g * 1.7f), cy = dir[i * 3 + 1] * o + .3f * sin (t * .7f + g * 2.3f), cz = dir[i * 3 + 2] * o + .34f * cos (t * .8f + g * 1.3f);
-                bv[i * 3] = (bv[i * 3] + h * ((cx - x) * pull + zz * 1.6f * sp)) * dm;
+                bv[i * 3] = (bv[i * 3] + h * ((cx - x) * pull + zz * 1.6f * sw)) * dm;
                 bv[i * 3 + 1] = (bv[i * 3 + 1] + h * (cy - y) * pull) * dm;
-                bv[i * 3 + 2] = (bv[i * 3 + 2] + h * ((cz - zz) * pull - x * 1.6f * sp)) * dm;
+                bv[i * 3 + 2] = (bv[i * 3 + 2] + h * ((cz - zz) * pull - x * 1.6f * sw)) * dm;
                 const float dist = std::sqrt (x * x + y * y + zz * zz), brake = dist > 1.15f ? exp (-h * (dist - 1.15f) * 30) : 1.f;
                 for (size_t j = 0; j < 3; ++j) { bv[i * 3 + j] *= brake; bl[i * 4 + j] += h * bv[i * 3 + j]; }
                 bl[i * 4 + 3] += (.2f + .14f * (float) ((i * 5) % 7) / 6 + .2f * e + .03f * spr - bl[i * 4 + 3]) * rr;
@@ -157,11 +172,11 @@ struct PanelDyn
             const float en[3] { b[0] * .8f + hit * 1.1f, b[1], b[2] }, mm[3] { 17, 15, 12 }, rad[3] { .075f, .055f, .04f };
             for (int i = 0; i < 3; ++i)
             {
-                const float g = (float) i, e = en[i], a = t * (.5f + .23f * g) + g * 2.1f, dr = t * (.9f + .3f * g) + g * 2.6f + (float) n * 1.9f;
+                const float g = (float) i, e = std::min (2.8f, en[i]), a = t * (.5f + .23f * g) + g * 2.1f, dr = t * (.9f + .3f * g) + g * 2.6f + (float) n * 1.9f;
                 s.E[i * 4] = .5f + .25f * sin (a) * cos (a * .37f + g); s.E[i * 4 + 1] = .5f + .25f * cos (a * .83f + g); s.E[i * 4 + 2] = cos (dr) * e * mm[i]; s.E[i * 4 + 3] = sin (dr) * e * mm[i];
                 s.G[i * 3] = rad[i] * (.8f + .5f * e); s.G[i * 3 + 1] = e; s.G[i * 3 + 2] = 0;
             }
-            std::copy (drop.begin(), drop.end(), s.drop); drop[3] = 0; s.bass = b[0]; s.visc = .35f + .5f * p.flu;
+            std::copy (drop.begin(), drop.end(), s.drop); drop[3] = 0; s.bass = std::min (1.6f, b[0]); s.visc = .2f + .75f * p.flu;
             if (steps.size() >= 6) steps.erase (steps.begin());
             steps.push_back (s);
         }

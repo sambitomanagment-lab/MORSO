@@ -182,7 +182,9 @@ void Renderer::setUniforms (Prog& P, const PanelParams& p, const PanelDyn& d, in
 {
     glUniform2f (P ("uRes"), (float) w, (float) h); glUniform2f (P ("uJit"), jit[0], jit[1]);
     glUniform1f (P ("uT"), d.t); glUniform1f (P ("uHit"), d.hit); glUniform1f (P ("uSpr"), d.spr);
-    glUniform1f (P ("uZoom"), zoom * std::pow (2.f, (p.zoom - .5f) * 2.f)); glUniform1f (P ("uLight"), light); glUniform1i (P ("uMat"), p.mat);
+    // a Intensita' alta le forme isolate si allargano: l'inquadratura arretra quel tanto che basta
+    const float fit = p.mod == 0 || p.mod == 2 || p.mod == 6 ? 1 - .13f * juce::jlimit (0.f, 1.f, (p.intensity - .7f) / .3f) : 1.f;
+    glUniform1f (P ("uZoom"), zoom * std::pow (2.f, (p.zoom - .5f) * 2.f) * fit); glUniform1f (P ("uLight"), light); glUniform1i (P ("uMat"), p.mat);
     glUniform4fv (P ("uB"), 1, d.b.data()); 
     float sp[32];      // sfumato tra bande vicine, cosi' le superfici non hanno gradini
     for (int i = 0; i < 32; ++i) { float a = 0, g = 0; for (int k = -5; k <= 5; ++k) { const float e = std::exp ((float) (-k * k) / 8); a += d.spec[(size_t) juce::jlimit (0, 31, i + k)] * e; g += e; } sp[i] = a / g * 1.15f; }

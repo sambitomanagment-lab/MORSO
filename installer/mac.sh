@@ -18,4 +18,4 @@ pack(){ # nome, file, destinazione
 pack vst3 "$A/VST3/MORSO.vst3" /Library/Audio/Plug-Ins/VST3
 pack au "$A/AU/MORSO.component" /Library/Audio/Plug-Ins/Components
 pack app "$A/Standalone/MORSO.app" /Applications
-productbuild --distribution installer/distribution.xml --package-path "$W" ${SIGN_PKG:+--sign "$SIGN_PKG"} dist/MORSO-0.9.0-beta5-Mac.pkg
+productbuild --distribution installer/distribution.xml --package-path "$W" ${SIGN_PKG:+--sign "$SIGN_PKG"} dist/MORSO-0.9.0-beta6-Mac.pkg
