@@ -1,6 +1,6 @@
 // Area partner di himorso.date. Tutto il resto del sito e' statico e non passa da qui.
 const ALFA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const FILE = { mac: 'MORSO-0.9.0-beta5-Mac.zip', windows: 'MORSO-0.9.0-beta5-Windows.zip' };
+const FILE = { mac: 'MORSO-0.9.0-beta6-Mac.zip', windows: 'MORSO-0.9.0-beta6-Windows.zip' };
 const CARTELLA = 'f114d8b757e66b7053113d9ac';
 const testa = { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff' };
 const json = (d, s = 200) => Response.json(d, { status: s, headers: testa });
