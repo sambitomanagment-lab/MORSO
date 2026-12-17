@@ -1,7 +1,9 @@
 {
   "name": "himorso",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-16",
   "workers_dev": false,
   "preview_urls": false,
-  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+  "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/partner/api/*", "/f114d8b757e66b7053113d9ac/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "himorso-partner", "database_id": "cf9da824-dd06-40ac-835a-35104c96b0d7" }]
 }

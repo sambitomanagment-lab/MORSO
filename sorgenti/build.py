@@ -105,6 +105,17 @@ prova=testa('../',I['m.ptitle'],I['m.pdesc'],'/prova/','og.jpg',[{"@context":"ht
 <aside id="guida" hidden aria-live="polite"></aside></main>
 '''.replace('data-aria="t.load"','aria-label="Carica brano"')+piede('../',['motore.js','prova.js','guida.js'],False)
 (O/'prova/index.html').write_text(prova)
+# ---- area partner (fuori dal menu e dai motori di ricerca)
+pa=testa('../',I['m.patitle'],I['m.padesc'],'/partner/','og.jpg',[],meta='m.pa',extra='\n<meta name="robots" content="noindex,nofollow">\n<meta name="referrer" content="no-referrer">',q='partner')+f'''<main id="contenuto" class="pax"><div class="dentro">
+<form id="paf"><h1 data-t="pa.in">{I['pa.in']}</h1>{t('pa.insub','p')}<label for="pac" data-t="pa.code">{I['pa.code']}</label><input id="pac" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40"><button class="b" data-t="pa.go">{I['pa.go']}</button><p id="pae" role="alert"></p></form>
+<section id="pad" hidden><h1><span data-t="pa.hi">{I['pa.hi']}</span> <span id="pan"></span>.</h1>{t('pa.sub','p')}
+<div id="pat">{t('pa.phone','p')}<button type="button" class="b" id="pal" data-t="pa.copy">{I['pa.copy']}</button></div>
+<form method="post" action="/partner/api/scarica" id="pas"><input type="hidden" name="codice"><button class="b" name="sistema" value="mac" data-t="pa.mac">{I['pa.mac']}</button><button class="b" name="sistema" value="windows" data-t="pa.win">{I['pa.win']}</button></form>
+<p class="par"><span data-t="pa.left">{I['pa.left']}</span> <b id="paq"></b></p><p id="paz" hidden data-t="pa.end">{I['pa.end']}</p>
+<div class="pai"><div>{t('pa.how','h2')}<ol>{t('pa.m1','li')}{t('pa.w1','li')}{t('pa.d1','li')}</ol></div><div>{t('pa.tell','h2')}{t('pa.tells','p')}<p><a data-contatto hidden data-t="foot.contact">{I['foot.contact']}</a></p></div></div></section>
+</div></main>
+'''+piede('../',['partner.js'])
+(O/'partner').mkdir(exist_ok=True);(O/'partner/index.html').write_text(pa)
 # ---- link in bio
 (O/'link').mkdir(exist_ok=True)
 lk=testa('../',I['m.ltitle'],I['m.ldesc'],'/link/','og.jpg',[],meta='m.l',extra='\n<meta name="robots" content="noindex">')

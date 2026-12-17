@@ -54,6 +54,12 @@ it: {
   "t.private": "La traccia resta sul tuo dispositivo.", "t.h1": "Prova Morso",
   "c.layouts": ["Uno", "Due", "Tre", "Quattro"], "c.mirrors": ["No", "Asse", "Croce"], "c.drift": ["No", "Sì"], "c.sources": ["Tutto", "Bassi", "Medi", "Alti"], "c.backgrounds": ["Nero", "Tinta", "Bianco", "Verde"],
   "c.materials": ["Cromo", "Ossidiana", "Vetro", "Olio", "Gel", "Perla"], "c.panel": ["Intensità", "Densità", "Velocità", "Zoom"], "c.global": ["Sensibilità", "Movimento", "Bagliore", "Luci", "Obiettivo"],
+  "m.patitle": "Morso per i partner", "m.padesc": "Il tuo accesso personale a Morso, il visualizer per chi fa musica.",
+  "pa.in": "Entra con il tuo codice", "pa.insub": "Lo trovi nel messaggio che ti abbiamo mandato.", "pa.code": "Codice partner", "pa.go": "Entra", "pa.bad": "Questo codice non è valido. Controllalo, oppure rispondi al messaggio con cui l’hai ricevuto.", "pa.net": "Non riesco a collegarmi. Controlla la rete e riprova.",
+  "pa.hi": "Morso è tuo,", "pa.sub": "Scaricalo gratis, per Mac o per Windows.", "pa.mac": "Scarica per Mac", "pa.win": "Scarica per Windows", "pa.left": "Download rimasti:", "pa.end": "Hai usato tutti i download. Scrivici e li riattiviamo.",
+  "pa.phone": "Si installa sul computer. Copia il tuo link e aprilo da lì.", "pa.copy": "Copia il tuo link", "pa.done": "Link copiato",
+  "pa.how": "Come si installa", "pa.m1": "Mac: apri il .pkg e chiudi l’avviso. La beta non è ancora firmata. Poi vai in Impostazioni di Sistema, Privacy e sicurezza, e premi Apri comunque.", "pa.w1": "Windows: apri il .exe. Se compare PC protetto, premi Ulteriori informazioni e poi Esegui comunque.", "pa.d1": "Riavvia la DAW e metti Morso su un canale. Scegli una forma, premi Registra, fai partire il beat.",
+  "pa.tell": "Dicci cosa ne pensi", "pa.tells": "Cosa ti piace, cosa ti blocca, cosa manca. Se pubblichi un video, tagga @morso.vst. Il link è personale: non girarlo ad altri.",
   "g.title": "Guide per chi fa musica", "g.sub": "Quaranta risposte pratiche, dal primo visualizer alla prima vendita.", "g.find": "Cerca una guida", "g.none": "Nessuna guida con queste parole. Prova con un termine più breve.", "g.it": "",
   "a.back": "Tutte le guide", "a.toc": "In questa guida", "a.faq": "Domande frequenti", "a.rel": "Continua con", "a.ctat": "Vedi il tuo beat muoversi", "a.cta": "Carica una traccia, scegli dieci secondi e prova Morso nel browser. Gratis, senza account.", "a.updated": "Aggiornata il"
 },
@@ -111,6 +117,12 @@ en: {
   "t.private": "Your track stays on your device.", "t.h1": "Try Morso",
   "c.layouts": ["One", "Two", "Three", "Four"], "c.mirrors": ["Off", "Axis", "Cross"], "c.drift": ["No", "Yes"], "c.sources": ["All", "Lows", "Mids", "Highs"], "c.backgrounds": ["Black", "Tint", "White", "Green"],
   "c.materials": ["Chrome", "Obsidian", "Glass", "Oil", "Gel", "Pearl"], "c.panel": ["Intensity", "Density", "Speed", "Zoom"], "c.global": ["Sensitivity", "Movement", "Glow", "Lights", "Lens"],
+  "m.patitle": "Morso for partners", "m.padesc": "Your personal access to Morso, the visualizer for people who make music.",
+  "pa.in": "Enter with your code", "pa.insub": "You’ll find it in the message we sent you.", "pa.code": "Partner code", "pa.go": "Enter", "pa.bad": "This code isn’t valid. Check it, or reply to the message it came with.", "pa.net": "Can’t connect. Check your network and try again.",
+  "pa.hi": "Morso is yours,", "pa.sub": "Download it free, for Mac or Windows.", "pa.mac": "Download for Mac", "pa.win": "Download for Windows", "pa.left": "Downloads left:", "pa.end": "You’ve used all your downloads. Write to us and we’ll add more.",
+  "pa.phone": "It installs on a computer. Copy your link and open it there.", "pa.copy": "Copy your link", "pa.done": "Link copied",
+  "pa.how": "How to install it", "pa.m1": "Mac: open the .pkg and close the warning. The beta isn’t signed yet. Then go to System Settings, Privacy & Security, and press Open Anyway.", "pa.w1": "Windows: open the .exe. If you see Windows protected your PC, press More info, then Run anyway.", "pa.d1": "Restart your DAW and put Morso on a channel. Pick a shape, press Registra (record), play your beat. The interface is in Italian for now.",
+  "pa.tell": "Tell us what you think", "pa.tells": "What you like, what stops you, what’s missing. If you post a video, tag @morso.vst. This link is personal: please don’t share it.",
   "g.title": "Guides for people who make music", "g.sub": "Forty practical answers, from your first visualizer to your first sale.", "g.find": "Search the guides", "g.none": "No guide matches. Try a shorter word.", "g.it": "The guides are in Italian.",
   "a.back": "All guides", "a.toc": "In this guide", "a.faq": "Frequently asked questions", "a.rel": "Keep reading", "a.ctat": "Watch your beat move", "a.cta": "Load a track, pick ten seconds and try Morso in your browser. Free, no account.", "a.updated": "Updated on"
 }

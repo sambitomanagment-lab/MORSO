@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morso per i partner</title>
+<meta name="description" content="Il tuo accesso personale a Morso, il visualizer per chi fa musica.">
+<link rel="canonical" href="https://himorso.date/partner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morso">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Morso per i partner">
+<meta property="og:description" content="Il tuo accesso personale a Morso, il visualizer per chi fa musica.">
+<meta property="og:url" content="https://himorso.date/partner/">
+<meta property="og:image" content="https://himorso.date/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcd9d4">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/f/largo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/stile.css">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+</head>
+<body data-tipo="" data-meta="m.pa">
+<a class="salta" href="#contenuto" data-t="nav.skip">Vai al contenuto</a>
+<header class="testa"><div class="dentro">
+<a class="marchio" href="../">MORSO</a>
+<nav class="voci" aria-label="Morso">
+<a href="../prova/" data-t="nav.try">Provalo</a>
+
+<a href="../#domande" data-t="nav.faq">Domande</a>
+<a href="../#dettagli" data-t="nav.specs">Dettagli</a>
+</nav>
+<div class="lingua" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true" lang="it" aria-label="Italiano">IT</button><button type="button" data-l="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+<button class="apri" type="button" aria-expanded="false" data-t="nav.menu">Menu</button>
+</div></header>
+<main id="contenuto" class="pax"><div class="dentro">
+<form id="paf"><h1 data-t="pa.in">Entra con il tuo codice</h1><p data-t="pa.insub">Lo trovi nel messaggio che ti abbiamo mandato.</p><label for="pac" data-t="pa.code">Codice partner</label><input id="pac" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40"><button class="b" data-t="pa.go">Entra</button><p id="pae" role="alert"></p></form>
+<section id="pad" hidden><h1><span data-t="pa.hi">Morso è tuo,</span> <span id="pan"></span>.</h1><p data-t="pa.sub">Scaricalo gratis, per Mac o per Windows.</p>
+<div id="pat"><p data-t="pa.phone">Si installa sul computer. Copia il tuo link e aprilo da lì.</p><button type="button" class="b" id="pal" data-t="pa.copy">Copia il tuo link</button></div>
+<form method="post" action="/partner/api/scarica" id="pas"><input type="hidden" name="codice"><button class="b" name="sistema" value="mac" data-t="pa.mac">Scarica per Mac</button><button class="b" name="sistema" value="windows" data-t="pa.win">Scarica per Windows</button></form>
+<p class="par"><span data-t="pa.left">Download rimasti:</span> <b id="paq"></b></p><p id="paz" hidden data-t="pa.end">Hai usato tutti i download. Scrivici e li riattiviamo.</p>
+<div class="pai"><div><h2 data-t="pa.how">Come si installa</h2><ol><li data-t="pa.m1">Mac: apri il .pkg e chiudi l’avviso. La beta non è ancora firmata. Poi vai in Impostazioni di Sistema, Privacy e sicurezza, e premi Apri comunque.</li><li data-t="pa.w1">Windows: apri il .exe. Se compare PC protetto, premi Ulteriori informazioni e poi Esegui comunque.</li><li data-t="pa.d1">Riavvia la DAW e metti Morso su un canale. Scegli una forma, premi Registra, fai partire il beat.</li></ol></div><div><h2 data-t="pa.tell">Dicci cosa ne pensi</h2><p data-t="pa.tells">Cosa ti piace, cosa ti blocca, cosa manca. Se pubblichi un video, tagga @morso.vst. Il link è personale: non girarlo ad altri.</p><p><a data-contatto hidden data-t="foot.contact">Scrivici</a></p></div></div></section>
+</div></main>
+<footer class="piede buio"><div class="dentro"><p data-t="foot.note">Morso, visualizer per chi fa musica.</p>
+<a href="../prova/" data-t="nav.try">Provalo</a><a href="../#domande" data-t="nav.faq">Domande</a><a data-contatto hidden data-t="foot.contact">Scrivici</a><a data-ig hidden>Instagram</a></div></footer>
+<dialog id="acquisto" aria-labelledby="acqt"><h2 id="acqt" data-t="buy.title">Le vendite aprono tra poco</h2><p data-t="buy.sub">Stiamo collegando il pagamento. Intanto puoi provare Morso nel browser, con la tua traccia.</p>
+<form hidden><label for="acqm" data-t="buy.mail">Lascia l’email e ti scriviamo quando apre.</label><input id="acqm" type="email" required autocomplete="email" data-ph="buy.label" placeholder="La tua email"><button class="b" data-t="buy.send">Avvisami</button><small data-t="buy.privacy">La usiamo solo per questo avviso.</small></form>
+<div class="gruppo"><a class="b" href="../prova/" data-t="cta.try">Provalo nel browser</a><button type="button" class="b piano" data-chiudi data-t="nav.close">Chiudi</button></div></dialog>
+<script src="../config.js"></script><script src="../lang.js"></script><script src="../assets/sito.js"></script><script src="../assets/partner.js" defer></script>
+</body>
+</html>

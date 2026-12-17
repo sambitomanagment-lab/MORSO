@@ -157,3 +157,12 @@ code{font:inherit;font-weight:700}
 .bio{min-height:100svh;display:grid;align-items:end;position:relative;isolation:isolate;overflow:hidden}.bio img{position:absolute;inset:-14% 0 auto;width:100%;height:100%;object-fit:cover;z-index:-1;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
 .bio>div{width:100%;max-width:520px;margin-inline:auto;padding:24px 20px calc(20px + env(safe-area-inset-bottom));display:grid;gap:10px}.bio h1{font-size:clamp(28px,9.4vw,46px);margin-bottom:12px}.bio .lingua{justify-self:center}
 @media(min-aspect-ratio:11/10){.bio{align-items:center}.bio img{inset:0;height:100%;transform:translateX(19%);-webkit-mask:linear-gradient(90deg,#0000,#000 32%);mask:linear-gradient(90deg,#0000,#000 32%)}.bio>div{max-width:none;padding:24px max(var(--lato),calc(50vw - var(--largo)/2));justify-items:start}.bio h1{font-size:clamp(38px,5vw,84px);max-width:8.2em;margin-bottom:20px}.bio>div>a{width:min(360px,38vw)}.bio .lingua{justify-self:start;margin-top:8px}}
+
+/* area partner */
+.pax{padding-block:clamp(32px,7vw,90px) clamp(48px,8vw,110px);min-height:70svh}.pax h1{font-size:clamp(34px,5.4vw,72px);max-width:13em;margin-bottom:18px;text-wrap:balance;overflow-wrap:anywhere}#paf h1{margin-bottom:4px}.pax p{max-width:56ch}.pax [hidden]{display:none!important}
+#paf{display:grid;gap:14px}#paf>:not(h1){max-width:560px}#paf label{font-weight:700;margin-top:10px}#paf input{min-height:58px;border:2px solid var(--nero);border-radius:0;background:#fff;color:var(--nero);padding:0 16px;font:700 20px Testo,system-ui;letter-spacing:.04em}#pae{font-weight:700}#pae:empty{display:none}
+#pas{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 12px}#pas .b{flex:0 1 300px}#pat{display:none;gap:14px;margin:24px 0 0;justify-items:start}.par{color:var(--bruno)}
+.pai{display:grid;gap:36px;margin-top:clamp(40px,6vw,72px)}.pai h2{font-size:clamp(22px,2.6vw,32px);margin-bottom:14px}.pai ol{margin:0;padding-left:1.2em}.pai li{margin-bottom:12px;max-width:56ch}
+@media(min-width:900px){.pai{grid-template-columns:1.3fr 1fr;gap:72px}}
+@media(hover:none) and (pointer:coarse){#pat{display:grid}#pas .b{background:var(--latte);color:var(--nero);box-shadow:inset 0 0 0 2px var(--nero)}}
+@media(max-width:599px){#pas .b,#pat .b{flex:1 1 100%;width:100%}}
